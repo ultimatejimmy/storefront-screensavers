@@ -582,3 +582,11 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Sprawling In The Sky | GDJ | Minimalist, Nature, Transparent | Community Share | GDJ |
 | Fragile Sky | GDJ | Minimalist, Nature, Transparent | Community Share | GDJ |
 | Monkeys on Vines | j4p4n | Minimalist, Nature, Transparent | Community Share | j4p4n |
+| Pillars of Creation | Firkin | Nature | Community Share | Firkin |
+| Plum Blossoms | j4p4n | Nature, Art, Transparent | Community Share | j4p4n |
+| Roasted Coffee | j4p4n | Abstract | Community Share | j4p4n |
+| Desert at dusk | Firkin | Nature, Transparent | Community Share | Firkin |
+| Mountains Sunset | ilzolende | Minimalist, Nature | Community Share | ilzolende |
+| Badlands | GDJ | Minimalist, Nature, Transparent | Community Share | GDJ |
+| Sunset landscape | Almeidah | Nature | Community Share | Almeidah |
+| Winter Twilight | j4p4n | Minimalist, Nature | Community Share | j4p4n |

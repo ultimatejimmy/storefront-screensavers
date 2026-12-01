@@ -18355,5 +18355,217 @@
     "authorUrl": "https://openclipart.org/artist/j4p4n",
     "downloads": 4,
     "wilson": 0
+  },
+  {
+    "id": "pillars-of-creation",
+    "title": "Pillars of Creation",
+    "author": "Firkin",
+    "category": "Nature",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/pillars-of-creation.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/pillars-of-creation.jpg",
+    "tags": [
+      "astronomy",
+      "nebula",
+      "oil painting",
+      "sky",
+      "space",
+      "stars"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://openclipart.org/artist/Firkin"
+  },
+  {
+    "id": "plum-blossoms",
+    "title": "Plum Blossoms",
+    "author": "j4p4n",
+    "category": [
+      "Nature",
+      "Art",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plum-blossoms.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/plum-blossoms.png",
+    "tags": [
+      "plum",
+      "blossoms",
+      "nature",
+      "asia",
+      "tree",
+      "cherry",
+      "sakura",
+      "plant",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-01",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/plum-blossoms.png",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "roasted-coffee",
+    "title": "Roasted Coffee",
+    "author": "j4p4n",
+    "category": "Abstract",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/roasted-coffee.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/roasted-coffee.jpg",
+    "tags": [
+      "roast",
+      "coffee",
+      "beans",
+      "brown",
+      "background"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "desert-at-dusk",
+    "title": "Desert at dusk",
+    "author": "Firkin",
+    "category": [
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/desert-at-dusk.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/desert-at-dusk.png",
+    "tags": [
+      "desert",
+      "dusk",
+      "night",
+      "sunset",
+      "cactus",
+      "evening",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-01",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/desert-at-dusk.png",
+    "authorUrl": "https://openclipart.org/artist/Firkin"
+  },
+  {
+    "id": "mountains-sunset",
+    "title": "Mountains Sunset",
+    "author": "ilzolende",
+    "category": [
+      "Minimalist",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/mountains-sunset.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/mountains-sunset.jpg",
+    "tags": [
+      "landscape",
+      "mountains",
+      "silhouette",
+      "scene"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://openclipart.org/artist/ilzolende"
+  },
+  {
+    "id": "badlands",
+    "title": "Badlands",
+    "author": "GDJ",
+    "category": [
+      "Minimalist",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/badlands.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/badlands.png",
+    "tags": [
+      "landscape",
+      "sunset",
+      "sunrise",
+      "wasteland",
+      "desolate",
+      "mountains",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-01",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/badlands.png",
+    "authorUrl": "https://openclipart.org/artist/GDJ"
+  },
+  {
+    "id": "sunset-landscape",
+    "title": "Sunset landscape",
+    "author": "Almeidah",
+    "category": "Nature",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/sunset-landscape.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/sunset-landscape.jpg",
+    "tags": [
+      "moon",
+      "nature",
+      "natural",
+      "sunset",
+      "silhouette",
+      "sky",
+      "tree",
+      "orange",
+      "grass",
+      "clouds"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://openclipart.org/artist/Almeidah"
+  },
+  {
+    "id": "winter-twilight",
+    "title": "Winter Twilight",
+    "author": "j4p4n",
+    "category": [
+      "Minimalist",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/winter-twilight.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/winter-twilight.jpg",
+    "tags": [
+      "winter",
+      "twilight",
+      "sunset",
+      "tree",
+      "forest",
+      "dawn",
+      "dusk",
+      "nature"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
   }
 ]
