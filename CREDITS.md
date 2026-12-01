@@ -590,3 +590,4 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Badlands | GDJ | Minimalist, Nature, Transparent | Community Share | GDJ |
 | Sunset landscape | Almeidah | Nature | Community Share | Almeidah |
 | Winter Twilight | j4p4n | Minimalist, Nature | Community Share | j4p4n |
+| View of Dresden by Moonlight | en:Johan_Christian_Dahl | Art | Community Share | en:Johan_Christian_Dahl |
