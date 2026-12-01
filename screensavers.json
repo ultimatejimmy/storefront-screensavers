@@ -18591,5 +18591,24 @@
     "authorUrl": "https://openclipart.org/artist/j4p4n",
     "downloads": 1,
     "wilson": 0
+  },
+  {
+    "id": "view-of-dresden-by-moonlight",
+    "title": "View of Dresden by Moonlight",
+    "author": "en:Johan_Christian_Dahl",
+    "category": "Art",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/view-of-dresden-by-moonlight.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/view-of-dresden-by-moonlight.jpg",
+    "tags": [
+      "painting",
+      "art"
+    ],
+    "dateAdded": "2026-12-01",
+    "authorUrl": "https://en.wikipedia.org/wiki/en:Johan_Christian_Dahl"
   }
 ]
