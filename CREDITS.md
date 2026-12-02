@@ -591,3 +591,13 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Sunset landscape | Almeidah | Nature | Community Share | Almeidah |
 | Winter Twilight | j4p4n | Minimalist, Nature | Community Share | j4p4n |
 | View of Dresden by Moonlight | en:Johan_Christian_Dahl | Art | Community Share | en:Johan_Christian_Dahl |
+| Starry Christmas Tree | GDJ | Minimalist, Art, Pop Culture, Transparent | Community Share | GDJ |
+| Black cats Christmas tree | MissKaLem | Abstract, Pop Culture, Transparent | Community Share | MissKaLem |
+| Bouquet Illustration | GDJ | Art, Transparent | Community Share | GDJ |
+| Christmas Tree | pitr | Minimalist, Pop Culture, Transparent | Community Share | pitr |
+| Christmas greeting with snowman | liftarn | Minimalist, Art, Transparent | Community Share | liftarn |
+| Merry Christmas | liftarn | Minimalist, Art, Pop Culture, Transparent | Community Share | liftarn |
+| Merry Christmas | chtistmas, holiday, winter | Minimalist, Transparent | Community Share | chtistmas, holiday, winter |
+| Christmas tree | jpenrici | Minimalist, Nature, Pop Culture, Transparent | Community Share | jpenrici |
+| Purple Floral Frame | j4p4n | Minimalist, Abstract, Transparent | Community Share | j4p4n |
+| Santa in the sky | Chrisdesign | Fantasy, Art, Pop Culture, Transparent | Community Share | Chrisdesign |
