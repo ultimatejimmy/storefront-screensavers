@@ -2930,10 +2930,7 @@
     ],
     "wilson": 0,
     "downloads": 11,
-    "dateAdded": "2026-08-14",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 120
+    "dateAdded": "2026-08-14"
   },
   {
     "id": "wh-rqp8x1",
@@ -7851,10 +7848,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-inspector-gadget-salute.png",
     "wilson": 0,
     "downloads": 8,
-    "dateAdded": "2026-08-16",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 140
+    "dateAdded": "2026-08-16"
   },
   {
     "id": "outchy-babar-elephant-king",
@@ -9960,10 +9954,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-the-lorax-dr-seuss.png",
     "wilson": 0,
     "downloads": 15,
-    "dateAdded": "2026-08-16",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 150
+    "dateAdded": "2026-08-16"
   },
   {
     "id": "outchy-noir-detective-with-revolver",
@@ -14729,10 +14720,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/bauhaus-1923.png",
     "dateAdded": "2026-09-25",
     "downloads": 16,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 40
+    "wilson": 0
   },
   {
     "id": "bauhaus-ausstellung",
@@ -14762,10 +14750,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/bauhaus-ausstellung.png",
     "dateAdded": "2026-09-25",
     "downloads": 17,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 30
+    "wilson": 0
   },
   {
     "id": "bauhaus-egg",
@@ -14825,10 +14810,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/bauhaus-radiate.png",
     "wilson": 0,
     "downloads": 15,
-    "dateAdded": "2026-09-25",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 20
+    "dateAdded": "2026-09-25"
   },
   {
     "id": "cat-portal",
@@ -15428,10 +15410,7 @@
     "wilson": 0,
     "downloads": 30,
     "dateAdded": "2026-09-25",
-    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/read-print.png",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 10
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/read-print.png"
   },
   {
     "id": "record",
@@ -15642,10 +15621,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/velley-drive.png",
     "wilson": 0,
     "downloads": 25,
-    "dateAdded": "2026-09-25",
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 160
+    "dateAdded": "2026-09-25"
   },
   {
     "id": "vhs",
@@ -16528,10 +16504,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
     "downloads": 17,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-01",
-    "featuredPriority": 80
+    "wilson": 0
   },
   {
     "id": "screensaver-58",
@@ -18610,5 +18583,295 @@
     ],
     "dateAdded": "2026-12-01",
     "authorUrl": "https://en.wikipedia.org/wiki/en:Johan_Christian_Dahl"
+  },
+  {
+    "id": "starry-christmas-tree",
+    "title": "Starry Christmas Tree",
+    "author": "GDJ",
+    "category": [
+      "Minimalist",
+      "Art",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/starry-christmas-tree.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/starry-christmas-tree.png",
+    "tags": [
+      "tree",
+      "star",
+      "christmas",
+      "santa",
+      "ornamental",
+      "holiday",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/starry-christmas-tree.png",
+    "authorUrl": "https://openclipart.org/artist/GDJ"
+  },
+  {
+    "id": "black-cats-christmas-tree",
+    "title": "Black cats Christmas tree",
+    "author": "MissKaLem",
+    "category": [
+      "Abstract",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/black-cats-christmas-tree.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/black-cats-christmas-tree.png",
+    "tags": [
+      "cat",
+      "christmas",
+      "tree",
+      "star",
+      "kitten",
+      "pet",
+      "animal",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/black-cats-christmas-tree.png",
+    "authorUrl": "https://openclipart.org/artist/MissKaLem"
+  },
+  {
+    "id": "bouquet-illustration",
+    "title": "Bouquet Illustration",
+    "author": "GDJ",
+    "category": [
+      "Art",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/bouquet-illustration.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/bouquet-illustration.png",
+    "tags": [
+      "illustration",
+      "flower",
+      "floral",
+      "decorative",
+      "bouquet",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/bouquet-illustration.png",
+    "authorUrl": "https://openclipart.org/artist/GDJ"
+  },
+  {
+    "id": "christmas-tree",
+    "title": "Christmas Tree",
+    "author": "pitr",
+    "category": [
+      "Minimalist",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/christmas-tree.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/christmas-tree.png",
+    "tags": [
+      "tree",
+      "star",
+      "christmas",
+      "santa",
+      "ornamental",
+      "gifts",
+      "holiday",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-tree.png",
+    "authorUrl": "https://openclipart.org/artist/pitr"
+  },
+  {
+    "id": "christmas-greeting-with-snowman",
+    "title": "Christmas greeting with snowman",
+    "author": "liftarn",
+    "category": [
+      "Minimalist",
+      "Art",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/christmas-greeting-with-snowman.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/christmas-greeting-with-snowman.png",
+    "tags": [
+      "christmas",
+      "snowman",
+      "xmas",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-greeting-with-snowman.png",
+    "authorUrl": "https://openclipart.org/artist/liftarn"
+  },
+  {
+    "id": "merry-christmas",
+    "title": "Merry Christmas",
+    "author": "liftarn",
+    "category": [
+      "Minimalist",
+      "Art",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/merry-christmas.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/merry-christmas.png",
+    "tags": [
+      "chtistmas",
+      "holiday",
+      "winter",
+      "cap",
+      "hat",
+      "antlers",
+      "greeting",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas.png",
+    "authorUrl": "https://openclipart.org/artist/liftarn"
+  },
+  {
+    "id": "merry-christmas-2",
+    "title": "Merry Christmas",
+    "author": "chtistmas, holiday, winter",
+    "category": [
+      "Minimalist",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/merry-christmas-2.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/merry-christmas-2.png",
+    "tags": [
+      "chtistmas",
+      "holiday",
+      "winter",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas-2.png"
+  },
+  {
+    "id": "christmas-tree-2",
+    "title": "Christmas tree",
+    "author": "jpenrici",
+    "category": [
+      "Minimalist",
+      "Nature",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/christmas-tree-2.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/christmas-tree-2.png",
+    "tags": [
+      "christmas",
+      "tree",
+      "star",
+      "glow",
+      "neon",
+      "xmas",
+      "decorative",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-tree-2.png",
+    "authorUrl": "https://openclipart.org/artist/jpenrici"
+  },
+  {
+    "id": "purple-floral-frame",
+    "title": "Purple Floral Frame",
+    "author": "j4p4n",
+    "category": [
+      "Minimalist",
+      "Abstract",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/purple-floral-frame.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/purple-floral-frame.png",
+    "tags": [
+      "frame",
+      "floral",
+      "purple",
+      "retro",
+      "vintage",
+      "flowers",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/purple-floral-frame.png",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "santa-in-the-sky",
+    "title": "Santa in the sky",
+    "author": "Chrisdesign",
+    "category": [
+      "Fantasy",
+      "Art",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/santa-in-the-sky.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/santa-in-the-sky.png",
+    "tags": [
+      "star",
+      "christmas",
+      "santa",
+      "moon",
+      "holiday",
+      "xmas",
+      "sky",
+      "sleigh",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-02",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/santa-in-the-sky.png",
+    "authorUrl": "https://openclipart.org/artist/Chrisdesign"
   }
 ]
