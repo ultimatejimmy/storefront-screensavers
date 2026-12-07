@@ -18895,5 +18895,145 @@
     "authorUrl": "https://openclipart.org/artist/Chrisdesign",
     "downloads": 7,
     "wilson": 0
+  },
+  {
+    "id": "van-gogh-self-portrait",
+    "title": "Van Gogh Self Portrait",
+    "author": "GDJ",
+    "category": [
+      "Art",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/van-gogh-self-portrait.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/van-gogh-self-portrait.png",
+    "tags": [
+      "art",
+      "portrait",
+      "Van Gogh",
+      "painter",
+      "artist",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-07",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/van-gogh-self-portrait.png",
+    "authorUrl": "https://openclipart.org/artist/GDJ"
+  },
+  {
+    "id": "van-gogh-starry-night",
+    "title": "Van Gogh Starry Night",
+    "author": "GDJ",
+    "category": [
+      "Art",
+      "Pop Culture",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/van-gogh-starry-night.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/van-gogh-starry-night.png",
+    "tags": [
+      "art",
+      "portrait",
+      "Van Gogh",
+      "painter",
+      "artist",
+      "night starry",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-07",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/van-gogh-starry-night.png",
+    "authorUrl": "https://openclipart.org/artist/GDJ"
+  },
+  {
+    "id": "mayans",
+    "title": "Mayans",
+    "author": "emeza",
+    "category": [
+      "Art",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/mayans.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/mayans.png",
+    "tags": [
+      "art",
+      "culture",
+      "mayan",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-07",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/mayans.png",
+    "authorUrl": "https://openclipart.org/artist/emeza"
+  },
+  {
+    "id": "yule-troubles",
+    "title": "Yule Troubles",
+    "author": "philx",
+    "category": [
+      "Art",
+      "Pop Culture"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/yule-troubles.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/yule-troubles.jpg",
+    "tags": [
+      "scan",
+      "troll",
+      "cat",
+      "yule",
+      "cyprus",
+      "iceland"
+    ],
+    "dateAdded": "2026-12-07",
+    "authorUrl": "https://openclipart.org/artist/philx"
+  },
+  {
+    "id": "tsunami-and-the-city",
+    "title": "Tsunami and the City",
+    "author": "j4p4n",
+    "category": [
+      "Minimalist",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/tsunami-and-the-city.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/tsunami-and-the-city.png",
+    "tags": [
+      "ocean",
+      "tsunami",
+      "city",
+      "skyline",
+      "wave",
+      "tide",
+      "nature",
+      "natural",
+      "disaster",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-07",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/tsunami-and-the-city.png",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
   }
 ]
