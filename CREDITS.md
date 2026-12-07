@@ -601,3 +601,8 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Christmas tree | jpenrici | Minimalist, Nature, Pop Culture, Transparent | Community Share | jpenrici |
 | Purple Floral Frame | j4p4n | Minimalist, Abstract, Transparent | Community Share | j4p4n |
 | Santa in the sky | Chrisdesign | Fantasy, Art, Pop Culture, Transparent | Community Share | Chrisdesign |
+| Van Gogh Self Portrait | GDJ | Art, Pop Culture, Transparent | Community Share | GDJ |
+| Van Gogh Starry Night | GDJ | Art, Pop Culture, Transparent | Community Share | GDJ |
+| Mayans | emeza | Art, Transparent | Community Share | emeza |
+| Yule Troubles | philx | Art, Pop Culture | Community Share | philx |
+| Tsunami and the City | j4p4n | Minimalist, Nature, Transparent | Community Share | j4p4n |
