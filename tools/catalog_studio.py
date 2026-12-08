@@ -349,6 +349,30 @@ def generate_default_tags(title, category=None):
         tags.add('screensaver')
     return sorted(list(tags))
 
+def pull_latest():
+    """Pull the latest catalog from GitHub so new submissions show up locally.
+
+    Uses --rebase --autostash so local studio edits are kept on top of upstream.
+    Returns (ok, message); never raises.
+    """
+    import subprocess
+    try:
+        proc = subprocess.run(
+            ['git', 'pull', '--rebase', '--autostash'],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
+        )
+    except Exception as e:
+        msg = f"git pull failed: {e}"
+        print(f"Warning: {msg}")
+        return False, msg
+    if proc.returncode != 0:
+        subprocess.run(['git', 'rebase', '--abort'], cwd=REPO_ROOT, capture_output=True)
+        msg = (proc.stderr or proc.stdout).strip()
+        print(f"Warning: could not pull latest catalog from GitHub:\n{msg}")
+        return False, msg
+    print(f"  Catalog up to date with GitHub: {proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else 'ok'}")
+    return True, proc.stdout.strip()
+
 def sync_all_catalog():
     """
     Comprehensive Catalog Sync:
@@ -359,6 +383,13 @@ def sync_all_catalog():
     5. Regenerates CREDITS.md.
     6. Creates an automatic snapshot backup and saves cleaned screensavers.json.
     """
+    pulled, pull_msg = pull_latest()
+    if not pulled:
+        return {
+            "success": False,
+            "error": f"Could not pull latest catalog from GitHub, so sync was stopped to avoid overwriting newer screensavers. Details: {pull_msg}",
+            "git": {"committed": False, "pushed": False, "message": pull_msg},
+        }
     catalog = load_catalog()
     create_backup()
 
@@ -566,7 +597,7 @@ def sync_all_catalog():
                 git_result["pushed"] = True
                 git_result["message"] = "Working directory was clean. Pushed latest commits to GitHub!"
             else:
-                git_result["message"] = "Working directory is already clean and in sync."
+                git_result["message"] = f"Nothing new to commit, but git push failed: {push_proc.stderr.strip() or push_proc.stdout.strip()}"
     except Exception as e:
         git_result["message"] = f"Git operation failed: {e}"
 
@@ -1904,6 +1935,7 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
 
 
 def run_server(port=5173, auto_open=True):
+    pull_latest()
     server_address = ('127.0.0.1', port)
     try:
         httpd = HTTPServer(server_address, CatalogStudioHandler)
