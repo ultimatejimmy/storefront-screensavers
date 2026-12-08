@@ -139,5 +139,40 @@
     "pinned": false,
     "from": null,
     "until": null
+  },
+  {
+    "id": "happy-holidays",
+    "title": "Happy Holidays",
+    "description": "",
+    "curator": "Maintainer",
+    "status": "draft",
+    "items": [
+      "outchy-the-grinch-grumpy-scowl",
+      "santa-in-the-sky",
+      "black-cats-christmas-tree",
+      "christmas-greeting-with-snowman",
+      "screensaver-10",
+      "screensaver-96",
+      "whisperingsea4-dark-celestial-constellations",
+      "wh-k8l697",
+      "starry-christmas-tree",
+      "christmas-tree",
+      "merry-christmas",
+      "merry-christmas-2",
+      "christmas-tree-2",
+      "holy-family-in-stained-glass",
+      "outchy-the-grinch-wicked-grin",
+      "whisperingsea4-atmospheric-mist-valley"
+    ],
+    "coverMode": "auto",
+    "coverItemId": null,
+    "coverLayout": "grid",
+    "coverHash": "22e62ef00cc8",
+    "dateAdded": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "priority": 0,
+    "pinned": true,
+    "from": null,
+    "until": "2027-01-02"
   }
 ]
