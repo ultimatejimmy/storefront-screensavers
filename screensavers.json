@@ -9557,7 +9557,10 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-the-grinch-wicked-grin.png",
     "wilson": 0,
     "downloads": 18,
-    "dateAdded": "2026-08-16"
+    "dateAdded": "2026-08-16",
+    "featured": true,
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 10
   },
   {
     "id": "outchy-the-grinch-grumpy-scowl",
@@ -9592,7 +9595,10 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-the-grinch-grumpy-scowl.png",
     "wilson": 0,
     "downloads": 44,
-    "dateAdded": "2026-08-16"
+    "dateAdded": "2026-08-16",
+    "featured": true,
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 100
   },
   {
     "id": "outchy-carl-fredricksen-up",
@@ -13709,7 +13715,10 @@
     ],
     "wilson": 0,
     "downloads": 14,
-    "dateAdded": "2026-09-13"
+    "dateAdded": "2026-09-13",
+    "featured": true,
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 20
   },
   {
     "id": "woman-face",
@@ -18620,7 +18629,8 @@
     "downloads": 8,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 80
   },
   {
     "id": "black-cats-christmas-tree",
@@ -18654,7 +18664,8 @@
     "downloads": 1,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 110
   },
   {
     "id": "bouquet-illustration",
@@ -18717,7 +18728,8 @@
     "downloads": 11,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 90
   },
   {
     "id": "christmas-greeting-with-snowman",
@@ -18747,7 +18759,8 @@
     "downloads": 1,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 70
   },
   {
     "id": "merry-christmas",
@@ -18782,7 +18795,8 @@
     "downloads": 5,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 40
   },
   {
     "id": "merry-christmas-2",
@@ -18810,7 +18824,8 @@
     "downloads": 4,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 30
   },
   {
     "id": "christmas-tree-2",
@@ -18845,7 +18860,8 @@
     "downloads": 4,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 50
   },
   {
     "id": "purple-floral-frame",
@@ -18912,7 +18928,8 @@
     "downloads": 8,
     "wilson": 0,
     "featured": true,
-    "featuredUntil": "2026-12-31"
+    "featuredUntil": "2026-12-31",
+    "featuredPriority": 60
   },
   {
     "id": "van-gogh-self-portrait",
