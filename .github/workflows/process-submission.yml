@@ -13,8 +13,11 @@ permissions:
 
 jobs:
   process-submission:
+    # Closed issues were already processed (their body now points at our own catalog
+    # thumbnails), so comments on them must not re-run validation. Reopen to reprocess.
     if: |
       !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
       (contains(github.event.issue.title, 'Screensaver Submission') || contains(github.event.issue.title, 'screensaver') || contains(github.event.issue.title, 'Screensaver') || contains(github.event.issue.title, 'Wallpaper') || contains(github.event.issue.title, 'wallpaper') || contains(github.event.issue.labels.*.name, 'screensaver') || contains(github.event.issue.labels.*.name, 'submission')) && github.event.sender.type != 'Bot'
     runs-on: ubuntu-latest
 
@@ -96,6 +99,9 @@ jobs:
               if re.search(r'^https?://(?:www\.)?github\.com/(?!user-attachments/)', u, re.IGNORECASE):
                   return False
               if re.search(r'github\.io/storefront-screensavers/?(?:#.*)?$', u, re.IGNORECASE):
+                  return False
+              # Never treat our own generated thumbnails as a submitted image
+              if re.search(r'raw\.githubusercontent\.com/ultimatejimmy/storefront-screensavers/[^/]+/images/thumbnails/', u, re.IGNORECASE):
                   return False
               return True
 

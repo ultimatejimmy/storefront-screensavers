@@ -17688,43 +17688,53 @@
     "id": "blood",
     "title": "Blood",
     "author": "scro2003",
-    "category": "Abstract",
+    "category": [
+      "Abstract",
+      "Transparent"
+    ],
     "compatibility": [
       "Kindle",
       "Kobo",
       "Boox"
     ],
-    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood.jpg",
-    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood.jpg",
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood.png",
     "tags": [
       "blood",
-      "splat"
+      "splat",
+      "transparent"
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/scro2003",
     "downloads": 2,
-    "wilson": 0
+    "wilson": 0,
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/blood.png"
   },
   {
     "id": "blood2",
     "title": "Blood2",
     "author": "scro2003",
-    "category": "Abstract",
+    "category": [
+      "Abstract",
+      "Transparent"
+    ],
     "compatibility": [
       "Kindle",
       "Kobo",
       "Boox"
     ],
-    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood2.jpg",
-    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood2.jpg",
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood2.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood2.png",
     "tags": [
       "blood",
-      "splat"
+      "splat",
+      "transparent"
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/scro2003",
     "downloads": 2,
-    "wilson": 0
+    "wilson": 0,
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/blood2.png"
   },
   {
     "id": "ink-boy",
