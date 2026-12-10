@@ -609,3 +609,4 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Indian Woman | gnokii | Minimalist, Art, Religion, Transparent | Community Share | gnokii |
 | Arjuna and Draupadi | j4p4n | Art, Religion | Community Share | j4p4n |
 | Shiva and Parvati | philx | Art, Religion | Community Share | philx |
+| Transparent Pit | shuvashish76 | Minimalist, Abstract, Transparent | Community Share | shuvashish76 |
