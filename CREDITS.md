@@ -606,3 +606,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Mayans | emeza | Art, Transparent | Community Share | emeza |
 | Yule Troubles | philx | Art, Pop Culture | Community Share | philx |
 | Tsunami and the City | j4p4n | Minimalist, Nature, Transparent | Community Share | j4p4n |
+| Indian Woman | gnokii | Minimalist, Art, Religion, Transparent | Community Share | gnokii |
+| Arjuna and Draupadi | j4p4n | Art, Religion | Community Share | j4p4n |
+| Shiva and Parvati | philx | Art, Religion | Community Share | philx |

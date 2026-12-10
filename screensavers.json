@@ -19041,5 +19041,98 @@
     "dateAdded": "2026-12-07",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/tsunami-and-the-city.png",
     "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "indian-woman",
+    "title": "Indian Woman",
+    "author": "gnokii",
+    "category": [
+      "Minimalist",
+      "Art",
+      "Religion",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/indian-woman.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/indian-woman.png",
+    "tags": [
+      "India",
+      "Indian",
+      "girl",
+      "woman",
+      "namastey",
+      "hindu",
+      "culture",
+      "greeting",
+      "bindi",
+      "sticker",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-10",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/indian-woman.png",
+    "authorUrl": "https://openclipart.org/artist/gnokii"
+  },
+  {
+    "id": "arjuna-and-draupadi",
+    "title": "Arjuna and Draupadi",
+    "author": "j4p4n",
+    "category": [
+      "Art",
+      "Religion"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/arjuna-and-draupadi.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/arjuna-and-draupadi.jpg",
+    "tags": [
+      "India",
+      "Indian",
+      "Arjuna",
+      "Draupadi",
+      "mythology",
+      "culture",
+      "couple",
+      "love"
+    ],
+    "dateAdded": "2026-12-10",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "shiva-and-parvati",
+    "title": "Shiva and Parvati",
+    "author": "philx",
+    "category": [
+      "Art",
+      "Religion"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/shiva-and-parvati.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/shiva-and-parvati.jpg",
+    "tags": [
+      "Shiva",
+      "Parvati",
+      "culture",
+      "religion",
+      "hindu",
+      "mythology",
+      "India",
+      "Indian",
+      "god",
+      "love",
+      "couple"
+    ],
+    "dateAdded": "2026-12-10",
+    "authorUrl": "https://openclipart.org/artist/philx"
   }
 ]
