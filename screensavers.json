@@ -15381,7 +15381,7 @@
     ],
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "wilson": 0,
-    "downloads": 25,
+    "downloads": 26,
     "dateAdded": "2026-09-25",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/read-book.png"
   },
@@ -15438,7 +15438,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/record.png",
     "wilson": 0,
-    "downloads": 26,
+    "downloads": 27,
     "dateAdded": "2026-09-25"
   },
   {
@@ -15649,7 +15649,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/vhs.png",
     "wilson": 0.20654329147389294,
-    "downloads": 43,
+    "downloads": 44,
     "dateAdded": "2026-09-25",
     "likes": 1
   },
@@ -18618,7 +18618,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/starry-christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/GDJ",
     "downloads": 8,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "black-cats-christmas-tree",
@@ -18650,7 +18652,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/black-cats-christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/MissKaLem",
     "downloads": 1,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "bouquet-illustration",
@@ -18711,7 +18715,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/pitr",
     "downloads": 11,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "christmas-greeting-with-snowman",
@@ -18739,7 +18745,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-greeting-with-snowman.png",
     "authorUrl": "https://openclipart.org/artist/liftarn",
     "downloads": 1,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "merry-christmas",
@@ -18772,7 +18780,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas.png",
     "authorUrl": "https://openclipart.org/artist/liftarn",
     "downloads": 5,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "merry-christmas-2",
@@ -18798,7 +18808,9 @@
     "dateAdded": "2026-12-02",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas-2.png",
     "downloads": 4,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "christmas-tree-2",
@@ -18831,7 +18843,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-tree-2.png",
     "authorUrl": "https://openclipart.org/artist/jpenrici",
     "downloads": 4,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "purple-floral-frame",
@@ -18896,7 +18910,9 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/santa-in-the-sky.png",
     "authorUrl": "https://openclipart.org/artist/Chrisdesign",
     "downloads": 8,
-    "wilson": 0
+    "wilson": 0,
+    "featured": true,
+    "featuredUntil": "2026-12-31"
   },
   {
     "id": "van-gogh-self-portrait",
