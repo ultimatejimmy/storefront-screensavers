@@ -19140,5 +19140,28 @@
     ],
     "dateAdded": "2026-12-10",
     "authorUrl": "https://openclipart.org/artist/philx"
+  },
+  {
+    "id": "transparent-pit",
+    "title": "Transparent Pit",
+    "author": "shuvashish76",
+    "category": [
+      "Minimalist",
+      "Abstract",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/transparent-pit.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/transparent-pit.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2026-12-10",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/transparent-pit.png",
+    "authorUrl": "https://openclipart.org/artist/shuvashish76"
   }
 ]
