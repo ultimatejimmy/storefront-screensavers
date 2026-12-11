@@ -35,7 +35,7 @@
       "woods"
     ],
     "wilson": 0,
-    "downloads": 368,
+    "downloads": 371,
     "dateAdded": "2026-08-10"
   },
   {
@@ -68,7 +68,7 @@
     ],
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 83,
+    "downloads": 84,
     "dateAdded": "2026-08-10"
   },
   {
@@ -135,7 +135,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 64,
+    "downloads": 65,
     "dateAdded": "2026-08-10"
   },
   {
@@ -163,7 +163,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 1073,
+    "downloads": 1080,
     "dateAdded": "2026-08-10"
   },
   {
@@ -214,7 +214,7 @@
       "trash"
     ],
     "wilson": 0,
-    "downloads": 85,
+    "downloads": 86,
     "dateAdded": "2026-08-10"
   },
   {
@@ -375,7 +375,7 @@
       "traditional"
     ],
     "wilson": 0,
-    "downloads": 32,
+    "downloads": 34,
     "dateAdded": "2026-08-14"
   },
   {
@@ -481,7 +481,7 @@
       "simple"
     ],
     "wilson": 0,
-    "downloads": 52,
+    "downloads": 56,
     "dateAdded": "2026-08-14"
   },
   {
@@ -522,7 +522,7 @@
       "summit"
     ],
     "wilson": 0,
-    "downloads": 87,
+    "downloads": 88,
     "dateAdded": "2026-08-14"
   },
   {
@@ -588,7 +588,7 @@
       "wooden"
     ],
     "wilson": 0,
-    "downloads": 197,
+    "downloads": 198,
     "dateAdded": "2026-08-14"
   },
   {
@@ -620,9 +620,10 @@
       "orbit",
       "sci-fi"
     ],
-    "wilson": 0,
+    "wilson": 0.20654329147389294,
     "downloads": 27,
-    "dateAdded": "2026-08-14"
+    "dateAdded": "2026-08-14",
+    "likes": 1
   },
   {
     "id": "nasa-jupiter-great-red-spot",
@@ -687,7 +688,7 @@
       "wizard"
     ],
     "wilson": 0,
-    "downloads": 54,
+    "downloads": 55,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1029,7 +1030,7 @@
       "way"
     ],
     "wilson": 0,
-    "downloads": 61,
+    "downloads": 63,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1058,7 +1059,7 @@
       "nature"
     ],
     "wilson": 0,
-    "downloads": 131,
+    "downloads": 132,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1089,7 +1090,7 @@
       "snuggled"
     ],
     "wilson": 0,
-    "downloads": 50,
+    "downloads": 52,
     "dateAdded": "2026-08-15"
   },
   {
@@ -1173,7 +1174,7 @@
     ],
     "likes": 3,
     "wilson": 0.4384939195509822,
-    "downloads": 531,
+    "downloads": 533,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1300,7 +1301,7 @@
       "view"
     ],
     "wilson": 0,
-    "downloads": 102,
+    "downloads": 103,
     "dateAdded": "2026-08-16"
   },
   {
@@ -1326,7 +1327,7 @@
       "fine art"
     ],
     "wilson": 0,
-    "downloads": 23,
+    "downloads": 25,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1397,7 +1398,7 @@
       "sunset"
     ],
     "wilson": 0,
-    "downloads": 19,
+    "downloads": 20,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1443,7 +1444,7 @@
       "woodblock"
     ],
     "wilson": 0,
-    "downloads": 263,
+    "downloads": 267,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1473,7 +1474,7 @@
       "virgin"
     ],
     "wilson": 0,
-    "downloads": 13,
+    "downloads": 14,
     "dateAdded": "2026-08-14"
   },
   {
@@ -1527,7 +1528,7 @@
       "self"
     ],
     "wilson": 0,
-    "downloads": 23,
+    "downloads": 24,
     "dateAdded": "2026-08-14"
   },
   {
@@ -2098,7 +2099,7 @@
       "woman"
     ],
     "wilson": 0,
-    "downloads": 26,
+    "downloads": 27,
     "dateAdded": "2026-08-14"
   },
   {
@@ -2410,7 +2411,7 @@
       "window"
     ],
     "wilson": 0,
-    "downloads": 351,
+    "downloads": 352,
     "dateAdded": "2026-08-15"
   },
   {
@@ -2454,7 +2455,7 @@
     ],
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 314,
+    "downloads": 315,
     "dateAdded": "2026-08-15"
   },
   {
@@ -2853,7 +2854,7 @@
       "simple"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 145,
+    "downloads": 146,
     "dateAdded": "2026-08-15",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/wh-jedx5w.png",
     "likes": 1
@@ -3255,7 +3256,7 @@
       "urban"
     ],
     "wilson": 0,
-    "downloads": 60,
+    "downloads": 61,
     "dateAdded": "2026-08-14"
   },
   {
@@ -4767,7 +4768,7 @@
       "pixel"
     ],
     "wilson": 0,
-    "downloads": 71,
+    "downloads": 72,
     "dateAdded": "2026-08-15",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/wh-qrmykq.png"
   },
@@ -5102,7 +5103,7 @@
     ],
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 607,
+    "downloads": 609,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5138,7 +5139,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 266,
+    "downloads": 268,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5175,7 +5176,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 334,
+    "downloads": 336,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5431,7 +5432,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 498,
+    "downloads": 501,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5504,7 +5505,7 @@
       "trolley bus"
     ],
     "wilson": 0,
-    "downloads": 404,
+    "downloads": 405,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5615,7 +5616,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 177,
+    "downloads": 178,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5912,7 +5913,7 @@
       "wind blown"
     ],
     "wilson": 0,
-    "downloads": 113,
+    "downloads": 114,
     "dateAdded": "2026-08-15"
   },
   {
@@ -5949,7 +5950,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 136,
+    "downloads": 137,
     "dateAdded": "2026-08-15"
   },
   {
@@ -6527,7 +6528,7 @@
       "underwater monster"
     ],
     "wilson": 0,
-    "downloads": 42,
+    "downloads": 44,
     "dateAdded": "2026-08-15"
   },
   {
@@ -6635,7 +6636,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 422,
+    "downloads": 424,
     "dateAdded": "2026-08-15"
   },
   {
@@ -6965,7 +6966,7 @@
       "woodcut"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 160,
+    "downloads": 161,
     "dateAdded": "2026-08-15",
     "likes": 1
   },
@@ -7002,7 +7003,7 @@
       "winged reaper"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 71,
+    "downloads": 72,
     "dateAdded": "2026-08-15",
     "likes": 1
   },
@@ -7075,7 +7076,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 136,
+    "downloads": 138,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7184,7 +7185,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 212,
+    "downloads": 214,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7220,7 +7221,7 @@
       "urban giants"
     ],
     "wilson": 0,
-    "downloads": 618,
+    "downloads": 622,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7328,7 +7329,7 @@
     ],
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 354,
+    "downloads": 355,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7363,7 +7364,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 160,
+    "downloads": 161,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7400,7 +7401,7 @@
     ],
     "likes": 3,
     "wilson": 0.4384939195509822,
-    "downloads": 893,
+    "downloads": 896,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7511,7 +7512,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 640,
+    "downloads": 645,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7623,7 +7624,7 @@
     ],
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 278,
+    "downloads": 279,
     "dateAdded": "2026-08-15"
   },
   {
@@ -7661,7 +7662,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-luffy-gear-5-vs-kaido.png",
     "wilson": 0,
-    "downloads": 170,
+    "downloads": 171,
     "dateAdded": "2026-08-16"
   },
   {
@@ -7810,7 +7811,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-howls-moving-castle-color.png",
     "wilson": 0.20654329147389294,
-    "downloads": 768,
+    "downloads": 770,
     "dateAdded": "2026-08-16",
     "likes": 1
   },
@@ -7920,7 +7921,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-reading-time-typography.png",
     "wilson": 0.20654329147389294,
-    "downloads": 285,
+    "downloads": 287,
     "dateAdded": "2026-08-16",
     "likes": 1
   },
@@ -8140,7 +8141,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-bart-simpson-slouch.png",
     "wilson": 0.20654329147389294,
-    "downloads": 24,
+    "downloads": 25,
     "dateAdded": "2026-08-16",
     "likes": 1
   },
@@ -8178,7 +8179,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-captain-caveman.png",
     "wilson": 0,
-    "downloads": 13,
+    "downloads": 14,
     "dateAdded": "2026-08-16"
   },
   {
@@ -8359,7 +8360,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-great-wave-crest-hokusai-ink.png",
     "likes": 5,
     "wilson": 0.565508505247919,
-    "downloads": 1925,
+    "downloads": 1927,
     "dateAdded": "2026-08-16"
   },
   {
@@ -8580,7 +8581,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-towering-book-stack.png",
     "wilson": 0,
-    "downloads": 93,
+    "downloads": 94,
     "dateAdded": "2026-08-16"
   },
   {
@@ -8763,7 +8764,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-bulbasaur-peeking-corner.png",
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 329,
+    "downloads": 330,
     "dateAdded": "2026-08-16"
   },
   {
@@ -8869,7 +8870,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-charlie-brown-and-snoopy.png",
     "wilson": 0.20654329147389294,
-    "downloads": 278,
+    "downloads": 279,
     "dateAdded": "2026-08-16",
     "likes": 1
   },
@@ -9160,7 +9161,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-happy-dog-reading-book.png",
     "wilson": 0,
-    "downloads": 51,
+    "downloads": 52,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9413,7 +9414,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-intricate-mechanical-gearwork.png",
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 495,
+    "downloads": 496,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9485,7 +9486,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-silverback-gorilla-reading-book.png",
     "wilson": 0,
-    "downloads": 97,
+    "downloads": 98,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9633,7 +9634,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-carl-fredricksen-up.png",
     "wilson": 0,
-    "downloads": 21,
+    "downloads": 22,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9669,7 +9670,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-reading-is-my-happy-place.png",
     "wilson": 0.3423719528896193,
-    "downloads": 164,
+    "downloads": 165,
     "dateAdded": "2026-08-16",
     "likes": 2
   },
@@ -9740,7 +9741,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-homer-simpson-kilroy-peeking.png",
     "wilson": 0,
-    "downloads": 114,
+    "downloads": 116,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9777,7 +9778,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-girl-glasses-reading-book.png",
     "wilson": 0,
-    "downloads": 30,
+    "downloads": 31,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9851,7 +9852,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-kirby-corner-companion.png",
     "wilson": 0,
-    "downloads": 174,
+    "downloads": 175,
     "dateAdded": "2026-08-16"
   },
   {
@@ -9923,7 +9924,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-grand-classical-library-hall.png",
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 579,
+    "downloads": 581,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10034,7 +10035,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-marvin-the-martian.png",
     "wilson": 0,
-    "downloads": 36,
+    "downloads": 37,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10141,7 +10142,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-mind-control-brain-helmet.png",
     "wilson": 0,
-    "downloads": 136,
+    "downloads": 138,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10360,7 +10361,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-no-regrets-bookish-quote.png",
     "wilson": 0,
-    "downloads": 13,
+    "downloads": 14,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10397,7 +10398,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-ancient-leather-tomes-stack.png",
     "wilson": 0,
-    "downloads": 51,
+    "downloads": 52,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10506,7 +10507,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-hand-holding-skull-grimoire.png",
     "wilson": 0,
-    "downloads": 178,
+    "downloads": 180,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10649,7 +10650,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-popeye-reading-large-book.png",
     "wilson": 0,
-    "downloads": 11,
+    "downloads": 13,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10723,7 +10724,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-ripped-paper-hole-reveal.png",
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 672,
+    "downloads": 674,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10759,7 +10760,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-crinkled-plastic-wrap-texture.png",
     "likes": 3,
     "wilson": 0.4384939195509822,
-    "downloads": 362,
+    "downloads": 363,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10869,7 +10870,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-dexters-laboratory.png",
     "wilson": 0,
-    "downloads": 37,
+    "downloads": 38,
     "dateAdded": "2026-08-16"
   },
   {
@@ -10906,7 +10907,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-scottish-terrier-reading-glasses.png",
     "wilson": 0.20654329147389294,
-    "downloads": 14,
+    "downloads": 15,
     "dateAdded": "2026-08-16",
     "likes": 1
   },
@@ -10981,7 +10982,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-skeleton-reading-open-book.png",
     "wilson": 0,
-    "downloads": 115,
+    "downloads": 116,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11018,7 +11019,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-gothic-skull-ornamental-border.png",
     "wilson": 0,
-    "downloads": 284,
+    "downloads": 285,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11055,7 +11056,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-botanical-floral-skull.png",
     "wilson": 0,
-    "downloads": 656,
+    "downloads": 658,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11092,7 +11093,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-snoopy-reading-on-doghouse.png",
     "wilson": 0,
-    "downloads": 561,
+    "downloads": 563,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11381,7 +11382,7 @@
     ],
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-superman-reading-book.png",
     "wilson": 0,
-    "downloads": 53,
+    "downloads": 55,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11491,7 +11492,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-simons-cat-sleeping-ledge.png",
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 451,
+    "downloads": 453,
     "dateAdded": "2026-08-16"
   },
   {
@@ -11768,7 +11769,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 403,
+    "downloads": 406,
     "dateAdded": "2026-08-19"
   },
   {
@@ -11825,7 +11826,7 @@
       "star wars"
     ],
     "wilson": 0,
-    "downloads": 287,
+    "downloads": 288,
     "dateAdded": "2026-08-19"
   },
   {
@@ -12150,7 +12151,7 @@
     ],
     "likes": 3,
     "wilson": 0.4384939195509822,
-    "downloads": 88,
+    "downloads": 89,
     "dateAdded": "2026-08-21"
   },
   {
@@ -12179,7 +12180,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 76,
+    "downloads": 77,
     "dateAdded": "2026-08-21"
   },
   {
@@ -12564,7 +12565,7 @@
     ],
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 46,
+    "downloads": 48,
     "dateAdded": "2026-08-28"
   },
   {
@@ -12843,7 +12844,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 63,
+    "downloads": 64,
     "dateAdded": "2026-09-03"
   },
   {
@@ -12914,7 +12915,7 @@
     ],
     "license": "Community Share",
     "wilson": 0.20654329147389294,
-    "downloads": 350,
+    "downloads": 353,
     "dateAdded": "2026-09-03",
     "likes": 1
   },
@@ -13036,7 +13037,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 73,
+    "downloads": 74,
     "dateAdded": "2026-09-03"
   },
   {
@@ -13060,7 +13061,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 147,
+    "downloads": 148,
     "dateAdded": "2026-09-03"
   },
   {
@@ -13084,7 +13085,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 63,
+    "downloads": 64,
     "dateAdded": "2026-09-03"
   },
   {
@@ -13108,7 +13109,7 @@
       "transparent"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 339,
+    "downloads": 341,
     "dateAdded": "2026-09-03",
     "likes": 1
   },
@@ -13550,7 +13551,7 @@
       "sci-fi"
     ],
     "wilson": 0,
-    "downloads": 14,
+    "downloads": 15,
     "dateAdded": "2026-09-12"
   },
   {
@@ -13600,7 +13601,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 30,
+    "downloads": 31,
     "dateAdded": "2026-09-12"
   },
   {
@@ -13771,7 +13772,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 122,
+    "downloads": 125,
     "dateAdded": "2026-09-14"
   },
   {
@@ -14168,7 +14169,7 @@
       "videogame"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 201,
+    "downloads": 202,
     "dateAdded": "2026-09-16",
     "likes": 1
   },
@@ -14195,7 +14196,7 @@
       "videogame"
     ],
     "wilson": 0,
-    "downloads": 182,
+    "downloads": 183,
     "dateAdded": "2026-09-16"
   },
   {
@@ -14325,7 +14326,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 98,
+    "downloads": 101,
     "dateAdded": "2026-09-16"
   },
   {
@@ -14356,7 +14357,7 @@
       "tuxedo sam"
     ],
     "wilson": 0,
-    "downloads": 55,
+    "downloads": 56,
     "dateAdded": "2026-09-16"
   },
   {
@@ -14517,7 +14518,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 24,
+    "downloads": 26,
     "dateAdded": "2026-09-16"
   },
   {
@@ -14562,7 +14563,7 @@
       "cat"
     ],
     "wilson": 0,
-    "downloads": 13,
+    "downloads": 14,
     "dateAdded": "2026-09-16"
   },
   {
@@ -14698,7 +14699,7 @@
       "spongebob"
     ],
     "wilson": 0,
-    "downloads": 36,
+    "downloads": 37,
     "dateAdded": "2026-09-19"
   },
   {
@@ -14848,7 +14849,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/cat-portal.png",
     "wilson": 0,
-    "downloads": 108,
+    "downloads": 109,
     "dateAdded": "2026-09-25"
   },
   {
@@ -14879,7 +14880,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/cats-looking-down.png",
     "wilson": 0,
-    "downloads": 107,
+    "downloads": 108,
     "dateAdded": "2026-09-25"
   },
   {
@@ -15719,7 +15720,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wppati/35_koreader_screensavers_with_transparency/",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/woman-scream.png",
     "wilson": 0,
-    "downloads": 152,
+    "downloads": 153,
     "dateAdded": "2026-09-25"
   },
   {
@@ -15781,7 +15782,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-101.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 15,
+    "downloads": 16,
     "wilson": 0
   },
   {
@@ -15811,7 +15812,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-103.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0.20654329147389294,
-    "downloads": 71,
+    "downloads": 73,
     "dateAdded": "2026-09-27",
     "likes": 1
   },
@@ -15840,7 +15841,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-104.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 15,
+    "downloads": 16,
     "dateAdded": "2026-09-27"
   },
   {
@@ -15868,7 +15869,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-105.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 25,
+    "downloads": 26,
     "wilson": 0
   },
   {
@@ -15896,7 +15897,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-107.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 19,
+    "downloads": 20,
     "wilson": 0
   },
   {
@@ -16039,7 +16040,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-17.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 24,
+    "downloads": 25,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16096,7 +16097,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-33.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 68,
+    "downloads": 69,
     "wilson": 0
   },
   {
@@ -16124,7 +16125,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-37.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0.20654329147389294,
-    "downloads": 48,
+    "downloads": 49,
     "dateAdded": "2026-09-27",
     "likes": 1
   },
@@ -16155,7 +16156,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-39.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 98,
+    "downloads": 101,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16185,7 +16186,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-4.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 47,
+    "downloads": 48,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16305,7 +16306,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-44.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 63,
+    "downloads": 64,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16360,7 +16361,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-46.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 39,
+    "downloads": 40,
     "wilson": 0.20654329147389294,
     "likes": 1
   },
@@ -16423,7 +16424,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-49.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 41,
+    "downloads": 42,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16539,7 +16540,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-58.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 95,
+    "downloads": 96,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16655,7 +16656,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-67.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "dateAdded": "2026-09-27",
-    "downloads": 19,
+    "downloads": 20,
     "wilson": 0
   },
   {
@@ -16684,7 +16685,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-68.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 110,
+    "downloads": 114,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16827,7 +16828,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-83.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 19,
+    "downloads": 20,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16854,7 +16855,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-87.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 34,
+    "downloads": 35,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16881,7 +16882,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-88.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 14,
+    "downloads": 15,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16909,7 +16910,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-95.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 60,
+    "downloads": 62,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16947,7 +16948,7 @@
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "likes": 1,
     "wilson": 0.20654329147389294,
-    "downloads": 98,
+    "downloads": 99,
     "dateAdded": "2026-09-27"
   },
   {
@@ -16974,7 +16975,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-98.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 14,
+    "downloads": 15,
     "dateAdded": "2026-09-27"
   },
   {
@@ -17002,7 +17003,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/screensaver-99.png",
     "sourceUrl": "https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/",
     "wilson": 0,
-    "downloads": 23,
+    "downloads": 24,
     "dateAdded": "2026-09-27"
   },
   {
@@ -17627,7 +17628,7 @@
     "dateAdded": "2026-10-29",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/skateboarder.png",
     "authorUrl": "https://openclipart.org/artist/cactus_cowboy",
-    "downloads": 1,
+    "downloads": 2,
     "wilson": 0
   },
   {
@@ -17741,7 +17742,7 @@
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/scro2003",
-    "downloads": 2,
+    "downloads": 3,
     "wilson": 0,
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/blood2.png"
   },
@@ -17926,7 +17927,7 @@
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/Lazur",
-    "downloads": 75,
+    "downloads": 76,
     "wilson": 0
   },
   {
@@ -18064,7 +18065,7 @@
       "taylor swift"
     ],
     "dateAdded": "2026-11-02",
-    "downloads": 3,
+    "downloads": 4,
     "wilson": 0
   },
   {
@@ -18323,7 +18324,7 @@
     "dateAdded": "2026-11-20",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/fragile-sky.png",
     "authorUrl": "https://openclipart.org/artist/GDJ",
-    "downloads": 18,
+    "downloads": 19,
     "wilson": 0
   },
   {
@@ -18413,7 +18414,7 @@
     "dateAdded": "2026-12-01",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/plum-blossoms.png",
     "authorUrl": "https://openclipart.org/artist/j4p4n",
-    "downloads": 3,
+    "downloads": 4,
     "wilson": 0
   },
   {
@@ -18735,7 +18736,7 @@
     "dateAdded": "2026-12-02",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/pitr",
-    "downloads": 12,
+    "downloads": 14,
     "wilson": 0,
     "featured": true,
     "featuredUntil": "2026-12-31",
@@ -18802,7 +18803,7 @@
     "dateAdded": "2026-12-02",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas.png",
     "authorUrl": "https://openclipart.org/artist/liftarn",
-    "downloads": 5,
+    "downloads": 6,
     "wilson": 0,
     "featured": true,
     "featuredUntil": "2026-12-31",
@@ -18831,7 +18832,7 @@
     ],
     "dateAdded": "2026-12-02",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/merry-christmas-2.png",
-    "downloads": 4,
+    "downloads": 5,
     "wilson": 0,
     "featured": true,
     "featuredUntil": "2026-12-31",
@@ -18999,7 +19000,7 @@
     "dateAdded": "2026-12-07",
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/van-gogh-starry-night.png",
     "authorUrl": "https://openclipart.org/artist/GDJ",
-    "downloads": 7,
+    "downloads": 8,
     "wilson": 0
   },
   {
@@ -19207,6 +19208,6 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/transparent-pit.png",
     "authorUrl": "https://openclipart.org/artist/shuvashish76",
     "wilson": 0,
-    "downloads": 1
+    "downloads": 2
   }
 ]
