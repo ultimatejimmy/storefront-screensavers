@@ -214,7 +214,7 @@
       "trash"
     ],
     "wilson": 0,
-    "downloads": 85,
+    "downloads": 84,
     "dateAdded": "2026-08-10"
   },
   {
@@ -5651,7 +5651,7 @@
       "transparent"
     ],
     "wilson": 0.20654329147389294,
-    "downloads": 93,
+    "downloads": 92,
     "dateAdded": "2026-08-15",
     "likes": 1
   },
@@ -7148,7 +7148,7 @@
       "transparent"
     ],
     "wilson": 0,
-    "downloads": 159,
+    "downloads": 158,
     "dateAdded": "2026-08-15"
   },
   {
@@ -10723,7 +10723,7 @@
     "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/outchy-ripped-paper-hole-reveal.png",
     "likes": 2,
     "wilson": 0.3423719528896193,
-    "downloads": 672,
+    "downloads": 671,
     "dateAdded": "2026-08-16"
   },
   {
@@ -14434,7 +14434,7 @@
     ],
     "authorUrl": "https://openclipart.org/artist/j4p4n",
     "wilson": 0,
-    "downloads": 36,
+    "downloads": 35,
     "dateAdded": "2026-09-16"
   },
   {
@@ -17697,43 +17697,53 @@
     "id": "blood",
     "title": "Blood",
     "author": "scro2003",
-    "category": "Abstract",
+    "category": [
+      "Abstract",
+      "Transparent"
+    ],
     "compatibility": [
       "Kindle",
       "Kobo",
       "Boox"
     ],
-    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood.jpg",
-    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood.jpg",
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood.png",
     "tags": [
       "blood",
-      "splat"
+      "splat",
+      "transparent"
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/scro2003",
     "downloads": 2,
-    "wilson": 0
+    "wilson": 0,
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/blood.png"
   },
   {
     "id": "blood2",
     "title": "Blood2",
     "author": "scro2003",
-    "category": "Abstract",
+    "category": [
+      "Abstract",
+      "Transparent"
+    ],
     "compatibility": [
       "Kindle",
       "Kobo",
       "Boox"
     ],
-    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood2.jpg",
-    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood2.jpg",
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/blood2.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/blood2.png",
     "tags": [
       "blood",
-      "splat"
+      "splat",
+      "transparent"
     ],
     "dateAdded": "2026-10-29",
     "authorUrl": "https://openclipart.org/artist/scro2003",
     "downloads": 2,
-    "wilson": 0
+    "wilson": 0,
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/blood2.png"
   },
   {
     "id": "ink-boy",
@@ -19080,5 +19090,121 @@
     "authorUrl": "https://openclipart.org/artist/j4p4n",
     "wilson": 0,
     "downloads": 1
+  },
+  {
+    "id": "indian-woman",
+    "title": "Indian Woman",
+    "author": "gnokii",
+    "category": [
+      "Minimalist",
+      "Art",
+      "Religion",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/indian-woman.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/indian-woman.png",
+    "tags": [
+      "India",
+      "Indian",
+      "girl",
+      "woman",
+      "namastey",
+      "hindu",
+      "culture",
+      "greeting",
+      "bindi",
+      "sticker",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-10",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/indian-woman.png",
+    "authorUrl": "https://openclipart.org/artist/gnokii"
+  },
+  {
+    "id": "arjuna-and-draupadi",
+    "title": "Arjuna and Draupadi",
+    "author": "j4p4n",
+    "category": [
+      "Art",
+      "Religion"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/arjuna-and-draupadi.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/arjuna-and-draupadi.jpg",
+    "tags": [
+      "India",
+      "Indian",
+      "Arjuna",
+      "Draupadi",
+      "mythology",
+      "culture",
+      "couple",
+      "love"
+    ],
+    "dateAdded": "2026-12-10",
+    "authorUrl": "https://openclipart.org/artist/j4p4n"
+  },
+  {
+    "id": "shiva-and-parvati",
+    "title": "Shiva and Parvati",
+    "author": "philx",
+    "category": [
+      "Art",
+      "Religion"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/shiva-and-parvati.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/shiva-and-parvati.jpg",
+    "tags": [
+      "Shiva",
+      "Parvati",
+      "culture",
+      "religion",
+      "hindu",
+      "mythology",
+      "India",
+      "Indian",
+      "god",
+      "love",
+      "couple"
+    ],
+    "dateAdded": "2026-12-10",
+    "authorUrl": "https://openclipart.org/artist/philx"
+  },
+  {
+    "id": "transparent-pit",
+    "title": "Transparent Pit",
+    "author": "shuvashish76",
+    "category": [
+      "Minimalist",
+      "Abstract",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/transparent-pit.png",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/transparent-pit.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2026-12-10",
+    "pluginThumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/plugin/transparent-pit.png",
+    "authorUrl": "https://openclipart.org/artist/shuvashish76"
   }
 ]
