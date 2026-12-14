@@ -246,6 +246,22 @@ def sync_collection_cover(col, force=False):
         print(f"Error syncing collection cover for {col.get('id')}: {e}")
     return False
 
+def collection_featured_fields(payload):
+    """Featured settings of a collection from an API payload.
+
+    Returns {} when not featured, so unfeaturing removes the keys entirely.
+    """
+    if not payload.get('featured'):
+        return {}
+    fields = {'featured': True}
+    until = str(payload.get('featuredUntil') or '').strip()
+    if until:
+        fields['featuredUntil'] = until
+    prio = int(payload.get('featuredPriority') or 0)
+    if prio:
+        fields['featuredPriority'] = prio
+    return fields
+
 def remove_items_from_collections(target_ids):
     """Remove target item IDs from all collections."""
     target_set = set(target_ids) if isinstance(target_ids, (list, set)) else {target_ids}
@@ -349,29 +365,173 @@ def generate_default_tags(title, category=None):
         tags.add('screensaver')
     return sorted(list(tags))
 
-def pull_latest():
-    """Pull the latest catalog from GitHub so new submissions show up locally.
+# Fields the GitHub bot and live metrics own. When both sides changed them, upstream wins.
+UPSTREAM_OWNED_FIELDS = {'downloads', 'wilson', 'likes', 'dislikes'}
 
-    Uses --rebase --autostash so local studio edits are kept on top of upstream.
+# Files rebuilt from screensavers.json on every sync. On a merge conflict they are
+# taken from upstream and then regenerated, so their local versions are never needed.
+GENERATED_CATALOG_FILES = {
+    'screensavers.lite.json',
+    'screensavers.min.json',
+    'screensavers.unified.lite.json',
+    'collections.lite.json',
+    'CREDITS.md',
+}
+
+_MISSING = object()
+
+def _index_by_id(items):
+    return {str(i['id']): i for i in items if isinstance(i, dict) and i.get('id')}
+
+def _merge_item_fields(iid, base, ours, theirs, conflicts):
+    """Three-way merge of one screensaver's fields. Returns the merged dict."""
+    out = {}
+    for key in dict.fromkeys(list(ours) + list(theirs)):
+        b = base.get(key, _MISSING)
+        o = ours.get(key, _MISSING)
+        t = theirs.get(key, _MISSING)
+        if key in UPSTREAM_OWNED_FIELDS:
+            val = t if t is not _MISSING else o
+        elif o == t:
+            val = o
+        elif o == b:
+            val = t          # only upstream changed it (or removed it)
+        elif t == b:
+            val = o          # only studio changed it
+        else:
+            val = o          # both changed: keep the studio's edit, report it
+            conflicts.append(f"{iid}.{key}")
+        if val is not _MISSING:
+            out[key] = val
+    return out
+
+def merge_catalog_items(base_items, ours_items, theirs_items):
+    """Three-way merge of screensaver lists keyed by id.
+
+    base_items: last common version (may be empty), ours_items: local studio copy,
+    theirs_items: upstream copy on GitHub. Returns (merged_list, conflict_names).
+    Items added or removed on either side are kept or removed accordingly.
+    """
+    base = _index_by_id(base_items or [])
+    ours = _index_by_id(ours_items or [])
+    theirs = _index_by_id(theirs_items or [])
+    merged, conflicts, seen = [], [], set()
+
+    for item in ours_items or []:
+        if not (isinstance(item, dict) and item.get('id')):
+            merged.append(item)
+            continue
+        iid = str(item['id'])
+        seen.add(iid)
+        if iid not in theirs:
+            if iid in base:
+                continue                      # upstream removed it
+            merged.append(item)               # added locally
+            continue
+        merged.append(_merge_item_fields(iid, base.get(iid, {}), item, theirs[iid], conflicts))
+
+    for item in theirs_items or []:
+        if not (isinstance(item, dict) and item.get('id')):
+            continue
+        iid = str(item['id'])
+        if iid in seen:
+            continue
+        if iid in base:
+            continue                          # studio removed it
+        merged.append(item)                   # new upstream submission
+    return merged, conflicts
+
+def merge_catalog_json_text(base_text, ours_text, theirs_text):
+    """Merge three versions of screensavers.json (as text). Returns (text, conflicts)."""
+    def parse(text):
+        return json.loads(text) if text and text.strip() else []
+    merged, conflicts = merge_catalog_items(parse(base_text), parse(ours_text), parse(theirs_text))
+    return json.dumps(merged, indent=2, ensure_ascii=False), conflicts
+
+def pull_latest():
+    """Bring the local catalog up to date with GitHub without losing studio edits.
+
+    Merges origin/main into the local branch. Conflicts in screensavers.json are
+    merged field by field (see merge_catalog_items); generated files take upstream
+    and are rebuilt by the sync. Any other conflict aborts the merge.
+    Uncommitted local changes are stashed and restored.
     Returns (ok, message); never raises.
     """
     import subprocess
+
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=REPO_ROOT, capture_output=True,
+                              encoding='utf-8', errors='replace', timeout=120)
+
+    def show_stage(stage, rel):
+        proc = git('show', f':{stage}:{rel}')
+        return proc.stdout if proc.returncode == 0 else None
+
+    stashed = False
     try:
-        proc = subprocess.run(
-            ['git', 'pull', '--rebase', '--autostash'],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
-        )
+        fetch = git('fetch', 'origin', 'main')
+        if fetch.returncode != 0:
+            msg = (fetch.stderr or fetch.stdout).strip() or 'git fetch failed'
+            print(f"Warning: could not fetch latest catalog from GitHub:\n{msg}")
+            return False, msg
+
+        if git('merge-base', '--is-ancestor', 'origin/main', 'HEAD').returncode == 0:
+            print("  Catalog up to date with GitHub")
+            return True, "Already up to date with GitHub"
+
+        if git('status', '--porcelain', '--untracked-files=no').stdout.strip():
+            stash = git('stash', 'push', '-m', 'catalog-studio-sync')
+            if stash.returncode != 0:
+                msg = (stash.stderr or stash.stdout).strip()
+                return False, f"could not stash local changes: {msg}"
+            stashed = True
+
+        merge = git('merge', '--no-edit', 'origin/main')
+        if merge.returncode != 0:
+            unmerged = git('diff', '--name-only', '--diff-filter=U').stdout.split()
+            mergeable = GENERATED_CATALOG_FILES | {'screensavers.json'}
+            if not unmerged or any(f not in mergeable for f in unmerged):
+                msg = (merge.stderr or merge.stdout).strip() or 'merge failed'
+                git('merge', '--abort')
+                if stashed:
+                    git('stash', 'pop')
+                print(f"Warning: could not merge latest catalog from GitHub:\n{msg}")
+                return False, msg
+
+            all_conflicts = []
+            for rel in unmerged:
+                if rel == 'screensavers.json':
+                    text, conflicts = merge_catalog_json_text(
+                        show_stage(1, rel), show_stage(2, rel), show_stage(3, rel))
+                    with open(os.path.join(REPO_ROOT, rel), 'w', encoding='utf-8') as f:
+                        f.write(text)
+                    all_conflicts.extend(conflicts)
+                else:
+                    git('checkout', '--theirs', '--', rel)
+                git('add', '--', rel)
+
+            commit = git('commit', '--no-edit')
+            if commit.returncode != 0:
+                msg = (commit.stderr or commit.stdout).strip() or 'merge commit failed'
+                git('merge', '--abort')
+                if stashed:
+                    git('stash', 'pop')
+                return False, msg
+            if all_conflicts:
+                print(f"Note: {len(all_conflicts)} field(s) changed on both sides; kept the studio's value: "
+                      + ", ".join(all_conflicts[:20]))
+
+        if stashed:
+            pop = git('stash', 'pop')
+            if pop.returncode != 0:
+                msg = (pop.stderr or pop.stdout).strip()
+                return False, ("merged with GitHub, but restoring your uncommitted changes conflicted. "
+                               f"They are kept in the stash (git stash list). Details: {msg}")
+        print("  Catalog merged with latest GitHub changes")
+        return True, "Merged latest GitHub changes"
     except Exception as e:
-        msg = f"git pull failed: {e}"
-        print(f"Warning: {msg}")
-        return False, msg
-    if proc.returncode != 0:
-        subprocess.run(['git', 'rebase', '--abort'], cwd=REPO_ROOT, capture_output=True)
-        msg = (proc.stderr or proc.stdout).strip()
-        print(f"Warning: could not pull latest catalog from GitHub:\n{msg}")
-        return False, msg
-    print(f"  Catalog up to date with GitHub: {proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else 'ok'}")
-    return True, proc.stdout.strip()
+        print(f"Warning: catalog pull failed: {e}")
+        return False, f"catalog pull failed: {e}"
 
 def sync_all_catalog():
     """
@@ -1563,6 +1723,7 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                 "updatedAt": today_str,
                 "priority": int(payload.get('priority') or 0),
                 "pinned": bool(payload.get('pinned')),
+                **collection_featured_fields(payload),
                 "from": payload.get('from') or None,
                 "until": payload.get('until') or None
             }
@@ -1833,6 +1994,10 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                 col['pinned'] = bool(updates['pinned'])
             if 'priority' in updates:
                 col['priority'] = int(updates['priority'] or 0)
+            if 'featured' in updates:
+                for key in ('featured', 'featuredUntil', 'featuredPriority'):
+                    col.pop(key, None)
+                col.update(collection_featured_fields(updates))
             if 'items' in updates and isinstance(updates['items'], list):
                 if len(updates['items']) > 50:
                     self.send_json({"success": False, "error": "Collection cannot have more than 50 items (hard cap)."}, status=400)

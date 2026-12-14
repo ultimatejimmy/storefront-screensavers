@@ -109,6 +109,9 @@
     colInputFrom: document.getElementById('col-input-from'),
     colInputUntil: document.getElementById('col-input-until'),
     colInputPriority: document.getElementById('col-input-priority'),
+    colInputFeatured: document.getElementById('col-input-featured'),
+    colInputFeaturedUntil: document.getElementById('col-input-featured-until'),
+    colInputFeaturedPriority: document.getElementById('col-input-featured-priority'),
     colCoverPreviewImg: document.getElementById('col-cover-preview-img'),
     colCoverPreviewPlaceholder: document.getElementById('col-cover-preview-placeholder'),
     colCoverModeSelect: document.getElementById('col-cover-mode-select'),
@@ -684,6 +687,7 @@
               <span>•</span>
               <span>Layout: ${escapeHtml(layoutLabel)}</span>
               ${col.priority ? `<span>• Prio: ${col.priority}</span>` : ''}
+              ${col.featured ? `<span>• ⭐ Featured${col.featuredUntil ? ' until ' + escapeHtml(col.featuredUntil) : ''}</span>` : ''}
               ${dateWindow ? `<span>• ${escapeHtml(dateWindow)}</span>` : ''}
             </div>
             <div class="collection-card-actions">
@@ -2453,6 +2457,9 @@
     if (el.colInputFrom) el.colInputFrom.value = state.editingCollection ? (state.editingCollection.from || '') : '';
     if (el.colInputUntil) el.colInputUntil.value = state.editingCollection ? (state.editingCollection.until || '') : '';
     if (el.colInputPriority) el.colInputPriority.value = state.editingCollection ? (state.editingCollection.priority || 0) : 0;
+    if (el.colInputFeatured) el.colInputFeatured.checked = Boolean(state.editingCollection && state.editingCollection.featured);
+    if (el.colInputFeaturedUntil) el.colInputFeaturedUntil.value = state.editingCollection ? (state.editingCollection.featuredUntil || '') : '';
+    if (el.colInputFeaturedPriority) el.colInputFeaturedPriority.value = state.editingCollection ? (state.editingCollection.featuredPriority || 0) : 0;
 
     if (el.colCoverModeSelect) el.colCoverModeSelect.value = state.editingCollection ? (state.editingCollection.coverMode || 'auto') : 'auto';
     if (el.colCoverLayoutSelect) el.colCoverLayoutSelect.value = state.editingCollection ? (state.editingCollection.coverLayout || 'fan') : 'fan';
@@ -2543,6 +2550,9 @@
       from: (el.colInputFrom && el.colInputFrom.value) ? el.colInputFrom.value : null,
       until: (el.colInputUntil && el.colInputUntil.value) ? el.colInputUntil.value : null,
       priority: el.colInputPriority ? Number(el.colInputPriority.value) || 0 : 0,
+      featured: el.colInputFeatured ? el.colInputFeatured.checked : false,
+      featuredUntil: (el.colInputFeaturedUntil && el.colInputFeaturedUntil.value) ? el.colInputFeaturedUntil.value : null,
+      featuredPriority: el.colInputFeaturedPriority ? Number(el.colInputFeaturedPriority.value) || 0 : 0,
       coverMode: el.colCoverModeSelect ? el.colCoverModeSelect.value : 'auto',
       coverLayout: el.colCoverLayoutSelect ? el.colCoverLayoutSelect.value : 'fan',
       items: state.editingCollectionItems

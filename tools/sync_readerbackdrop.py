@@ -113,12 +113,14 @@ def sync_all(max_pages: int = None) -> bool:
     seen_ids: Set[str] = set()
     full_items: List[Dict[str, Any]] = []
     lite_items: List[Dict[str, Any]] = []
+    fetch_failed = False
 
     while True:
         try:
             data = fetch_page(page, limit)
         except Exception as e:
             print(f"Error fetching page {page}: {e}", file=sys.stderr)
+            fetch_failed = True
             break
 
         images = data.get("images", [])
@@ -224,6 +226,25 @@ def sync_all(max_pages: int = None) -> bool:
         page += 1
         time.sleep(0.12)  # Polite throttle
 
+    # Never replace a good catalog with an empty or partial one. ReaderBackdrop
+    # blocked automated clients on 2026-11-28 and this script used to save the
+    # resulting empty list as a success, dropping about 3,000 images.
+    previous_count = 0
+    try:
+        with open(OUT_LITE_JSON, "r", encoding="utf-8") as f_prev:
+            prev = json.load(f_prev)
+        if isinstance(prev, list):
+            previous_count = len(prev)
+    except (OSError, ValueError):
+        pass
+    if not full_items or fetch_failed or (previous_count and len(full_items) < previous_count * 0.5):
+        print(
+            f"ERROR: sync produced {len(full_items)} items (previously {previous_count}"
+            f"{', fetch failed' if fetch_failed else ''}). Keeping the existing catalog.",
+            file=sys.stderr,
+        )
+        return False
+
     print(f"\nSync finished. Writing {len(full_items)} items to disk...")
 
     with open(OUT_FULL_JSON, "w", encoding="utf-8", newline="\n") as f:
@@ -243,4 +264,4 @@ def sync_all(max_pages: int = None) -> bool:
 
 if __name__ == "__main__":
     max_p = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    sync_all(max_pages=max_p)
+    sys.exit(0 if sync_all(max_pages=max_p) else 1)

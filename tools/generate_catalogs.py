@@ -48,6 +48,49 @@ def fetch_live_ratings(timeout=10):
         print(f"Warning: Could not fetch live ratings from worker ({e})", file=sys.stderr)
     return {}
 
+def _is_featured(item):
+    return item.get("featured") in (1, True)
+
+
+def _is_readerbackdrop(item):
+    return item.get("source") == "ReaderBackdrop" or str(item.get("id", "")).startswith("rb-")
+
+
+def order_unified_catalog(lite_items, rb_items):
+    """Order the feed the way the plugin's Featured sort does.
+
+    Featured items first (rank, then newest), then the remaining Storefront and
+    ReaderBackdrop items by downloads, alternating one from each. Works the same
+    with no ReaderBackdrop items: the rest is then just Storefront by downloads.
+    """
+    seen = set()
+    combined = []
+    for item in list(lite_items) + list(rb_items or []):
+        iid = item.get("id")
+        if iid in seen:
+            continue
+        seen.add(iid)
+        combined.append(item)
+
+    featured = [x for x in combined if _is_featured(x)]
+    regular = [x for x in combined if not _is_featured(x)]
+    sf_regular = [x for x in regular if not _is_readerbackdrop(x)]
+    rb_regular = [x for x in regular if _is_readerbackdrop(x)]
+
+    featured.sort(key=lambda x: (x.get("featuredPriority", 0), str(x.get("dateAdded", ""))), reverse=True)
+    by_downloads = lambda x: (x.get("downloads", 0), x.get("likes", 0))
+    sf_regular.sort(key=by_downloads, reverse=True)
+    rb_regular.sort(key=by_downloads, reverse=True)
+
+    interleaved = []
+    for i in range(max(len(sf_regular), len(rb_regular))):
+        if i < len(sf_regular):
+            interleaved.append(sf_regular[i])
+        if i < len(rb_regular):
+            interleaved.append(rb_regular[i])
+    return featured + interleaved
+
+
 def generate_catalogs(fetch_remote=True):
     if not os.path.exists(SRC_JSON):
         print(f"Error: {SRC_JSON} not found.", file=sys.stderr)
@@ -172,18 +215,19 @@ def generate_catalogs(fetch_remote=True):
     with open(MIN_JSON, "w", encoding="utf-8", newline="\n") as f:
         json.dump(cleaned_full, f, separators=(",", ":"), ensure_ascii=False)
 
-    # 4. Generate Unified Catalog if ReaderBackdrop is available
+    # 4. Generate the unified catalog: featured first, then Storefront and
+    # ReaderBackdrop alternating. This order must not depend on ReaderBackdrop
+    # being available, so it is always applied.
     rb_path = os.path.join(REPO_ROOT, "readerbackdrop.lite.json")
     if not os.path.exists(rb_path):
         rb_path = os.path.join(REPO_ROOT, "readerbackdrop.json")
 
-    unified_items = list(lite_items)
+    rb_items = []
     if os.path.exists(rb_path):
         try:
             with open(rb_path, "r", encoding="utf-8") as f_rb:
                 rb_data = json.load(f_rb)
-            if isinstance(rb_data, list) and len(rb_data) > 0:
-                rb_items = []
+            if isinstance(rb_data, list):
                 for rb_it in rb_data:
                     it_copy = dict(rb_it)
                     it_copy.pop("source", None)
@@ -195,35 +239,12 @@ def generate_catalogs(fetch_remote=True):
                     if curr_thumb == std_thumb or curr_thumb == it_copy.get("fullUrl", ""):
                         it_copy.pop("thumbnailUrl", None)
                     rb_items.append(it_copy)
-
-                sf_featured = [x for x in lite_items if x.get("featured") in (1, True)]
-                sf_regular = [x for x in lite_items if x.get("featured") not in (1, True)]
-
-                sf_featured.sort(
-                    key=lambda x: (x.get("featuredPriority", 0), str(x.get("dateAdded", ""))),
-                    reverse=True
-                )
-                sf_regular.sort(
-                    key=lambda x: (x.get("downloads", 0), x.get("likes", 0)),
-                    reverse=True
-                )
-                rb_items.sort(
-                    key=lambda x: (x.get("downloads", 0), x.get("likes", 0)),
-                    reverse=True
-                )
-
-                interleaved = []
-                max_len = max(len(sf_regular), len(rb_items))
-                for i in range(max_len):
-                    if i < len(sf_regular):
-                        interleaved.append(sf_regular[i])
-                    if i < len(rb_items):
-                        interleaved.append(rb_items[i])
-
-                unified_items = sf_featured + interleaved
-                print(f"Unified catalog generated: {len(unified_items)} total ({len(sf_featured)} featured, {len(sf_regular)} SF regular, {len(rb_items)} ReaderBackdrop)")
         except Exception as e:
-            print(f"Warning: Failed to merge ReaderBackdrop: {e}", file=sys.stderr)
+            print(f"Warning: Failed to read ReaderBackdrop catalog: {e}", file=sys.stderr)
+
+    unified_items = order_unified_catalog(lite_items, rb_items)
+    n_feat = sum(1 for x in unified_items if x.get("featured") in (1, True))
+    print(f"Unified catalog generated: {len(unified_items)} total ({n_feat} featured, {len(rb_items)} from ReaderBackdrop file)")
 
     UNIFIED_LITE_JSON = os.path.join(REPO_ROOT, "screensavers.unified.lite.json")
     with open(UNIFIED_LITE_JSON, "w", encoding="utf-8", newline="\n") as f:
@@ -250,6 +271,14 @@ def generate_catalogs(fetch_remote=True):
                     filtered_items = filtered_items[:50]
                     col_copy = dict(col)
                     col_copy["items"] = filtered_items
+                    # Featured settings lapse on their end date, like featured screensavers
+                    col_featured = bool(col_copy.get("featured"))
+                    col_feat_until = str(col_copy.get("featuredUntil") or "").strip()
+                    if col_featured and col_feat_until and col_feat_until < today_str:
+                        col_featured = False
+                    if not col_featured:
+                        for k in ("featured", "featuredUntil", "featuredPriority"):
+                            col_copy.pop(k, None)
                     cleaned_collections.append(col_copy)
 
                     # Check status
@@ -280,6 +309,10 @@ def generate_catalogs(fetch_remote=True):
                         "pinned": bool(col.get("pinned")),
                         "priority": int(col.get("priority") or 0)
                     }
+                    if col_featured:
+                        feed_col["featured"] = 1
+                        if col.get("featuredPriority"):
+                            feed_col["featuredPriority"] = int(col["featuredPriority"])
                     published_collections.append(feed_col)
 
                 if cleaned_collections != collections_data:

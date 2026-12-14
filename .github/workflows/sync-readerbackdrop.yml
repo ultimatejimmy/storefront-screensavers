@@ -1,15 +1,27 @@
-name: Sync ReaderBackdrop Catalog
+name: Nightly Catalog Rebuild
+
+# ReaderBackdrop blocked automated catalog syncs on 2026-11-28. The ReaderBackdrop
+# step is paused until they approve access (see tools/sync_readerbackdrop.py).
+# Run this workflow manually with "sync_readerbackdrop" ticked to turn it back on.
+# The rebuild itself keeps running nightly so featured end dates, live ratings and
+# collection start/end dates take effect.
 
 on:
   schedule:
     - cron: '0 4 * * *' # Every night at 04:00 UTC
-  workflow_dispatch:     # Allows manual trigger via Actions tab
+  workflow_dispatch:
+    inputs:
+      sync_readerbackdrop:
+        description: 'Also sync the ReaderBackdrop catalog (only with their approval)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 jobs:
-  sync:
+  rebuild:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,20 +36,24 @@ jobs:
         run: |
           pip install pillow
 
-      - name: Run ReaderBackdrop sync and build thumbnails
+      - name: Sync ReaderBackdrop and build thumbnails (manual, approved use only)
+        if: ${{ inputs.sync_readerbackdrop == true }}
         run: |
           python tools/sync_readerbackdrop.py
           python tools/build_thumbnails.py --readerbackdrop
+
+      - name: Rebuild catalogs and collections feed
+        run: |
           python tools/generate_catalogs.py
 
       - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add readerbackdrop.json readerbackdrop.lite.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json images/thumbnails/rb
+          git add readerbackdrop.json readerbackdrop.lite.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json collections.json collections.lite.json images/thumbnails/rb
           if git diff --staged --quiet; then
-            echo "No changes in ReaderBackdrop catalog or thumbnails."
+            echo "No catalog changes."
           else
-            git commit -m "Automated sync: update readerbackdrop catalog and pre-generated thumbnails [skip ci]"
+            git commit -m "Automated catalog rebuild [skip ci]"
             git push
           fi

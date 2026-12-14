@@ -532,6 +532,48 @@ class TestCatalogStudio(unittest.TestCase):
             generate_catalogs(fetch_remote=False)
 
 
+    def test_featured_collections_in_feed(self):
+        orig_cols = cs.load_collections()
+        try:
+            from generate_catalogs import generate_catalogs, COLLECTIONS_LITE_JSON
+            cat = cs.load_catalog()
+            ids = [cat[0]["id"], cat[1]["id"], cat[2]["id"]]
+            base = {"status": "published", "items": ids}
+            cols = [
+                dict(base, id="feat-low", title="Low", featured=True, featuredPriority=5),
+                dict(base, id="feat-high", title="High", featured=True, featuredPriority=50, featuredUntil="2099-01-01"),
+                dict(base, id="feat-expired", title="Expired", featured=True, featuredUntil="2020-01-01"),
+                dict(base, id="plain", title="Plain", pinned=True),
+                dict({"status": "draft", "items": ids}, id="feat-draft", title="Draft", featured=True),
+            ]
+            cs.save_collections(cols)
+            generate_catalogs(fetch_remote=False)
+            with open(COLLECTIONS_LITE_JSON, "r", encoding="utf-8") as f:
+                feed = {c["id"]: c for c in json.load(f)["collections"]}
+            self.assertEqual(feed["feat-high"]["featured"], 1)
+            self.assertEqual(feed["feat-high"]["featuredPriority"], 50)
+            self.assertEqual(feed["feat-low"]["featured"], 1)
+            self.assertNotIn("featured", feed["feat-expired"])
+            self.assertNotIn("featured", feed["plain"])
+            self.assertNotIn("feat-draft", feed)
+            # Expired settings are cleaned out of collections.json too
+            saved = {c["id"]: c for c in cs.load_collections()}
+            self.assertNotIn("featured", saved["feat-expired"])
+            self.assertNotIn("featuredUntil", saved["feat-expired"])
+        finally:
+            cs.save_collections(orig_cols)
+            from generate_catalogs import generate_catalogs
+            generate_catalogs(fetch_remote=False)
+
+    def test_collection_featured_fields(self):
+        self.assertEqual(cs.collection_featured_fields({}), {})
+        self.assertEqual(cs.collection_featured_fields({"featured": False, "featuredUntil": "2099-01-01"}), {})
+        self.assertEqual(
+            cs.collection_featured_fields({"featured": True, "featuredUntil": " 2099-01-01 ", "featuredPriority": "7"}),
+            {"featured": True, "featuredUntil": "2099-01-01", "featuredPriority": 7})
+        self.assertEqual(cs.collection_featured_fields({"featured": True, "featuredPriority": 0}), {"featured": True})
+
+
 class TestManageBatchPR(unittest.TestCase):
     def test_parse_command_single_index(self):
         import manage_batch_pr
