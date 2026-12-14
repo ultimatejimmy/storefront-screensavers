@@ -173,6 +173,8 @@
     "priority": 0,
     "pinned": true,
     "from": null,
-    "until": "2027-01-02"
+    "until": "2027-01-02",
+    "featured": true,
+    "featuredUntil": "2027-01-02"
   }
 ]
