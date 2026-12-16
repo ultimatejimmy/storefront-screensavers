@@ -70,14 +70,12 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | The Battle between the Gods and the Giants | Joachim Antonisz. Wtewael (Dutch, c. 1566–1638) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/8111acce-c8ce-2ef3-5f32-61cd63905c7d/full/843,/0/default.jpg) |
 | The Fountains | Hubert Robert (French, 1733-1808) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/62fd0e14-d7fe-0d01-ab00-1eed84b4f294/full/843,/0/default.jpg) |
 | Woman Reading | Édouard Manet (French, 1832–1883) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/fd991fea-0c13-8444-7879-aba467f1d9db/full/843,/0/default.jpg) |
-| Virgin and Child with the Young Saint John the Baptist | Correggio (Antonio Allegri; Italian, 1489–1534) | Art, Religion | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/d63b9402-c42b-cce3-aa63-6d213ad621cd/full/843,/0/default.jpg) |
 | The Annunciation | Jean Hey (Master of Moulins; Netherlandish, c. 1480-c.1504) | Art, Religion | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/77951d0c-d781-eac6-f4ff-f13cc5cfc0cf/full/843,/0/default.jpg) |
 | Magnolias on Light Blue Velvet Cloth | Martin Johnson Heade (American, 1819–1904) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/0729fbba-51e3-a2d7-6d4d-61c2be62af3f/full/843,/0/default.jpg) |
 | Autumn Maples with Poem Slips | Tosa Mitsuoki | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/86e919b9-d366-b3ca-d26f-4c16880474a3/full/843,/0/default.jpg) |
 | Retable and Frontal of the Life of Christ and the Virgin | Spanish | Art, Religion | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/97908967-4d35-cde9-6d90-7e90d3fa1dd6/full/843,/0/default.jpg) |
 | Still Life—Strawberries, Nuts, &c. | Raphaelle Peale (American, 1774–1825) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/1cddae1c-99d5-462f-4aa6-128c0732ac11/full/843,/0/default.jpg) |
 | Armida Encounters the Sleeping Rinaldo | Giovanni Battista Tiepolo (Italian, 1696–1770) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/633f464c-203f-f7b9-a251-7a2073f4b05d/full/843,/0/default.jpg) |
-| Early Morning, Tarpon Springs | George Inness (American, 1825–1894) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/ef96e79b-f481-8114-0804-4bd39c101983/full/843,/0/default.jpg) |
 | Comet-Hale-Bopp-29-03-1997 hires adj | Philipp Salzgeber | Sci-Fi | CC BY-SA 2.0 at | [Wikimedia Commons](https://upload.wikimedia.org/wikipedia/commons/d/df/Comet-Hale-Bopp-29-03-1997_hires_adj.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) |
 | Ketewstudio Minimalism Anime | Wallhaven Contributor | Minimalist | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/8g/wallhaven-8g9wyy.png) |
 | Black Minimalism Centered | Wallhaven Contributor | Minimalist | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/zp/wallhaven-zpdjww.jpg) |
@@ -90,7 +88,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Mew Pokémon Minimalism | Wallhaven Contributor | Anime, Minimalist, Pop Culture | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/je/wallhaven-jedx5w.png) |
 | Anime Minimalism White | Wallhaven Contributor | Minimalist, Anime | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/7j/wallhaven-7jl91e.png) |
 | Dark Simple Background Centered | Wallhaven Contributor | Minimalist, Pop Culture | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/e8/wallhaven-e86kwo.jpg) |
-| Cgi Digital Art 3D Abstract | Wallhaven Contributor | Minimalist | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/rq/wallhaven-rqp8x1.jpg) |
 | Bsk_Photo Photography Scenery | Wallhaven Contributor | Nature | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/xe/wallhaven-xedg6l.jpg) |
 | Hitoritabikenkyu Photography Rural | Wallhaven Contributor | Nature | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/qr/wallhaven-qrmkqq.jpg) |
 | Forza Horizon 6 Porsche 911 Car | Wallhaven Contributor | Nature | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/rq/wallhaven-rqp9jw.jpg) |
@@ -146,11 +143,9 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Digital Art Cgi Spacesuit | Wallhaven Contributor | Sci-Fi | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/po/wallhaven-po7rdj.jpg) |
 | Space Deep Space Space Art | Wallhaven Contributor | Sci-Fi | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/k8/wallhaven-k8l6ym.jpg) |
 | Space Deep Space Planet | Wallhaven Contributor | Sci-Fi | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/8g/wallhaven-8g91zy.jpg) |
-| Aemeath (Wuthering Waves) Wuthering Waves Stars | Wallhaven Contributor | Sci-Fi, Anime | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/w5/wallhaven-w5d2l6.png) |
 | Abstract Blue Purple | Wallhaven Contributor | Abstract | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/ml/wallhaven-mlg7qm.png) |
 | Pixel Art Pokémon Emerald Pokémon | Wallhaven Contributor | Abstract, Anime | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/qr/wallhaven-qrmykq.png) |
 | Alexandre Cabanel Angel Fallen Angel | Wallhaven Contributor | Abstract, Religion | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/yq/wallhaven-yq2z7x.png) |
-| Artstation Women Cgi | Wallhaven Contributor | Abstract | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/w5/wallhaven-w5djjp.jpg) |
 | Ascii Art Nicola Samori Death | Wallhaven Contributor | Abstract | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/yq/wallhaven-yq2zwl.png) |
 | Dai Dark Q Hayashida Manga | Wallhaven Contributor | Abstract, Anime | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/21/wallhaven-212k56.jpg) |
 | 8K Gradient Violet | Wallhaven Contributor | Abstract | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/6l/wallhaven-6lykzx.png) |
@@ -268,7 +263,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Cracked Glass Screen Fracture | outchy | Abstract, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
 | Heavy Shattered Screen Cracks | outchy | Abstract, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
 | Dick Tracy Detective | outchy | Pop Culture, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
-| T-Rex Dinosaur Reading | outchy | Pop Culture, Nature, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
 | Happy Dog Reading a Book | outchy | Nature, Pop Culture, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
 | Mystic Gaze Detailed Eye | outchy | Art, Abstract, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
 | Tribal Mask Face Illustration | outchy | Art, Abstract, Transparent | Community Share | [outchy on /r/koreader](https://www.reddit.com/user/outchy/) |
@@ -384,7 +378,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Snoopy Hello Kitty | Smooth_Comfortable12 | Minimalist, Pop Culture, Transparent | Community Share | Smooth_Comfortable12 |
 | Undertale - Stay Determined Color | depresso_espresso9 | Minimalist | Community Share | depresso_espresso9 |
 | Charlie Brown & Snoopy | Smooth_Comfortable12 | Minimalist, Transparent | Community Share | Smooth_Comfortable12 |
-| Vocaloid 4 | tokenicrat | Minimalist, Anime, Transparent | Community Share | tokenicrat |
 | Vocaloid 5 | tokenicrat | Minimalist, Anime, Transparent | Community Share | tokenicrat |
 | Vocaloid 11 | tokenicrat | Minimalist, Anime, Transparent | Community Share | tokenicrat |
 | Vocaloid 1 | tokenicrat | Minimalist, Anime, Transparent | Community Share | tokenicrat |
@@ -419,15 +412,10 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Pokémon warriors: fire vs water | 12_inch_pianist | Pop Culture, Transparent | Community Share | 12_inch_pianist |
 | Mr. Bean | rones | Minimalist, Pop Culture, Transparent | Community Share | rones |
 | Night Descends On The Desert | GDJ | Minimalist, Nature, Transparent | Community Share | GDJ |
-| Hidden boy | culturalibre | Minimalist, Anime, Transparent | Community Share | culturalibre |
 | Natural mountains and lake | Almeidah | Nature | Community Share | Almeidah |
-| Indian Woman Dream | j4p4n | Transparent | Community Share | j4p4n |
 | Pigeons on wires | shuvashish76 | Minimalist, Nature, Transparent | Community Share | shuvashish76 |
-| Only Love | j4p4n | Quotes, Religion, Transparent | Community Share | j4p4n |
 | Under the Wave off Kanagawa - Psychedelic | j4p4n | Abstract, Art, Pop Culture | Community Share | j4p4n |
 | Alice and the Cheshire Cat | frankes | Fantasy, Art, Transparent | Community Share | frankes |
-| Alice in Wonderland - Prismatic | GDJ | Fantasy, Abstract, Art, Pop Culture, Transparent | Community Share | GDJ |
-| Agatha Christie | standardebooks | Minimalist | Community Share | standardebooks |
 | Sailor Moon | weenees | Anime, Transparent | Community Share | weenees |
 | Snorlax & Psyduck | weenees | Anime, Transparent | Community Share | weenees |
 | Pikachu Squish | weenees | Anime, Transparent | Community Share | weenees |
@@ -438,10 +426,8 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Cinnamoroll Library card | weenees | Anime, Transparent | Community Share | weenees |
 | Hapidanbui | weenees | Anime, Transparent | Community Share | weenees |
 | Stardew Valley | weenees | Anime, Transparent | Community Share | weenees |
-| Theological positions | Marekich | Quotes | Community Share | Marekich |
 | Classified Stamp | j4p4n | Minimalist, Abstract, Transparent | Community Share | j4p4n |
 | Top Secret - Stamp | j4p4n | Minimalist, Abstract, Transparent | Community Share | j4p4n |
-| Synthwave background | liftarn | Sci-Fi, Pop Culture, Transparent | Community Share | liftarn |
 | Luna | Jimmy | Nature, Transparent | Community Share | Jimmy |
 | Baby Groot (transparent) | Jimmy | Pop Culture, Transparent | Community Share | Jimmy |
 | Luna 2 | Jimmy | Nature | Community Share | Jimmy |
@@ -504,7 +490,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | More stuff from Harry Potter | ambitiouscat_7 | Fantasy, Pop Culture, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
 | Otter BFFs | ambitiouscat_7 | Nature, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
 | Gather round | ambitiouscat_7 | Art, Nature, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
-| Battle | ambitiouscat_7 | Art, Fantasy, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
 | Cat on stairs | ambitiouscat_7 | Art, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
 | Don't overthink it | ambitiouscat_7 | Art, Quotes, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
 | Crushed it | ambitiouscat_7 | Art, Minimalist, Transparent | Community Share | [ambitiouscat_7](https://www.reddit.com/r/koreader/comments/1wrpq14/screensavers_and_bookends_for_download/) |
@@ -535,17 +520,9 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | White & Black Swan | 4kv | Minimalist, Nature, Abstract | Community Share | 4kv |
 | Monaco Grand Prix | 4kv | Minimalist, Abstract | Community Share | 4kv |
 | Vintage Car | 4kv | Minimalist, Abstract, Art | Community Share | 4kv |
-| Portuguese Boat | 4kv | Minimalist, Nature, Art | Community Share | 4kv |
-| Fruit Yogurt Bowl | 4kv | Minimalist, Art | Community Share | 4kv |
-| Carlos Alcaraz | 4kv | Minimalist, Nature, Art | Community Share | 4kv |
 | Red Pomegranates | 4kv | Minimalist, Art | Community Share | 4kv |
-| Carlos Alcaraz | 4kv | Minimalist, Nature, Abstract, Art | Community Share | 4kv |
-| Real Madrid | 4kv | Minimalist, Abstract, Art | Community Share | 4kv |
 | Flower pattern | 4kvikii | Minimalist | Community Share | 4kvikii |
-| Mediterranean inspired drawing | 4kvikii | Minimalist, Nature, Abstract | Community Share | 4kvikii |
 | Sting Ray | 4kvikii | Minimalist | Community Share | 4kvikii |
-| Tennis court art | 4kvikii | Minimalist, Abstract, Art | Community Share | 4kvikii |
-| World Cup photo | 4kvikii | Minimalist | Community Share | 4kvikii |
 | Boats in the Sea | 4kvikii | Minimalist | Community Share | 4kvikii |
 | Tomatoes | 4kvikii | Minimalist, Abstract, Art | Community Share | 4kvikii |
 | Polka Dots | 4kvikii | Minimalist | Community Share | 4kvikii |
