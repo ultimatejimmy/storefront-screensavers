@@ -18403,5 +18403,20 @@
       "universe"
     ],
     "dateAdded": "2026-12-16"
+  },
+  {
+    "id": "test",
+    "title": "test",
+    "author": "jimmy",
+    "category": "Minimalist",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/test.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/test.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-16"
   }
 ]
