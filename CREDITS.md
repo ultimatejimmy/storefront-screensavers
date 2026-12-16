@@ -584,4 +584,3 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Shiva and Parvati | philx | Art, Religion | Community Share | philx |
 | Transparent Pit | shuvashish76 | Minimalist, Abstract, Transparent | Community Share | shuvashish76 |
 | Eden Phillpotts quote | standardebooks | Quotes | Community Share | standardebooks |
-| test | jimmy | Minimalist | Community Share | jimmy |
