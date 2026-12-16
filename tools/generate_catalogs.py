@@ -231,13 +231,8 @@ def generate_catalogs(fetch_remote=True):
                 for rb_it in rb_data:
                     it_copy = dict(rb_it)
                     it_copy.pop("source", None)
-                    it_id = it_copy.get("id")
-                    # If thumbnailUrl is missing, identical to fullUrl, or matches the standard template,
-                    # omit it from the lite feed because Storefront infers it automatically from id.
-                    std_thumb = f"{BASE_IMG_URL}/thumbnails/rb/{it_id}.jpg" if it_id else ""
-                    curr_thumb = it_copy.get("thumbnailUrl") or ""
-                    if curr_thumb == std_thumb or curr_thumb == it_copy.get("fullUrl", ""):
-                        it_copy.pop("thumbnailUrl", None)
+                    # Keep thumbnailUrl exactly as ReaderBackdrop's API gave it. Their
+                    # terms forbid hosting thumbnails, so there is no copy of ours to use.
                     rb_items.append(it_copy)
         except Exception as e:
             print(f"Warning: Failed to read ReaderBackdrop catalog: {e}", file=sys.stderr)

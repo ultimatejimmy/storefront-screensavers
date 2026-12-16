@@ -7,7 +7,7 @@ on:
   pull_request_target:
     types: [opened, reopened]
   workflow_run:
-    workflows: ["Process Wallpaper Submission", "Sync ReaderBackdrop Catalog"]
+    workflows: ["Process Wallpaper Submission", "Nightly Catalog Rebuild"]
     types:
       - completed
   schedule:

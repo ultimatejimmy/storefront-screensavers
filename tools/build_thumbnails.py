@@ -8,7 +8,6 @@ to GitHub Actions / CI and offline tools.
 
 Outputs standardized 180x240 thumbnails:
 - Native screensavers: images/thumbnails/<id>.jpg (and images/thumbnails/plugin/<id>.png)
-- ReaderBackdrop: images/thumbnails/rb/<id>.jpg
 Target file size: ~10-16 KB per thumbnail (down from 1.35 MB!).
 """
 
@@ -26,7 +25,6 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGES_DIR = os.path.join(REPO_ROOT, "images")
 THUMBS_DIR = os.path.join(IMAGES_DIR, "thumbnails")
 PLUGIN_THUMBS_DIR = os.path.join(THUMBS_DIR, "plugin")
-RB_THUMBS_DIR = os.path.join(THUMBS_DIR, "rb")
 
 TARGET_W = 180
 TARGET_H = 240
@@ -211,109 +209,13 @@ def process_native_screensavers(force=False, limit=None):
     return success, errors
 
 
-def download_and_process_rb_item(item, timeout=12):
-    item_id = item.get("id")
-    if not item_id:
-        return False, "missing id"
-
-    dest_path = os.path.join(RB_THUMBS_DIR, f"{item_id}.jpg")
-    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 1000:
-        return True, "already exists"
-
-    url = item.get("fullUrl")
-    if not url:
-        return False, "no fullUrl"
-
-    try:
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Storefront-Thumbnailer/2.0"
-            }
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = resp.read()
-
-        import io
-        with Image.open(io.BytesIO(data)) as im:
-            thumb_img, _ = render_thumbnail(im, is_transparent=False)
-            save_thumbnail(thumb_img, dest_path)
-        return True, "success"
-    except Exception as e:
-        return False, f"{url}: {e}"
-
-
-def process_readerbackdrop(workers=20, limit=None, force=False):
-    os.makedirs(RB_THUMBS_DIR, exist_ok=True)
-    rb_path = os.path.join(REPO_ROOT, "readerbackdrop.json")
-    if not os.path.exists(rb_path):
-        rb_path = os.path.join(REPO_ROOT, "readerbackdrop.lite.json")
-
-    if not os.path.exists(rb_path):
-        print(f"[-] ReaderBackdrop catalog not found at {rb_path}")
-        return 0, 0
-
-    with open(rb_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    items = data if isinstance(data, list) else data.get("items", [])
-
-    pending = []
-    for it in items:
-        item_id = it.get("id")
-        if not item_id:
-            continue
-        dest_path = os.path.join(RB_THUMBS_DIR, f"{item_id}.jpg")
-        if force or not os.path.exists(dest_path) or os.path.getsize(dest_path) < 1000:
-            pending.append(it)
-
-    total_pending = len(pending)
-    if limit:
-        pending = pending[:limit]
-
-    print(f"[*] ReaderBackdrop: {total_pending} missing thumbnails out of {len(items)} items. Processing {len(pending)} with {workers} workers...")
-    if not pending:
-        print("[+] All ReaderBackdrop thumbnails are up to date.")
-        return 0, 0
-
-    success = 0
-    failed = 0
-    t0 = time.time()
-
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = {executor.submit(download_and_process_rb_item, it): it for it in pending}
-        for idx, fut in enumerate(as_completed(futures), start=1):
-            it = futures[fut]
-            try:
-                ok, status = fut.result()
-                if ok:
-                    success += 1
-                else:
-                    failed += 1
-                    if failed <= 5 or failed % 50 == 0:
-                        print(f"[-] Failed ({failed}): {status}")
-            except Exception as e:
-                failed += 1
-                print(f"[-] Exception on {it.get('id')}: {e}")
-
-            if idx % 50 == 0 or idx == len(pending):
-                elapsed = time.time() - t0
-                rate = idx / elapsed if elapsed > 0 else 0
-                print(f"    [{idx}/{len(pending)}] {success} succeeded, {failed} failed ({rate:.1f} items/sec)")
-
-    elapsed = time.time() - t0
-    print(f"[+] ReaderBackdrop complete: {success} generated, {failed} failed in {elapsed:.1f}s.")
-    return success, failed
-
-
 def check_status():
-    rb_thumbs = [f for f in os.listdir(RB_THUMBS_DIR) if os.path.isfile(os.path.join(RB_THUMBS_DIR, f))] if os.path.exists(RB_THUMBS_DIR) else []
     native_thumbs = [f for f in os.listdir(THUMBS_DIR) if os.path.isfile(os.path.join(THUMBS_DIR, f))] if os.path.exists(THUMBS_DIR) else []
     plugin_thumbs = [f for f in os.listdir(PLUGIN_THUMBS_DIR) if os.path.isfile(os.path.join(PLUGIN_THUMBS_DIR, f))] if os.path.exists(PLUGIN_THUMBS_DIR) else []
 
     print("=== Thumbnail Status Report ===")
     print(f"Native Thumbnails: {len(native_thumbs)}")
     print(f"Plugin Thumbnails: {len(plugin_thumbs)}")
-    print(f"ReaderBackdrop Thumbnails: {len(rb_thumbs)}")
 
     # Check weights
     def stats(file_list, folder):
@@ -325,14 +227,12 @@ def check_status():
         return f"avg {avg:.1f} KB, max {max_s:.1f} KB"
 
     print(f"Native Thumbnail Stats: {stats(native_thumbs, THUMBS_DIR)}")
-    print(f"ReaderBackdrop Stats:   {stats(rb_thumbs, RB_THUMBS_DIR)}")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Build e-ink optimized screensaver thumbnails.")
     parser.add_argument("--native", action="store_true", help="Process native screensavers")
-    parser.add_argument("--readerbackdrop", action="store_true", help="Process ReaderBackdrop screensavers")
-    parser.add_argument("--all", action="store_true", help="Process both native and ReaderBackdrop")
+    parser.add_argument("--all", action="store_true", help="Same as --native (kept for existing workflows)")
     parser.add_argument("--check", action="store_true", help="Check thumbnail status and exit")
     parser.add_argument("--force", action="store_true", help="Force rebuild even if thumbnail exists")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of items to process")
@@ -344,7 +244,9 @@ def main():
         check_status()
         return
 
-    if not args.native and not args.readerbackdrop and not args.all:
+    # ReaderBackdrop thumbnails are no longer made or hosted here: their terms
+    # require showing images only from the URLs their API returns.
+    if not args.native and not args.all:
         args.all = True
 
     if args.native or args.all:
@@ -354,9 +256,6 @@ def main():
             build_all_collection_covers(force=args.force)
         except Exception as e:
             print(f"Warning: Failed to build collection covers: {e}")
-
-    if args.readerbackdrop or args.all:
-        process_readerbackdrop(workers=args.workers, limit=args.limit, force=args.force)
 
     check_status()
 

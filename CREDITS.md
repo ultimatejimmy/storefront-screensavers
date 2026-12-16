@@ -79,10 +79,6 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Armida Encounters the Sleeping Rinaldo | Giovanni Battista Tiepolo (Italian, 1696–1770) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/633f464c-203f-f7b9-a251-7a2073f4b05d/full/843,/0/default.jpg) |
 | Early Morning, Tarpon Springs | George Inness (American, 1825–1894) | Art | CC0 / Public Domain | [Art Institute of Chicago](https://www.artic.edu/iiif/2/ef96e79b-f481-8114-0804-4bd39c101983/full/843,/0/default.jpg) |
 | Comet-Hale-Bopp-29-03-1997 hires adj | Philipp Salzgeber | Sci-Fi | CC BY-SA 2.0 at | [Wikimedia Commons](https://upload.wikimedia.org/wikipedia/commons/d/df/Comet-Hale-Bopp-29-03-1997_hires_adj.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) |
-| Cat Looking Out Window | ReaderBackdrop Community | Transparent | Community Upload | [ReaderBackdrop.com](https://utfs.io/f/aPKH5e9W4OtE0r6ApVJ71kyBjWhZMiRXdVlS2w8FObYAzaPe) |
-| Spirited Away Dragon Haku | ReaderBackdrop Community | Anime, Transparent | Community Upload | [ReaderBackdrop.com](https://utfs.io/f/aPKH5e9W4OtEDaQbT1kg1Rv9Q4x2AOUjHkWJyhEB0iTsM3rp) |
-| Reading a Newspaper Engraving | ReaderBackdrop Community | Transparent | Community Upload | [ReaderBackdrop.com](https://utfs.io/f/aPKH5e9W4OtE7iGVYJqUnRi1KLNkmetbI3xcUzPh0a9MBuXj) |
-| Marvel Superheroes Cover | ReaderBackdrop Community | Pop Culture, Transparent | Community Upload | [ReaderBackdrop.com](https://utfs.io/f/aPKH5e9W4OtE6CKdB1D1ArVXg5DWtnsxvN7hcOPG9SfFQMiR) |
 | Ketewstudio Minimalism Anime | Wallhaven Contributor | Minimalist | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/8g/wallhaven-8g9wyy.png) |
 | Black Minimalism Centered | Wallhaven Contributor | Minimalist | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/zp/wallhaven-zpdjww.jpg) |
 | Lego Digital Art Black | Wallhaven Contributor | Minimalist, Pop Culture | Personal Use (Community Upload) | [Wallhaven.cc](https://w.wallhaven.cc/full/rq/wallhaven-rqpmjj.jpg) |

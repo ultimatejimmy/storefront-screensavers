@@ -22,7 +22,6 @@ OUT_LITE_JSON = os.path.join(REPO_ROOT, "readerbackdrop.lite.json")
 
 API_BASE_URL = "https://www.readerbackdrop.com/api/images"
 USER_AGENT = "Storefront-Screensaver-Sync/1.0 (+https://github.com/ultimatejimmy/storefront-screensavers)"
-CDN_THUMB_URL = "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/rb"
 
 
 def map_category(tags: List[str], device: str) -> str:
@@ -175,7 +174,8 @@ def sync_all(max_pages: int = None) -> bool:
                 image_url = f"https://www.readerbackdrop.com/api/images/{img_id}/download"
 
             item_id = f"rb-{img_id}"
-            thumb_url = f"{CDN_THUMB_URL}/{item_id}.jpg"
+            # Only ReaderBackdrop's own thumbnail; we no longer host any.
+            thumb_url = str(img.get("thumbnailUrl") or "").strip()
 
             ext = "png" if (image_url.lower().endswith(".png") or category == "Transparent") else "jpg"
             downloads = int(img.get("downloads") or 0)

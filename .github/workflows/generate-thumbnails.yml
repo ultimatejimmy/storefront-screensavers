@@ -11,7 +11,6 @@ on:
         options:
           - all
           - native
-          - readerbackdrop
       force:
         description: 'Force regenerate existing thumbnails'
         required: false
@@ -50,8 +49,6 @@ jobs:
           FORCE_FLAG="${{ inputs.force == true && '--force' || '' }}"
           if [ "$TARGET" = "all" ]; then
             python tools/build_thumbnails.py --all $FORCE_FLAG
-          elif [ "$TARGET" = "readerbackdrop" ]; then
-            python tools/build_thumbnails.py --readerbackdrop $FORCE_FLAG
           else
             python tools/build_thumbnails.py --native $FORCE_FLAG
           fi
