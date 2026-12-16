@@ -1,6 +1,6 @@
 {
   "_comment": "Where catalog image URLs point. Set useCdn to true once the R2 bucket is serving (see image-hosting-plan.md). GitHub stays as the mirror either way.",
-  "useCdn": false,
+  "useCdn": true,
   "cdnBaseUrl": "https://storefront-cdn.jimmypautz.com",
   "githubImageBaseUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images"
 }

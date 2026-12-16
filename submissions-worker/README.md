@@ -52,7 +52,7 @@ Work through these in order. Each step has a check.
 
 ### 3. CDN settings (zone jimmypautz.com)
 1. **Caching** → Cache Rules → new rule: hostname equals `storefront-cdn.jimmypautz.com` → *Eligible for cache*. (Images are cached by default, but JSON isn't.)
-2. **Security** → WAF → Rate limiting rules (the free plan includes one): hostname `storefront-cdn.jimmypautz.com`, for example 600 requests per 10 seconds per IP → Block. This guards against someone draining the free tier.
+2. *(Optional)* Rate limit, in the **jimmypautz.com** domain: **Security → Security rules → Create rule → Rate limiting rules**. The free plan can only match the URL path (not the hostname), so the closest rule is URI Path starts with `/images/`, characteristic IP, 600 requests per 10 seconds, Block. That rule applies to every site on the domain with an `/images/` path. With the cache rule above, repeat requests are served from cache and cost nothing, so this can be skipped; the billing notification below is the real backstop.
 3. **Billing** → turn on usage notifications for R2.
 
 ### 4. Switch the catalog to the CDN (screensavers repo)
