@@ -44,7 +44,7 @@ Work through these in order. Each step has a check.
 2. Create bucket **`storefront-submissions`**. Leave it with **no** public access and **no** custom domain.
 
 ### 2. Publish images to R2 (screensavers repo)
-1. R2 → Manage API tokens → create a token with **Object Read & Write** on `storefront-screensavers` only.
+1. Storage & databases → R2 → Overview → **Account Details** → **Manage** next to *API Tokens*. Then **Create API token** → **Account API token**, with **Object Read & Write** on `storefront-screensavers` only. Copy the Access Key ID and Secret Access Key right away; they're shown once. The Account ID is on the same Overview page. If there's no API Tokens link, R2 isn't switched on yet (it needs the free plan purchased first).
 2. GitHub → storefront-screensavers → Settings → Secrets and variables → Actions:
    - Secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
 3. Actions → **Publish to R2** → Run workflow. The first run uploads about 830 MB.
