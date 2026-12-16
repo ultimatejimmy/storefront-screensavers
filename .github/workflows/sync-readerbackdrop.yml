@@ -1,24 +1,35 @@
 name: Nightly Catalog Rebuild
 
-# ReaderBackdrop blocked automated catalog syncs on 2026-11-28. The ReaderBackdrop
-# step is paused until they approve access (see tools/sync_readerbackdrop.py).
-# Run this workflow manually with "sync_readerbackdrop" ticked to turn it back on.
-# The rebuild itself keeps running nightly so featured end dates, live ratings and
-# collection start/end dates take effect.
+# Rebuilds the catalogs every night (featured end dates, live ratings, collection
+# start/end dates) and syncs ReaderBackdrop through its Open API, as ReaderBackdrop
+# approved for Storefront (see tools/sync_readerbackdrop.py for the terms):
+#   - Monday to Saturday: new images only, stopping at the first one we already have
+#   - Sunday: a slow full pass that also drops deleted or retagged images
+# A failed ReaderBackdrop sync keeps the saved catalog and does not stop the rebuild.
+# Keep this name: auto-rebase-submissions.yml triggers on it.
 
 on:
   schedule:
-    - cron: '0 4 * * *' # Every night at 04:00 UTC
+    - cron: '0 4 * * 1-6' # 04:00 UTC: incremental ReaderBackdrop sync
+    - cron: '0 4 * * 0'   # 04:00 UTC Sunday: weekly full pass
   workflow_dispatch:
     inputs:
-      sync_readerbackdrop:
-        description: 'Also sync the ReaderBackdrop catalog (only with their approval)'
+      readerbackdrop:
+        description: 'ReaderBackdrop sync'
         required: false
-        default: false
-        type: boolean
+        default: 'incremental'
+        type: choice
+        options:
+          - incremental
+          - full
+          - skip
 
 permissions:
   contents: write
+
+concurrency:
+  group: nightly-catalog-rebuild
+  cancel-in-progress: false
 
 jobs:
   rebuild:
@@ -36,10 +47,22 @@ jobs:
         run: |
           pip install pillow
 
-      - name: Sync ReaderBackdrop catalog (manual, approved use only)
-        if: ${{ inputs.sync_readerbackdrop == true }}
+      - name: Sync ReaderBackdrop catalog
+        id: rbsync
+        continue-on-error: true
         run: |
-          python tools/sync_readerbackdrop.py
+          MODE="${{ inputs.readerbackdrop || 'incremental' }}"
+          if [ "${{ github.event.schedule }}" = "0 4 * * 0" ]; then MODE=full; fi
+          echo "ReaderBackdrop sync mode: $MODE"
+          if [ "$MODE" = "full" ]; then
+            python tools/sync_readerbackdrop.py --full
+          elif [ "$MODE" = "incremental" ]; then
+            python tools/sync_readerbackdrop.py
+          fi
+
+      - name: Report a failed ReaderBackdrop sync
+        if: steps.rbsync.outcome == 'failure'
+        run: echo "::warning::ReaderBackdrop sync failed; the saved ReaderBackdrop catalog was kept."
 
       - name: Rebuild catalogs and collections feed
         run: |
@@ -49,7 +72,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add readerbackdrop.json readerbackdrop.lite.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json collections.json collections.lite.json
+          git add readerbackdrop.json readerbackdrop.lite.json readerbackdrop.state.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json collections.json collections.lite.json
           if git diff --staged --quiet; then
             echo "No catalog changes."
           else

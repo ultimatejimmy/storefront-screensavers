@@ -233,6 +233,17 @@ def generate_catalogs(fetch_remote=True):
                     it_copy.pop("source", None)
                     # Keep thumbnailUrl exactly as ReaderBackdrop's API gave it. Their
                     # terms forbid hosting thumbnails, so there is no copy of ours to use.
+                    # Downloads: ReaderBackdrop's count when first synced, plus downloads
+                    # made through Storefront (agreed with ReaderBackdrop: we count our own).
+                    r = ratings_map.get(it_copy.get("id", ""))
+                    if isinstance(r, dict):
+                        own = int(r.get("downloads") or 0)
+                        if own:
+                            it_copy["downloads"] = int(it_copy.get("downloads") or 0) + own
+                        if "up" in r or "down" in r:
+                            likes = max(0, int(r.get("up") or 0) - int(r.get("down") or 0))
+                            if likes:
+                                it_copy["likes"] = likes
                     rb_items.append(it_copy)
         except Exception as e:
             print(f"Warning: Failed to read ReaderBackdrop catalog: {e}", file=sys.stderr)
