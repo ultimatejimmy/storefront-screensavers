@@ -17,6 +17,7 @@ jobs:
     # thumbnails), so comments on them must not re-run validation. Reopen to reprocess.
     if: |
       !github.event.issue.pull_request &&
+      !contains(github.event.issue.labels.*.name, 'takedown') &&
       github.event.issue.state == 'open' &&
       (contains(github.event.issue.title, 'Screensaver Submission') || contains(github.event.issue.title, 'screensaver') || contains(github.event.issue.title, 'Screensaver') || contains(github.event.issue.title, 'Wallpaper') || contains(github.event.issue.title, 'wallpaper') || contains(github.event.issue.labels.*.name, 'screensaver') || contains(github.event.issue.labels.*.name, 'submission')) && github.event.sender.type != 'Bot'
     runs-on: ubuntu-latest

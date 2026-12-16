@@ -44,6 +44,19 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
   .status { font-size:.85rem; font-weight:600; }
   .toast { position:fixed; left:50%; bottom:1rem; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
   .toast.show { opacity:1; }
+  .td-search { width:100%; }
+  .td-results { display:grid; gap:.4rem; margin-top:.6rem; }
+  .td-row { display:flex; gap:.7rem; align-items:center; padding:.45rem; border:1px solid var(--line); border-radius:8px; background:var(--card); cursor:pointer; text-align:left; font:inherit; color:var(--ink); width:100%; }
+  .td-row:hover { border-color:var(--accent); }
+  .td-row img, .td-pick img { width:48px; height:64px; object-fit:cover; border-radius:4px; background:#ccc; flex:none; }
+  .td-pick img { width:120px; height:160px; }
+  .td-row small, .td-pick small { color:var(--muted); display:block; }
+  .td-pick { display:flex; gap:1rem; align-items:flex-start; }
+  .td-warn { color:var(--bad); font-weight:600; margin:.6rem 0 .2rem; }
+  .td-delete { background:var(--bad) !important; border-color:var(--bad) !important; color:#fff !important; }
+  .td-delete:disabled { opacity:.4; cursor:not-allowed; }
+  .td-past { font-size:.85rem; color:var(--muted); }
+  .td-past li { margin:.3rem 0; }
   dialog { border:none; padding:0; background:transparent; max-width:95vw; max-height:95vh; }
   dialog img { max-width:95vw; max-height:95vh; display:block; }
   dialog::backdrop { background:rgba(0,0,0,.8); }
@@ -57,6 +70,7 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
     <button data-s="approved">Approved</button>
     <button data-s="rejected">Rejected</button>
     <button data-s="unverified">Unconfirmed</button>
+    <button data-s="takedown">Takedown</button>
   </div>
 </header>
 <main id="list"><div class="empty">Loading…</div></main>
@@ -150,7 +164,71 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
     return { title: v('title'), author: v('author'), authorUrl: v('authorUrl'), tags: v('tags'), category };
   }
 
+  // ---- Takedown tab: permanently delete a published screensaver -----------
+  let catalog = null;
+  async function loadTakedown() {
+    list.innerHTML = '<div class="empty">Loading the catalog…</div>';
+    try {
+      if (!catalog) catalog = (await api('/admin/api/catalog')).items;
+      const past = (await api('/admin/api/takedowns')).items;
+      list.innerHTML =
+        '<article class="card" style="grid-template-columns:1fr"><div>' +
+          '<label>Find the screensaver to remove (title, ID or artist)</label>' +
+          '<input class="td-search" placeholder="Start typing…" autocomplete="off">' +
+          '<div class="td-results"></div><div class="td-selected"></div>' +
+        '</div></article>' +
+        '<article class="card" style="grid-template-columns:1fr"><div><label>Past takedowns</label>' +
+          (past.length ? '<ul class="td-past">' + past.map((t) => '<li><b>' + esc(t.title) + '</b> (' + esc(t.id) + '), ' + esc(when(t.at)) +
+            (t.reason ? ': ' + esc(t.reason) : '') + (t.issueUrl ? ' · <a href="' + esc(t.issueUrl) + '" target="_blank" rel="noopener">GitHub issue</a>' : '') +
+            (t.issueError ? ' · <span style="color:var(--bad)">GitHub issue failed; add the ID to blocked.json by hand</span>' : '') + '</li>').join('') + '</ul>'
+            : '<div class="td-past">None yet.</div>') +
+        '</div></article>';
+      const search = list.querySelector('.td-search');
+      const results = list.querySelector('.td-results');
+      const selected = list.querySelector('.td-selected');
+      const thumb = (id) => '/admin/api/public-thumb/' + encodeURIComponent(id);
+      search.addEventListener('input', () => {
+        const q = search.value.trim().toLowerCase();
+        selected.innerHTML = '';
+        if (q.length < 2) { results.innerHTML = ''; return; }
+        const hits = catalog.filter((x) => !x.blocked && (x.id.toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.author || '').toLowerCase().includes(q))).slice(0, 20);
+        results.innerHTML = hits.length ? hits.map((x) => '<button class="td-row" data-id="' + esc(x.id) + '"><img loading="lazy" alt="" src="' + thumb(x.id) + '"><span><b>' + esc(x.title) + '</b><small>' + esc(x.id) + (x.author ? ' · ' + esc(x.author) : '') + '</small></span></button>').join('') : '<div class="td-past">No match.</div>';
+      });
+      results.addEventListener('click', (e) => {
+        const row = e.target.closest('.td-row'); if (!row) return;
+        const it = catalog.find((x) => x.id === row.dataset.id);
+        results.innerHTML = '';
+        selected.innerHTML =
+          '<div class="td-pick"><img alt="" src="' + thumb(it.id) + '"><div><b>' + esc(it.title) + '</b><small>ID: ' + esc(it.id) + (it.author ? ' · ' + esc(it.author) : '') + '</small>' +
+          '<label>Reason (kept in blocked.json and the GitHub issue; public)</label><input class="td-reason" maxlength="300" placeholder="e.g. DMCA notice from the rights holder, 2026-12-20">' +
+          '<div class="td-warn">This permanently deletes the image from the CDN and the repo, and removes it from every catalog.</div>' +
+          '<label>Type the ID <b>' + esc(it.id) + '</b> to confirm</label><input class="td-confirm" autocomplete="off">' +
+          '<div class="actions"><button class="td-delete" disabled>Delete permanently</button><button class="td-cancel">Cancel</button></div></div></div>';
+        const confirmBox = selected.querySelector('.td-confirm');
+        const del = selected.querySelector('.td-delete');
+        confirmBox.addEventListener('input', () => { del.disabled = confirmBox.value.trim() !== it.id; });
+        selected.querySelector('.td-cancel').addEventListener('click', () => { selected.innerHTML = ''; search.focus(); });
+        del.addEventListener('click', async () => {
+          del.disabled = true; del.textContent = 'Deleting…';
+          try {
+            const r = await api('/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: it.id, confirm: confirmBox.value.trim(), reason: selected.querySelector('.td-reason').value }) });
+            it.blocked = true;
+            toast('Deleted ' + r.record.files.length + ' file(s) from the CDN. The catalogs update within about 15 minutes.');
+            loadTakedown();
+          } catch (err) {
+            toast(err.message);
+            del.textContent = 'Delete permanently'; del.disabled = false;
+          }
+        });
+      });
+      search.focus();
+    } catch (e) {
+      list.innerHTML = '<div class="empty">Could not load: ' + esc(e.message) + '</div>';
+    }
+  }
+
   async function load() {
+    if (status === 'takedown') return loadTakedown();
     list.innerHTML = '<div class="empty">Loading…</div>';
     try {
       const data = await api('/admin/api/queue?status=' + status);

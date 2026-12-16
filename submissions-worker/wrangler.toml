@@ -10,11 +10,15 @@ routes = [
 
 [[kv_namespaces]]
 binding = "SUBS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "3e7cf2b174994769af659f39650e9347"
 
 [[r2_buckets]]
 binding = "PENDING"
 bucket_name = "storefront-submissions"   # private: no public access, no custom domain
+
+[[r2_buckets]]
+binding = "PUBLIC"
+bucket_name = "storefront-screensavers"  # the CDN bucket: takedowns delete files here
 
 [triggers]
 crons = ["17 3 * * *"]   # daily cleanup; weekly digest on Mondays
@@ -25,16 +29,19 @@ GALLERY_URL = "https://ultimatejimmy.github.io/storefront-screensavers/"
 ALLOWED_ORIGINS = "https://ultimatejimmy.github.io,https://storefront-cdn.jimmypautz.com"
 GITHUB_REPO = "ultimatejimmy/storefront-screensavers"
 HASHES_URL = "https://ultimatejimmy.github.io/storefront-screensavers/image-hashes.json"
-TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
-ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
-ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGzNP1l-EvEI4L-a"
+ACCESS_TEAM_DOMAIN = "pautz.cloudflareaccess.com"
+ACCESS_AUD = "ab54b76f6246733816c081fe0f41a076302250f63ab63094f15177d9bd7dc63c"
 MAIL_FROM = "Storefront <storefront@jimmypautz.com>"
-ADMIN_NOTIFY = "digest"   # digest (Mondays) | instant | off
+CDN_BASE = "https://storefront-cdn.jimmypautz.com"
+ADMIN_NOTIFY = "instant"   # instant (email per confirmed submission, plus the Monday digest) | digest (Mondays only) | off
 
 # Secrets (wrangler secret put NAME), never in this file:
 #   TURNSTILE_SECRET     Turnstile widget secret key
-#   RESEND_API_KEY       Resend API key (emails are only logged without it)
+#   BREVO_API_KEY        Brevo API key (or SENDGRID_API_KEY / RESEND_API_KEY)
 #   GITHUB_TOKEN         fine-grained token: storefront-screensavers, Issues read/write
 #   FILE_SIGNING_SECRET  long random string for the workflow's image links
 #   EMAIL_HASH_SALT      long random string for rate-limit keys
 #   ADMIN_EMAIL          where the weekly digest goes
+#   CF_PURGE_TOKEN       optional: Cloudflare API token with Zone > Cache Purge, so takedowns
+#                        clear cached copies at once (also set CF_ZONE_ID below)

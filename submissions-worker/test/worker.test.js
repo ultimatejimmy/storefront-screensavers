@@ -25,9 +25,12 @@ class MemR2 {
   async put(k, bytes, o = {}) { this.m.set(k, { bytes: new Uint8Array(bytes), httpMetadata: o.httpMetadata }); }
   async get(k) {
     const o = this.m.get(k);
-    return o ? { body: o.bytes, httpMetadata: o.httpMetadata } : null;
+    return o ? { body: o.bytes, httpMetadata: o.httpMetadata, text: async () => new TextDecoder().decode(o.bytes) } : null;
   }
   async delete(k) { this.m.delete(k); }
+  async list({ prefix = '' } = {}) {
+    return { objects: [...this.m.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })), truncated: false };
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -451,4 +454,107 @@ test('the token does not work for another email, or when altered', async () => {
   const tampered = await (await worker.fetch(await trustedRequest(altered), env)).json();
   assert.equal(tampered.trusted, undefined);
   assert.match(sent.at(-1).subject, /Confirm/);
+});
+
+test('not ready until every setting is in place: config says so and submit refuses', async () => {
+  delete env.RESEND_API_KEY;
+  env.ACCESS_AUD = 'REPLACE_WITH_ACCESS_APPLICATION_AUD';
+  const cfg = await (await worker.fetch(new Request('https://submit.example/api/config', { headers: { Origin: 'https://gallery.example' } }), env)).json();
+  assert.equal(cfg.ok, false);
+  assert.deepEqual(cfg.missing.sort(), ['ACCESS_AUD', 'BREVO_API_KEY']);
+  const res = await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)] }), env);
+  assert.equal(res.status, 503);
+  assert.equal(env.PENDING.m.size, 0);
+});
+
+test('SendGrid is used when its key is set, with link tracking off', async () => {
+  const { sendEmail, parseFrom } = await import('../src/lib.js');
+  assert.deepEqual(parseFrom('Storefront <s@example.com>'), { name: 'Storefront', email: 's@example.com' });
+  assert.deepEqual(parseFrom('s@example.com'), { name: '', email: 's@example.com' });
+  const calls = [];
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { calls.push([String(url), JSON.parse(opts.body), opts.headers]); return new Response(null, { status: 202 }); };
+  const ok = await sendEmail({ ...env, SENDGRID_API_KEY: 'SG.test' }, { to: 'a@example.com', subject: 'Hi', text: 'Open https://x.example/verify?t=1' });
+  globalThis.fetch = prev;
+  assert.equal(ok, true);
+  assert.equal(calls.length, 1);
+  const [url, body, headers] = calls[0];
+  assert.equal(url, 'https://api.sendgrid.com/v3/mail/send');
+  assert.equal(headers.Authorization, 'Bearer SG.test');
+  assert.deepEqual(body.personalizations, [{ to: [{ email: 'a@example.com' }] }]);
+  assert.deepEqual(body.from, { name: 'Storefront', email: 's@example' });
+  assert.equal(body.tracking_settings.click_tracking.enable, false);
+  assert.equal(body.content[0].value, 'Open https://x.example/verify?t=1');
+});
+
+test('Brevo is used when its key is set', async () => {
+  const { sendEmail } = await import('../src/lib.js');
+  const calls = [];
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { calls.push([String(url), JSON.parse(opts.body), opts.headers]); return Response.json({ messageId: 'x' }, { status: 201 }); };
+  const ok = await sendEmail({ ...env, BREVO_API_KEY: 'xkeysib-test', SENDGRID_API_KEY: 'SG.ignored' }, { to: 'a@example.com', subject: 'Hi', text: 'Body' });
+  globalThis.fetch = prev;
+  assert.equal(ok, true);
+  const [url, body, headers] = calls[0];
+  assert.equal(url, 'https://api.brevo.com/v3/smtp/email');
+  assert.equal(headers['api-key'], 'xkeysib-test');
+  assert.deepEqual(body.sender, { name: 'Storefront', email: 's@example' });
+  assert.deepEqual(body.to, [{ email: 'a@example.com' }]);
+  assert.equal(body.textContent, 'Body');
+});
+
+// ---------------------------------------------------------------------------
+// Takedowns
+// ---------------------------------------------------------------------------
+async function seedPublic() {
+  env.PUBLIC = new MemR2();
+  const enc = new TextEncoder();
+  await env.PUBLIC.put('screensavers.json', enc.encode(JSON.stringify([
+    { id: 'owl', title: 'Moon Owl', author: 'Ada', fullUrl: 'https://cdn/images/owl.png' },
+    { id: 'owl-2', title: 'Second Owl' },
+  ])));
+  for (const k of ['images/owl.png', 'images/thumbnails/owl.png', 'images/thumbnails/plugin/owl.png', 'images/owl-2.jpg', 'images/thumbnails/owl-2.jpg', 'images/owl.notes.txt']) {
+    await env.PUBLIC.put(k, new Uint8Array([1]));
+  }
+}
+
+test('takedown deletes only that item\'s files and opens a takedown issue', async () => {
+  await seedPublic();
+  const res = await admin('/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: 'owl', confirm: 'owl', reason: 'DMCA notice **Image:** x' }) });
+  const data = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(data));
+  assert.deepEqual(data.record.files.sort(), ['images/owl.png', 'images/thumbnails/owl.png', 'images/thumbnails/plugin/owl.png']);
+  assert.ok(env.PUBLIC.m.has('images/owl-2.jpg'), 'a similar ID is untouched');
+  assert.ok(env.PUBLIC.m.has('images/owl.notes.txt'), 'only image files are deleted');
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].title, 'Takedown: owl');
+  assert.deepEqual(issues[0].labels, ['takedown']);
+  assert.match(issues[0].body, /\*\*ID:\*\* owl\n/);
+  assert.equal(issues[0].body.match(/\*\*Image:\*\*/g), null, 'reason cannot add fields');
+  const past = await (await admin('/admin/api/takedowns')).json();
+  assert.equal(past.items[0].id, 'owl');
+});
+
+test('takedown requires the typed ID and a published item', async () => {
+  await seedPublic();
+  let res = await admin('/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: 'owl', confirm: 'ow', reason: '' }) });
+  assert.equal(res.status, 400);
+  res = await admin('/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: 'nope', confirm: 'nope' }) });
+  assert.equal(res.status, 404);
+  res = await admin('/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: '../owl', confirm: '../owl' }) });
+  assert.equal(res.status, 400);
+  assert.equal(env.PUBLIC.m.size, 7, 'nothing deleted');
+});
+
+test('takedown needs Cloudflare Access like the rest of admin', async () => {
+  await seedPublic();
+  const res = await worker.fetch(new Request('https://submit.example/admin/api/takedown', { method: 'POST', body: JSON.stringify({ id: 'owl', confirm: 'owl' }) }), env);
+  assert.equal(res.status, 403);
+  assert.equal(env.PUBLIC.m.size, 7);
+});
+
+test('catalog search list for the Takedown tab', async () => {
+  await seedPublic();
+  const data = await (await admin('/admin/api/catalog')).json();
+  assert.deepEqual(data.items.map((x) => [x.id, x.ext]), [['owl', 'png'], ['owl-2', 'jpg']]);
 });

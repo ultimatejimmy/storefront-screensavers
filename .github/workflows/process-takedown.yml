@@ -1,0 +1,86 @@
+name: Process Takedown
+
+# Applies takedowns opened from the review page (storefront-submit.jimmypautz.com/admin):
+# an issue labelled "takedown", opened by the owner's token. Blocks the ID in
+# blocked.json, deletes the image files from the repo, rebuilds the catalogs,
+# then comments on and closes the issue. The CDN copy was already deleted by
+# the Worker; Publish to R2 runs afterwards and keeps it deleted.
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  takedown:
+    if: contains(github.event.issue.labels.*.name, 'takedown') && github.event.issue.user.login == github.repository_owner && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -q pillow requests
+
+      - name: Apply takedown
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.md
+          set +e
+          python tools/process_takedown.py --issue-body-file /tmp/issue_body.md --issue "$ISSUE_NUM" > /tmp/takedown_id.txt 2> /tmp/takedown_log.txt
+          code=$?
+          set -e
+          cat /tmp/takedown_log.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "id=$(head -n1 /tmp/takedown_id.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.apply.outputs.code == '0'
+        env:
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ITEM_ID: ${{ steps.apply.outputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blocked.json images screensavers.json screensavers.lite.json screensavers.min.json screensavers.unified.lite.json collections.json collections.lite.json image-hashes.json CREDITS.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit (already applied)."
+          else
+            git commit -m "Takedown: $ITEM_ID (#$ISSUE_NUM)"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 5
+            done
+          fi
+
+      - name: Report on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          CODE: ${{ steps.apply.outputs.code }}
+          ITEM_ID: ${{ steps.apply.outputs.id }}
+        run: |
+          if [ "$CODE" = "0" ]; then
+            { echo "Takedown applied: \`$ITEM_ID\` is in blocked.json, its files are deleted from the repo, and the catalogs are rebuilt. It disappears from the gallery and the plugin within about 15 minutes."; echo; echo '```'; cat /tmp/takedown_log.txt; echo '```'; } > /tmp/comment.md
+            gh issue comment "$ISSUE_NUM" --body-file /tmp/comment.md
+            gh issue close "$ISSUE_NUM"
+          else
+            { echo "Takedown NOT applied. Fix the issue and re-add the \`takedown\` label, or add the ID to blocked.json by hand."; echo; echo '```'; cat /tmp/takedown_log.txt 2>/dev/null; echo '```'; } > /tmp/comment.md
+            gh issue comment "$ISSUE_NUM" --body-file /tmp/comment.md
+          fi

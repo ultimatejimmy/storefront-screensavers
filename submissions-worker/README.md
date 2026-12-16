@@ -72,11 +72,10 @@ Run these in `submissions-worker/` after `npm install`:
 1. `npx wrangler login`
 2. `npx wrangler kv namespace create SUBS`. Copy the printed id into `wrangler.toml` (`REPLACE_WITH_KV_NAMESPACE_ID`).
 3. **Turnstile**: dashboard → Turnstile → add a widget for hostnames `ultimatejimmy.github.io` and `storefront-cdn.jimmypautz.com`, mode *Managed*. Put the site key in `wrangler.toml` (`TURNSTILE_SITE_KEY`), then run `npx wrangler secret put TURNSTILE_SECRET`.
-4. **Email** (Resend, free tier):
-   1. Sign up and add the domain `jimmypautz.com`.
-   2. Add the DNS records it lists in Cloudflare.
-   3. Create an API key, then run `npx wrangler secret put RESEND_API_KEY`.
-   4. Adjust `MAIL_FROM` in `wrangler.toml` if you want a different sender address.
+4. **Email** (Brevo; SendGrid or Resend also work via `SENDGRID_API_KEY` / `RESEND_API_KEY`):
+   1. In Brevo, allow the sender in `MAIL_FROM` (`storefront@jimmypautz.com`): **Senders, Domains & Dedicated IPs → Domains** → authenticate `jimmypautz.com` (add its DNS records in Cloudflare, proxy off), or change `MAIL_FROM` to a sender already verified there.
+   2. **SMTP & API → API Keys → Generate a new API key**, then run `npx wrangler secret put BREVO_API_KEY`.
+   3. If Brevo's **Authorised IPs** protection is on (Security settings), API calls from Cloudflare's changing addresses get blocked; deactivate IP blocking for this to work.
 5. **GitHub token**: github.com → Settings → Developer settings → Fine-grained tokens. Create one limited to `ultimatejimmy/storefront-screensavers` with **Issues: Read and write** and nothing else. Run `npx wrangler secret put GITHUB_TOKEN`. Note the expiry date in your calendar: when it expires, Approve shows a clear error.
 6. Two random secrets. Run `openssl rand -hex 32` twice and paste each:
    - `npx wrangler secret put FILE_SIGNING_SECRET`
@@ -110,6 +109,27 @@ Run these in `submissions-worker/` after `npm install`:
 ### 7. Plugin release (storefront.koplugin, branch `storefront-cdn-mirrors`)
 Release this only after step 4, so devices find the CDN serving.
 - Older plugin versions keep working throughout: they use GitHub Pages and raw GitHub, which keep everything.
+
+## Takedowns (DMCA or similar)
+
+On the review page, open the **Takedown** tab:
+1. Search for the screensaver by title, ID or artist and pick it.
+2. Enter a reason. It's public: it goes into `blocked.json` and the GitHub issue.
+3. Type the ID to confirm, then click **Delete permanently**.
+
+What happens:
+- **Immediately:** the image and its thumbnails are deleted from the CDN bucket.
+- **Within about 15 minutes:** a `takedown` issue is opened. The *Process Takedown* workflow then:
+  - adds the ID to `blocked.json`,
+  - deletes the files from `images/`,
+  - rebuilds the covers, catalogs and CREDITS.md,
+  - commits, then comments on and closes the issue.
+
+  The item then disappears from the gallery, the plugin and collections. Devices that already downloaded it keep their copy.
+- **Cached copies:** Cloudflare may keep a cached copy of the image for up to a day. To clear it at once, add a Cloudflare API token with **Zone → Cache Purge** for jimmypautz.com (`npx wrangler secret put CF_PURGE_TOKEN`), and set `CF_ZONE_ID` in `wrangler.toml` `[vars]` to the zone ID shown on the domain's Overview page.
+- **Git history:** older commits still contain the file. Removing it from history needs GitHub support or a history rewrite.
+
+If the GitHub step fails (for example, an expired token), the review page says so. The files are already off the CDN; add the ID to `blocked.json` by hand.
 
 ## Files
 | File | What it is |

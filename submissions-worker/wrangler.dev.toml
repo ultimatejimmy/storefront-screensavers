@@ -13,6 +13,10 @@ id = "local-dev"
 binding = "PENDING"
 bucket_name = "storefront-submissions-dev"
 
+[[r2_buckets]]
+binding = "PUBLIC"
+bucket_name = "storefront-screensavers-dev"
+
 [vars]
 ALLOWED_ORIGINS = "http://localhost:8090,http://127.0.0.1:8090"
 HASHES_URL = "http://127.0.0.1:8090/image-hashes.json"   # repo root served by: python -m http.server 8090

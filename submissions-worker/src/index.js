@@ -15,7 +15,7 @@ import {
   json, html, escapeHtml, isDevMode, randomId, sha256Hex, cleanText, issueSafe, issueSafeUrl, validEmail,
   validateItemMeta, checkImage, verifyTurnstile, takeQuota, signedFileUrl, checkFileSignature,
   verifyAccess, sendEmail, getSub, putSub, listSubs, publicView, cleanUrl, cleanCategory, cleanTags,
-  makeTrustToken, checkTrustToken,
+  makeTrustToken, checkTrustToken, missingSettings,
 } from './lib.js';
 import { ADMIN_PAGE } from './admin_page.js';
 
@@ -299,8 +299,140 @@ async function createIssue(env, sub) {
   return data.html_url;
 }
 
+// ---------------------------------------------------------------------------
+// Takedowns: delete a published screensaver's files from the CDN right away,
+// then open a "takedown" issue; the Process Takedown workflow adds the ID to
+// blocked.json, deletes the files from the repo and rebuilds the catalogs.
+// ---------------------------------------------------------------------------
+
+const CATALOG_ID_RE = /^[A-Za-z0-9._-]{1,120}$/;
+const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+const IMAGE_DIRS = ['images/', 'images/thumbnails/', 'images/thumbnails/plugin/', 'images/thumbnails/rb/'];
+
+async function loadPublicCatalog(env) {
+  const obj = await env.PUBLIC.get('screensavers.json');
+  if (!obj) return [];
+  const data = JSON.parse(await obj.text());
+  return Array.isArray(data) ? data : [];
+}
+
+export async function deletePublicFiles(env, id) {
+  const deleted = [];
+  for (const dir of IMAGE_DIRS) {
+    const prefix = `${dir}${id}.`;
+    const page = await env.PUBLIC.list({ prefix });
+    for (const o of page.objects || []) {
+      if (IMAGE_EXTS.includes(o.key.slice(prefix.length).toLowerCase())) {
+        await env.PUBLIC.delete(o.key);
+        deleted.push(o.key);
+      }
+    }
+  }
+  return deleted;
+}
+
+// Optional: clears Cloudflare's cached copies at once (needs CF_PURGE_TOKEN and CF_ZONE_ID).
+async function purgeCdnCache(env, keys) {
+  if (!env.CF_PURGE_TOKEN || !env.CF_ZONE_ID || !keys.length) return false;
+  const base = (env.CDN_BASE || 'https://storefront-cdn.jimmypautz.com').replace(/\/$/, '');
+  const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${env.CF_ZONE_ID}/purge_cache`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.CF_PURGE_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ files: keys.map((k) => `${base}/${k}`) }),
+  });
+  return res.ok;
+}
+
+async function openTakedownIssue(env, item, reason, files) {
+  if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set for this Worker');
+  const lines = [
+    '### Takedown',
+    '',
+    `**ID:** ${item.id}`,
+    `**Name:** ${issueSafe(item.title || item.id)}`,
+    `**Reason:** ${issueSafe(reason) || '(none given)'}`,
+    '',
+    files.length ? `Deleted from the CDN: ${files.map((f) => '`' + f + '`').join(', ')}` : 'No CDN files were found to delete.',
+    '',
+    '---',
+    '*Opened from the Storefront review page. The Process Takedown workflow blocks the ID, deletes the files from the repo and rebuilds the catalogs.*',
+  ];
+  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'Storefront-Submissions-Worker',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ title: `Takedown: ${item.id}`, body: lines.join('\n'), labels: ['takedown'] }),
+  });
+  if (!res.ok) throw new Error(`GitHub returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return (await res.json()).html_url;
+}
+
+async function handleTakedownApi(request, env, path, who) {
+  if (path === '/admin/api/catalog' && request.method === 'GET') {
+    const items = (await loadPublicCatalog(env)).map((x) => ({
+      id: x.id, title: x.title || x.id, author: x.author || '', blocked: Boolean(x.blocked),
+      ext: String(x.thumbnailUrl || x.fullUrl || '').toLowerCase().endsWith('.png') ? 'png' : 'jpg',
+    }));
+    return json({ ok: true, items });
+  }
+  if (path === '/admin/api/takedowns' && request.method === 'GET') {
+    const out = [];
+    let cursor;
+    do {
+      const page = await env.SUBS.list({ prefix: 'takedown:', cursor });
+      for (const k of page.keys) {
+        const raw = await env.SUBS.get(k.name);
+        if (raw) out.push(JSON.parse(raw));
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+    out.sort((a, b) => b.at - a.at);
+    return json({ ok: true, items: out });
+  }
+  let m = /^\/admin\/api\/public-thumb\/([A-Za-z0-9._-]{1,120})$/.exec(path);
+  if (m && request.method === 'GET') {
+    for (const ext of IMAGE_EXTS) {
+      const obj = await env.PUBLIC.get(`images/thumbnails/${m[1]}.${ext}`);
+      if (obj) return new Response(obj.body, { headers: { 'Content-Type': ext === 'png' ? 'image/png' : 'image/jpeg', 'Cache-Control': 'private, max-age=300' } });
+    }
+    return new Response('Not found', { status: 404 });
+  }
+  if (path === '/admin/api/takedown' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const id = String(body.id || '');
+    if (!CATALOG_ID_RE.test(id)) return json({ ok: false, error: 'Not a valid screensaver ID' }, 400);
+    if (body.confirm !== id) return json({ ok: false, error: 'Confirmation did not match the ID' }, 400);
+    const item = (await loadPublicCatalog(env)).find((x) => x.id === id);
+    if (!item) return json({ ok: false, error: `No screensaver "${id}" in the published catalog` }, 404);
+    const reason = cleanText(body.reason, 300);
+    const files = await deletePublicFiles(env, id);
+    const purged = await purgeCdnCache(env, files).catch(() => false);
+    let issueUrl = '';
+    let issueError = '';
+    try {
+      issueUrl = await openTakedownIssue(env, item, reason, files);
+    } catch (e) {
+      issueError = e.message;
+    }
+    const record = { id, title: item.title || id, reason, at: Date.now(), by: who, files, purged, issueUrl, issueError };
+    await env.SUBS.put(`takedown:${id}`, JSON.stringify(record));
+    if (issueError) {
+      return json({ ok: false, error: `Files deleted from the CDN, but the GitHub issue failed: ${issueError}. Add "${id}" to blocked.json by hand.`, record }, 502);
+    }
+    return json({ ok: true, record });
+  }
+  return null;
+}
+
 async function handleAdminApi(request, env, path, who) {
   const method = request.method;
+
+  const takedown = await handleTakedownApi(request, env, path, who);
+  if (takedown) return takedown;
 
   if (path === '/admin/api/queue' && method === 'GET') {
     const status = new URL(request.url).searchParams.get('status') || 'pending';
@@ -472,8 +604,13 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(env, request) });
       const cors = corsHeaders(env, request);
       if (path === '/api/health') return json({ ok: true }, 200, cors);
+      const missing = missingSettings(env);
+      if (missing.length && (path === '/api/config' || path === '/api/submit')) {
+        // Not set up yet: the gallery sees ok:false and keeps using GitHub issues.
+        return json({ ok: false, ready: false, error: 'The submission service is not set up yet.', missing }, path === '/api/config' ? 200 : 503, cors);
+      }
       if (path === '/api/config') {
-        return json({ ok: true, turnstileSiteKey: env.TURNSTILE_SITE_KEY || '', maxFiles: MAX_FILES, maxBytes: MAX_BYTES, categories: CATEGORIES }, 200, cors);
+        return json({ ok: true, ready: true, turnstileSiteKey: env.TURNSTILE_SITE_KEY || '', maxFiles: MAX_FILES, maxBytes: MAX_BYTES, categories: CATEGORIES }, 200, cors);
       }
       if (path === '/api/submit' && request.method === 'POST') return handleSubmit(request, env);
       return json({ ok: false, error: 'not found' }, 404, cors);

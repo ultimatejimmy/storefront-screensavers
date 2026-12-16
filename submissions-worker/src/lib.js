@@ -54,6 +54,20 @@ export function isDevMode(env) {
   return env.DEV_MODE === 'true' && !env.ACCESS_AUD;
 }
 
+// Settings the public form needs before it may be used. Until all are set, the
+// service reports "not ready" and the gallery keeps using GitHub issues, so the
+// Worker can be deployed while setup is still in progress.
+export function missingSettings(env) {
+  const required = ['TURNSTILE_SITE_KEY', 'TURNSTILE_SECRET', 'FILE_SIGNING_SECRET', 'EMAIL_HASH_SALT'];
+  if (!isDevMode(env)) required.push('GITHUB_TOKEN', 'ACCESS_AUD', 'ACCESS_TEAM_DOMAIN');
+  const missing = required.filter((name) => {
+    const v = env[name];
+    return !v || String(v).startsWith('REPLACE_');
+  });
+  if (!isDevMode(env) && !env.BREVO_API_KEY && !env.SENDGRID_API_KEY && !env.RESEND_API_KEY) missing.push('BREVO_API_KEY');
+  return missing;
+}
+
 export function randomId(bytes = 12) {
   const a = new Uint8Array(bytes);
   crypto.getRandomValues(a);
@@ -348,11 +362,51 @@ export async function verifyAccess(env, request, now = Date.now()) {
 }
 
 // ---------------------------------------------------------------------------
-// Email (Resend). Without RESEND_API_KEY the message is only logged.
+// Email: Brevo (BREVO_API_KEY), SendGrid (SENDGRID_API_KEY) or Resend (RESEND_API_KEY).
+// With neither set the message is only logged (local testing).
 // ---------------------------------------------------------------------------
+
+// "Name <address>" or a bare address -> { name, email }
+export function parseFrom(from) {
+  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(String(from || ''));
+  if (m) return { name: m[1].replace(/^"|"$/g, ''), email: m[2].trim() };
+  return { name: '', email: String(from || '').trim() };
+}
 
 export async function sendEmail(env, { to, subject, text }) {
   if (!to) return false;
+  if (env.BREVO_API_KEY) {
+    const from = parseFrom(env.MAIL_FROM);
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        sender: from.name ? from : { email: from.email },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+      }),
+    });
+    if (!res.ok) console.log(`Email to ${to} failed: ${res.status} ${await res.text()}`);
+    return res.ok;
+  }
+  if (env.SENDGRID_API_KEY) {
+    const from = parseFrom(env.MAIL_FROM);
+    const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.SENDGRID_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: to }] }],
+        from: from.name ? from : { email: from.email },
+        subject,
+        content: [{ type: 'text/plain', value: text }],
+        // Keep links exactly as written: click tracking would rewrite the confirmation link.
+        tracking_settings: { click_tracking: { enable: false, enable_text: false }, open_tracking: { enable: false } },
+      }),
+    });
+    if (!res.ok) console.log(`Email to ${to} failed: ${res.status} ${await res.text()}`);
+    return res.ok;
+  }
   if (!env.RESEND_API_KEY) {
     console.log(`[email to ${to}] ${subject}\n${text}`);
     return false;

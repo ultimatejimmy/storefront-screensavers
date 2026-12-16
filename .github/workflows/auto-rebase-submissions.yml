@@ -163,7 +163,11 @@ jobs:
               if not branch.startswith('submission-') or 'approved' not in labels or author != 'github-actions[bot]':
                   continue
               pr_num = pr.get('number')
-              res = run(f'gh pr merge {pr_num} --squash --delete-branch', check=False)
+              # Name the commit after the PR, not the branch's last commit (which can
+              # carry "[skip ci]" from the auto-rebase and would stop push workflows).
+              subject = (pr.get('title') or f'Screensaver submission #{pr_num}').replace('"', "'")
+              res = subprocess.run(['gh', 'pr', 'merge', str(pr_num), '--squash', '--delete-branch',
+                                    '--subject', f'{subject} (#{pr_num})'], text=True, capture_output=True)
               if res.returncode == 0:
                   print(f"Merged approved submission PR #{pr_num}")
               else:

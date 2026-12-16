@@ -361,6 +361,8 @@ def rebuild_credits_file(catalog):
         "|---|---|---|---|---|"
     ]
     for item in catalog:
+        if item.get('blocked'):
+            continue  # taken down: no credit line for a removed image
         title = (item.get('title') or '').replace('|', '\\|')
         author = (item.get('author') or 'Unknown').replace('|', '\\|')
         cat_val = item.get('category')
