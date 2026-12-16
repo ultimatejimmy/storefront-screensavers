@@ -152,4 +152,20 @@ jobs:
                   print(f"Push failed for {branch}: {push_res.stderr}")
 
           print("All open submission PRs evaluated.")
+
+          # Merge PRs for submissions approved in the Storefront review queue.
+          # Only bot-made submission branches carrying the "approved" label (set by
+          # the processing workflow for owner-opened, approved issues) qualify.
+          for pr in open_prs:
+              branch = pr.get('head', {}).get('ref', '')
+              labels = {l.get('name') for l in pr.get('labels', [])}
+              author = (pr.get('user') or {}).get('login', '')
+              if not branch.startswith('submission-') or 'approved' not in labels or author != 'github-actions[bot]':
+                  continue
+              pr_num = pr.get('number')
+              res = run(f'gh pr merge {pr_num} --squash --delete-branch', check=False)
+              if res.returncode == 0:
+                  print(f"Merged approved submission PR #{pr_num}")
+              else:
+                  print(f"Could not merge approved PR #{pr_num} yet (will retry next run): {res.stderr.strip()}")
           EOF

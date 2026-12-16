@@ -11,6 +11,7 @@ import time
 import shutil
 import urllib.parse
 import urllib.request
+import urllib.error
 import webbrowser
 import re
 import base64
@@ -50,6 +51,39 @@ os.makedirs(COLLECTIONS_THUMBS_DIR, exist_ok=True)
 
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/"
 RATINGS_API_URL = "https://storefront-vote.ultimatejimmy.workers.dev/ratings"
+
+# Submissions review queue (submissions-worker). Studio reaches its admin API with a
+# Cloudflare Access service token; for a local `npm run dev` Worker no token is needed.
+SUBMIT_API_URL = os.environ.get("STOREFRONT_SUBMIT_URL", "https://storefront-submit.jimmypautz.com").rstrip("/")
+SUBMIT_ID_RE = re.compile(r"^[0-9a-f]{16}$")
+
+
+def submit_api_configured():
+    local = SUBMIT_API_URL.startswith(("http://localhost", "http://127.0.0.1"))
+    has_token = bool(os.environ.get("CF_ACCESS_CLIENT_ID") and os.environ.get("CF_ACCESS_CLIENT_SECRET"))
+    return local or has_token
+
+
+def submit_api(method, path, body=None, timeout=30):
+    """Call the submissions Worker's admin API. Returns (status, bytes, content_type)."""
+    headers = {"User-Agent": "Storefront-Catalog-Studio/1.0"}
+    cid = os.environ.get("CF_ACCESS_CLIENT_ID")
+    secret = os.environ.get("CF_ACCESS_CLIENT_SECRET")
+    if cid and secret:
+        headers["CF-Access-Client-Id"] = cid
+        headers["CF-Access-Client-Secret"] = secret
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(SUBMIT_API_URL + path, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read(), resp.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(), e.headers.get("Content-Type", "")
+    except Exception as e:
+        return 0, json.dumps({"ok": False, "error": f"Could not reach the submissions service: {e}"}).encode(), "application/json"
 
 _ratings_cache = {
     "data": None,
@@ -246,6 +280,21 @@ def sync_collection_cover(col, force=False):
         print(f"Error syncing collection cover for {col.get('id')}: {e}")
     return False
 
+def clean_cover_layout(layout):
+    """Cover layouts Studio can build; retired ones (fan, hero) become grid."""
+    return layout if layout in ('grid', 'feature') else 'grid'
+
+def clean_cover_items(cover_items, member_ids):
+    """Pinned cover picks: members of the collection, no repeats, at most 4."""
+    if not isinstance(cover_items, list):
+        return []
+    members = set(member_ids or [])
+    out = []
+    for item_id in cover_items:
+        if isinstance(item_id, str) and item_id in members and item_id not in out:
+            out.append(item_id)
+    return out[:4]
+
 def collection_featured_fields(payload):
     """Featured settings of a collection from an API payload.
 
@@ -273,6 +322,11 @@ def remove_items_from_collections(target_ids):
         if len(new_items) != len(items):
             col['items'] = new_items
             modified = True
+        for key in ('coverItems', 'coverPicks'):
+            cover_ids = col.get(key) or []
+            if any(i in target_set for i in cover_ids):
+                col[key] = [i for i in cover_ids if i not in target_set]
+                modified = True
     if modified:
         save_collections(collections)
 
@@ -288,6 +342,11 @@ def rename_item_in_collections(old_id, new_id):
         if col.get('coverItemId') == old_id:
             col['coverItemId'] = new_id
             modified = True
+        for key in ('coverItems', 'coverPicks'):
+            cover_ids = col.get(key) or []
+            if old_id in cover_ids:
+                col[key] = [new_id if i == old_id else i for i in cover_ids]
+                modified = True
     if modified:
         save_collections(collections)
 
@@ -1039,9 +1098,75 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
         self.send_response(204)
         self.end_headers()
 
+    def proxy_submit_json(self, method, api_path, body=None):
+        status, data, ctype = submit_api(method, api_path, body)
+        if "json" not in ctype:
+            msg = "Not signed in to the submissions service. Set CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET (see submissions-worker/README.md)."
+            if status in (200, 302, 401, 403):
+                self.send_json({"ok": False, "error": msg}, status=502)
+            else:
+                self.send_json({"ok": False, "error": f"Submissions service returned HTTP {status}"}, status=502)
+            return
+        self.send_response(status or 502)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def handle_pending_get(self, path, parsed):
+        """Pending tab: read the review queue. Returns True if handled."""
+        if path == '/api/pending/status':
+            self.send_json({"ok": True, "configured": submit_api_configured(), "url": SUBMIT_API_URL})
+            return True
+        if path == '/api/pending':
+            status = urllib.parse.parse_qs(parsed.query).get('status', ['pending'])[0]
+            if status not in ('pending', 'approved', 'rejected', 'unverified'):
+                status = 'pending'
+            self.proxy_submit_json('GET', f'/admin/api/queue?status={status}')
+            return True
+        if path.startswith('/api/pending/image/'):
+            sub_id = path.rsplit('/', 1)[-1]
+            if not SUBMIT_ID_RE.match(sub_id):
+                self.send_error(404)
+                return True
+            status, data, ctype = submit_api('GET', f'/admin/api/image/{sub_id}')
+            if status != 200 or not ctype.startswith('image/'):
+                self.send_error(404)
+                return True
+            self.send_response(200)
+            self.send_header('Content-Type', ctype)
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'private, max-age=300')
+            self.end_headers()
+            self.wfile.write(data)
+            return True
+        return False
+
+    def handle_pending_post(self, path, payload):
+        """Pending tab: edit, approve or reject. Returns True if handled."""
+        m = re.match(r'^/api/pending/([0-9a-f]{16})/(update|approve|reject)$', path)
+        if not m:
+            return False
+        # A custom header that browsers only send from this page (blocks cross-site form posts).
+        if self.headers.get('X-Studio-Request') != '1':
+            self.send_json({"ok": False, "error": "Missing X-Studio-Request header"}, status=403)
+            return True
+        sub_id, action = m.groups()
+        if action == 'update':
+            fields = {k: payload[k] for k in ('title', 'author', 'authorUrl', 'category', 'tags') if k in payload}
+            self.proxy_submit_json('PATCH', f'/admin/api/sub/{sub_id}', fields)
+        elif action == 'approve':
+            self.proxy_submit_json('POST', f'/admin/api/sub/{sub_id}/approve', {})
+        else:
+            self.proxy_submit_json('POST', f'/admin/api/sub/{sub_id}/reject', {"reason": str(payload.get('reason') or '')[:300]})
+        return True
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+
+        if path.startswith('/api/pending') and self.handle_pending_get(path, parsed):
+            return
 
         # API: Catalog Data
         if path == '/api/catalog':
@@ -1115,12 +1240,6 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                 self.send_json({"success": True, "prompt": prompt})
             except Exception as e:
                 self.send_json({"success": False, "error": str(e)}, status=500)
-            return
-
-        # API: Check Gemini AI configuration for cover generation
-        if path == '/api/collections/ai-status':
-            has_gemini = bool(os.environ.get("GEMINI_API_KEY", "").strip())
-            self.send_json({"success": True, "configured": has_gemini})
             return
 
         # API: Preview local image file (used by folder scan preview)
@@ -1210,6 +1329,9 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
             payload = json.loads(body.decode('utf-8'))
         except Exception:
             payload = {}
+
+        if path.startswith('/api/pending/') and self.handle_pending_post(path, payload):
+            return
 
         # API: Save full catalog
         if path == '/api/catalog/save':
@@ -1717,7 +1839,8 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                 "items": items,
                 "coverMode": payload.get('coverMode') or 'auto',
                 "coverItemId": payload.get('coverItemId'),
-                "coverLayout": payload.get('coverLayout') or 'fan',
+                "coverLayout": clean_cover_layout(payload.get('coverLayout')),
+                "coverItems": clean_cover_items(payload.get('coverItems'), items),
                 "coverHash": "",
                 "dateAdded": today_str,
                 "updatedAt": today_str,
@@ -1818,7 +1941,10 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                 return
 
             mode = payload.get('mode') or 'auto'
-            layout = payload.get('layout') or col.get('coverLayout', 'fan')
+            if mode not in ('auto', 'item', 'upload'):
+                self.send_json({"success": False, "error": f"Unknown cover mode '{mode}'"}, status=400)
+                return
+            layout = clean_cover_layout(payload.get('layout') or col.get('coverLayout'))
             cover_item_id = payload.get('coverItemId') or col.get('coverItemId')
             image_b64 = payload.get('imageBase64')
 
@@ -1830,7 +1956,6 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
             try:
                 from build_collection_covers import (
                     generate_cover_for_collection,
-                    generate_ai_cover,
                     COL_IMAGES_DIR,
                     COL_THUMBS_DIR,
                     TARGET_W,
@@ -1855,20 +1980,8 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
                     save_collections(collections)
                     self.send_json({"success": True, "mode": mode, "collection": col})
                     return
-                elif mode == 'ai':
-                    catalog = load_catalog()
-                    catalog_map = {x['id']: x for x in catalog if x.get('id')}
-                    ok, res, prompt = generate_ai_cover(col, catalog_map=catalog_map)
-                    if ok:
-                        col['coverHash'] = res
-                        col['updatedAt'] = datetime.now().strftime("%Y-%m-%d")
-                        save_collections(collections)
-                        self.send_json({"success": True, "mode": mode, "collection": col, "prompt": prompt})
-                    else:
-                        self.send_json({"success": False, "error": res, "prompt": prompt}, status=400)
-                    return
                 else:
-                    did_build, new_hash = generate_cover_for_collection(col, force=True)
+                    did_build, new_hash = generate_cover_for_collection(col, force=True, repick=True)
                     col['coverHash'] = new_hash
                     col['updatedAt'] = datetime.now().strftime("%Y-%m-%d")
                     save_collections(collections)
@@ -1990,6 +2103,14 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
             for key in ['title', 'description', 'curator', 'status', 'coverMode', 'coverItemId', 'coverLayout', 'from', 'until']:
                 if key in updates:
                     col[key] = updates[key]
+            if 'coverLayout' in updates:
+                col['coverLayout'] = clean_cover_layout(updates['coverLayout'])
+            if 'items' in updates and isinstance(updates['items'], list):
+                member_ids = updates['items']
+            else:
+                member_ids = col.get('items') or []
+            if 'coverItems' in updates:
+                col['coverItems'] = clean_cover_items(updates['coverItems'], member_ids)
             if 'pinned' in updates:
                 col['pinned'] = bool(updates['pinned'])
             if 'priority' in updates:

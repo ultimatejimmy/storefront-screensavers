@@ -26,7 +26,107 @@ MIN_JSON = os.path.join(REPO_ROOT, "screensavers.min.json")
 COLLECTIONS_JSON = os.path.join(REPO_ROOT, "collections.json")
 COLLECTIONS_LITE_JSON = os.path.join(REPO_ROOT, "collections.lite.json")
 
-BASE_IMG_URL = "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images"
+HOSTING_JSON = os.path.join(REPO_ROOT, "tools", "hosting.json")
+BLOCKED_JSON = os.path.join(REPO_ROOT, "blocked.json")
+IMAGE_HASHES_JSON = os.path.join(REPO_ROOT, "image-hashes.json")
+GITHUB_IMG_BASE = "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images"
+
+
+def load_hosting():
+    """Image host settings from tools/hosting.json (GitHub until useCdn is true)."""
+    cfg = {"useCdn": False, "cdnBaseUrl": "", "githubImageBaseUrl": GITHUB_IMG_BASE}
+    try:
+        with open(HOSTING_JSON, "r", encoding="utf-8") as f:
+            cfg.update(json.load(f))
+    except (OSError, ValueError):
+        pass
+    github = (cfg.get("githubImageBaseUrl") or GITHUB_IMG_BASE).rstrip("/")
+    cdn = (cfg.get("cdnBaseUrl") or "").rstrip("/")
+    cdn_images = f"{cdn}/images" if cdn else ""
+    base = cdn_images if (cfg.get("useCdn") and cdn_images) else github
+    env_base = os.environ.get("STOREFRONT_IMAGE_BASE", "").strip().rstrip("/")
+    if env_base:
+        base = env_base
+    own = {b for b in (github, cdn_images, GITHUB_IMG_BASE) if b}
+    return base, own
+
+
+BASE_IMG_URL, OWN_IMG_BASES = load_hosting()
+
+
+def rebase_own_url(url):
+    """Point a URL on any of our own image hosts at the current one."""
+    if not isinstance(url, str):
+        return url
+    for old in OWN_IMG_BASES:
+        if old != BASE_IMG_URL and url.startswith(old + "/"):
+            return BASE_IMG_URL + url[len(old):]
+    return url
+
+
+def load_blocked_ids():
+    try:
+        with open(BLOCKED_JSON, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    ids = data.get("ids") if isinstance(data, dict) else data
+    return {str(i).strip() for i in (ids or []) if str(i).strip()}
+
+
+def image_dhash(path):
+    """64-bit difference hash of an image, as 16 hex digits (for duplicate checks).
+
+    Area-averaged (BOX) down to 9x8 grayscale over white, so it matches the
+    review page's browser version (submissions-worker/src/admin_page.js).
+    """
+    from PIL import Image
+    with Image.open(path) as im:
+        im.draft("RGB", (288, 256))  # fast JPEG decode at reduced size; no-op for PNG
+        if im.mode in ("RGBA", "LA", "P"):
+            rgba = im.convert("RGBA")
+            bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+            im = Image.alpha_composite(bg, rgba)
+        gray = im.convert("L").resize((9, 8), Image.Resampling.BOX)
+    px = list(gray.getdata())
+    bits = 0
+    for row in range(8):
+        for col in range(8):
+            bits = (bits << 1) | (1 if px[row * 9 + col] > px[row * 9 + col + 1] else 0)
+    return f"{bits:016x}"
+
+
+def write_image_hashes(items):
+    """image-hashes.json: {id: dhash} from the full-size images, for the submission review duplicate check."""
+    masters = os.path.join(REPO_ROOT, "images")
+    # Incremental: keep known hashes and only hash new ids (a full pass takes about a
+    # minute). After replacing an image under the same id, run with --rehash.
+    known = {}
+    if os.environ.get("STOREFRONT_REHASH") != "1":
+        try:
+            with open(IMAGE_HASHES_JSON, "r", encoding="utf-8") as f:
+                known = json.load(f)
+        except (OSError, ValueError):
+            known = {}
+    hashes = {}
+    for item in items:
+        iid = item.get("id")
+        if not iid:
+            continue
+        if iid in known:
+            hashes[iid] = known[iid]
+            continue
+        for ext in ("jpg", "png", "jpeg", "webp"):
+            path = os.path.join(masters, f"{iid}.{ext}")
+            if os.path.exists(path):
+                try:
+                    hashes[iid] = image_dhash(path)
+                except Exception:
+                    pass
+                break
+    with open(IMAGE_HASHES_JSON, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(hashes, f, separators=(",", ":"), sort_keys=True)
+    return len(hashes)
 RATINGS_API_URL = "https://storefront-vote.ultimatejimmy.workers.dev/ratings?fresh=1"
 
 def fetch_live_ratings(timeout=10):
@@ -110,10 +210,13 @@ def generate_catalogs(fetch_remote=True):
         ratings_map = fetch_live_ratings()
 
     cleaned_full = []
+    published_full = []
     lite_items = []
+    blocked_ids = load_blocked_ids()
 
     for item in catalog:
         item_id = item.get("id", "")
+        is_blocked = item_id in blocked_ids
         # Merge live download and rating metrics for Storefront screensavers
         r = ratings_map.get(item_id) or (ratings_map.get(item_id.lower()) if item_id else None)
         if r and isinstance(r, dict):
@@ -130,8 +233,10 @@ def generate_catalogs(fetch_remote=True):
 
         cleaned_item = {}
         for k, v in item.items():
-            if v == "" or (k in ("downloads", "likes") and v == 0):
+            if v == "" or (k in ("downloads", "likes") and v == 0) or k == "blocked":
                 continue
+            if k in ("fullUrl", "thumbnailUrl", "pluginThumbnailUrl"):
+                v = rebase_own_url(v)
             cleaned_item[k] = v
 
         full_url = cleaned_item.get("fullUrl") or item.get("fullUrl") or ""
@@ -181,7 +286,15 @@ def generate_catalogs(fetch_remote=True):
             cleaned_item.pop("featuredUntil", None)
             cleaned_item.pop("featuredPriority", None)
 
+        if is_blocked:
+            # Kept in the source catalog (marked) so it can be restored; left
+            # out of every published feed.
+            cleaned_item["blocked"] = True
+            cleaned_full.append(cleaned_item)
+            continue
+
         cleaned_full.append(cleaned_item)
+        published_full.append(cleaned_item)
 
         lite_item = {
             "id": item["id"],
@@ -213,7 +326,14 @@ def generate_catalogs(fetch_remote=True):
         f.write("\n")
 
     with open(MIN_JSON, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(cleaned_full, f, separators=(",", ":"), ensure_ascii=False)
+        json.dump(published_full, f, separators=(",", ":"), ensure_ascii=False)
+
+    if blocked_ids:
+        print(f"Blocked (hidden from feeds): {len(blocked_ids)} id(s)")
+    try:
+        print(f"Image hashes written: {write_image_hashes(published_full)}")
+    except Exception as e:
+        print(f"Warning: Could not write image hashes: {e}", file=sys.stderr)
 
     # 4. Generate the unified catalog: featured first, then Storefront and
     # ReaderBackdrop alternating. This order must not depend on ReaderBackdrop
@@ -266,7 +386,10 @@ def generate_catalogs(fetch_remote=True):
             with open(COLLECTIONS_JSON, "r", encoding="utf-8") as f_col:
                 collections_data = json.load(f_col)
             if isinstance(collections_data, list):
+                # Collections keep blocked members (so unblocking restores them);
+                # the published feed leaves them out.
                 valid_catalog_ids = {x["id"] for x in cleaned_full if x.get("id")}
+                published_ids = {x["id"] for x in published_full if x.get("id")}
                 published_collections = []
                 cleaned_collections = []
 
@@ -299,6 +422,8 @@ def generate_catalogs(fetch_remote=True):
                     if until_date and today_str > until_date:
                         continue
 
+                    filtered_items = [i for i in filtered_items if i in published_ids]
+
                     # Published collection needs at least 3 live items
                     if len(filtered_items) < 3:
                         continue
@@ -310,8 +435,9 @@ def generate_catalogs(fetch_remote=True):
                         "curator": col.get("curator", ""),
                         "ids": filtered_items,
                         "n": len(filtered_items),
-                        "coverLayout": col.get("coverLayout", "fan"),
+                        "coverLayout": col.get("coverLayout") if col.get("coverLayout") in ("grid", "feature") else "grid",
                         "coverHash": col.get("coverHash", ""),
+                        "coverUrl": f"{BASE_IMG_URL}/collections/thumbnails/{col['id']}.jpg" + (f"?v={col['coverHash']}" if col.get("coverHash") else ""),
                         "pinned": bool(col.get("pinned")),
                         "priority": int(col.get("priority") or 0)
                     }
@@ -360,6 +486,8 @@ def generate_catalogs(fetch_remote=True):
     return True
 
 if __name__ == "__main__":
+    if "--rehash" in sys.argv:
+        os.environ["STOREFRONT_REHASH"] = "1"
     fetch_rem = "--no-remote" not in sys.argv
     success = generate_catalogs(fetch_remote=fetch_rem)
     sys.exit(0 if success else 1)

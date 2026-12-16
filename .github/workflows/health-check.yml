@@ -1,0 +1,66 @@
+name: Monthly Health Check
+
+# Checks catalogs and a sample of images on every host and opens (or updates)
+# an issue if anything fails, so you hear about breakage by email.
+# Also keeps the repo "active": GitHub turns off scheduled workflows in public
+# repos after 60 days without a commit, so this commits a one-line keepalive
+# file when the last commit is more than 45 days old.
+
+on:
+  schedule:
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install -q Pillow
+
+      - name: Check hosts
+        id: health
+        run: |
+          set +e
+          python tools/health_check.py --report health_report.md
+          echo "failed=$([ $? -ne 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update an issue on failure
+        if: steps.health.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create health-check --color B60205 --description "Automated health check" 2>/dev/null || true
+          existing=$(gh issue list --label health-check --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file health_report.md
+          else
+            gh issue create --title "Health check failed" --label health-check --body-file health_report.md
+          fi
+
+      - name: Keepalive commit
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -gt 45 ]; then
+            date -u +%Y-%m-%d > .github/keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/keepalive
+            git commit -m "Keepalive: keep scheduled workflows enabled [skip ci]"
+            git push
+          else
+            echo "Recent commit found; no keepalive needed."
+          fi

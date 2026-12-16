@@ -1,0 +1,5 @@
+{
+  "_comment": "Kill switch. Add a screensaver id to 'ids' (works from the GitHub mobile app) and the next catalog build hides it everywhere: plugin feeds, collections, the web gallery and the R2 copy. Keep a short reason in 'notes'. Remove the id to restore it.",
+  "ids": [],
+  "notes": {}
+}

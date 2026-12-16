@@ -431,6 +431,7 @@ class TestCatalogStudio(unittest.TestCase):
                 "curator": "Tester",
                 "status": "published",
                 "items": ["foggy-forest-pines"],
+                "coverItems": ["foggy-forest-pines"],
                 "coverMode": "auto",
                 "coverLayout": "fan",
                 "coverHash": "",
@@ -450,15 +451,18 @@ class TestCatalogStudio(unittest.TestCase):
             cs.remove_items_from_collections(["foggy-forest-pines"])
             loaded2 = cs.load_collections()
             self.assertEqual(len(loaded2[0]["items"]), 0)
+            self.assertEqual(loaded2[0]["coverItems"], [])
 
             # 3. Test rename_item_in_collections
             loaded2[0]["items"] = ["old-id-item"]
             loaded2[0]["coverItemId"] = "old-id-item"
+            loaded2[0]["coverItems"] = ["old-id-item"]
             cs.save_collections(loaded2)
             cs.rename_item_in_collections("old-id-item", "new-id-item")
             loaded3 = cs.load_collections()
             self.assertEqual(loaded3[0]["items"], ["new-id-item"])
             self.assertEqual(loaded3[0]["coverItemId"], "new-id-item")
+            self.assertEqual(loaded3[0]["coverItems"], ["new-id-item"])
         finally:
             cs.save_collections(orig_cols)
 
@@ -524,6 +528,8 @@ class TestCatalogStudio(unittest.TestCase):
             # Only col1 should have made it into the feed
             self.assertEqual(len(feed_cols), 1)
             self.assertEqual(feed_cols[0]["id"], "valid-col")
+            # Retired layouts (fan) are published as grid
+            self.assertEqual(feed_cols[0]["coverLayout"], "grid")
             self.assertEqual(feed_cols[0]["n"], 3)
             self.assertTrue(feed_cols[0]["pinned"])
         finally:
@@ -679,6 +685,107 @@ class TestAspectFitUpscaling(unittest.TestCase):
         self.assertEqual(comp.size, (180, 240))
         self.assertEqual(comp.getpixel((0, 120)), (255, 0, 0))
         self.assertEqual(comp.getpixel((179, 120)), (255, 0, 0))
+
+
+class TestCollectionCovers(unittest.TestCase):
+    """Cover picks, hashing and layouts; builds images in memory only."""
+
+    def setUp(self):
+        import build_collection_covers as bcc
+        self.bcc = bcc
+        self.catalog_map = bcc.load_catalog_map()
+        ids = [i for i in self.catalog_map if bcc.find_wallpaper_path(i)]
+        self.assertGreaterEqual(len(ids), 6)
+        self.ids = ids[:6]
+        self.col = {"id": "test-cover", "title": "Test Cover", "items": list(self.ids),
+                    "coverMode": "auto", "coverLayout": "grid"}
+
+    def test_pinned_items_come_first_in_order(self):
+        col = dict(self.col, coverItems=[self.ids[5], self.ids[3], "not-a-member"])
+        picks = self.bcc.pick_cover_items(col, 4, self.catalog_map)
+        self.assertEqual(picks[:2], [self.ids[5], self.ids[3]])
+        self.assertEqual(len(picks), 4)
+        self.assertEqual(len(set(picks)), 4)
+        self.assertNotIn("not-a-member", picks)
+
+    def popular_map(self):
+        """Catalog map where ids[5] is most downloaded, ids[0] least."""
+        cmap = {k: dict(v) for k, v in self.catalog_map.items()}
+        for rank, item_id in enumerate(self.ids):
+            cmap[item_id]["downloads"] = 1000 + rank * 100
+            cmap[item_id]["author"] = f"artist-{rank}"
+        return cmap
+
+    def test_auto_picks_most_downloaded(self):
+        picks = self.bcc.pick_cover_items(self.col, 4, self.popular_map())
+        self.assertEqual(picks, [self.ids[5], self.ids[4], self.ids[3], self.ids[2]])
+
+    def test_reordering_keeps_the_cover(self):
+        cmap = self.popular_map()
+        col = dict(self.col)
+        picks = self.bcc.pick_cover_items(col, 4, cmap)
+        self.bcc.remember_picks(col, picks)
+        h1 = self.bcc.compute_collection_cover_hash(col, picks)
+        col["items"] = list(reversed(col["items"]))
+        # Popularity shifts too: the saved picks still win
+        cmap[self.ids[0]]["downloads"] = 99999
+        picks2 = self.bcc.pick_cover_items(col, 4, cmap)
+        self.assertEqual(picks2, picks)
+        self.assertEqual(self.bcc.compute_collection_cover_hash(col, picks2), h1)
+        # Rebuild Cover (repick) follows the new download counts
+        fresh = self.bcc.pick_cover_items(col, 4, cmap, repick=True)
+        self.assertEqual(fresh[0], self.ids[0])
+
+    def test_removed_pick_is_replaced_by_next_most_popular(self):
+        cmap = self.popular_map()
+        col = dict(self.col)
+        self.bcc.remember_picks(col, self.bcc.pick_cover_items(col, 4, cmap))
+        col["items"] = [i for i in col["items"] if i != self.ids[4]]
+        picks = self.bcc.pick_cover_items(col, 4, cmap)
+        self.assertEqual(picks, [self.ids[5], self.ids[3], self.ids[2], self.ids[1]])
+
+    def test_pinned_items_are_not_saved_as_auto_picks(self):
+        col = dict(self.col, coverItems=[self.ids[0]])
+        picks = self.bcc.pick_cover_items(col, 4, self.popular_map())
+        self.bcc.remember_picks(col, picks)
+        self.assertEqual(picks[0], self.ids[0])
+        self.assertNotIn(self.ids[0], col["coverPicks"])
+        self.assertEqual(len(col["coverPicks"]), 3)
+
+    def test_small_collection_still_fills_cover(self):
+        col = dict(self.col, items=self.ids[:2])
+        picks = self.bcc.pick_cover_items(col, 4, self.catalog_map)
+        self.assertEqual(sorted(picks), sorted(self.ids[:2]))
+        img = self.bcc.build_grid_cover(col, picks)
+        self.assertEqual(img.size, (self.bcc.TARGET_W, self.bcc.TARGET_H))
+
+    def test_hash_changes_with_item_count(self):
+        picks = self.bcc.pick_cover_items(self.col, 4, self.catalog_map)
+        h1 = self.bcc.compute_collection_cover_hash(self.col, picks)
+        bigger = dict(self.col, items=self.col["items"] + ["extra-item"])
+        h2 = self.bcc.compute_collection_cover_hash(bigger, picks)
+        self.assertNotEqual(h1, h2)
+
+    def test_retired_layouts_fall_back_to_grid(self):
+        for layout in ("fan", "hero", None, "bogus"):
+            self.assertEqual(self.bcc.normalize_layout(layout), "grid")
+        self.assertEqual(self.bcc.normalize_layout("feature"), "feature")
+
+    def test_all_layouts_render_full_size(self):
+        picks = self.bcc.pick_cover_items(self.col, 4, self.catalog_map)
+        long_title = dict(self.col, title="A Rather Long Collection Title For Wrapping")
+        for build in (self.bcc.build_grid_cover, self.bcc.build_feature_cover, self.bcc.build_item_cover):
+            for col in (self.col, long_title):
+                img = build(col, picks)
+                self.assertEqual(img.size, (self.bcc.TARGET_W, self.bcc.TARGET_H))
+
+    def test_transparent_art_gets_visible_backdrop(self):
+        dark_art = Image.new("RGBA", (30, 40), (0, 0, 0, 0))
+        dark_art.paste((0, 0, 0, 255), (10, 10, 20, 30))
+        light_art = Image.new("RGBA", (30, 40), (0, 0, 0, 0))
+        light_art.paste((255, 255, 255, 255), (10, 10, 20, 30))
+        self.assertEqual(self.bcc.flatten(dark_art).getpixel((0, 0)), self.bcc.LIGHT_BACKDROP)
+        self.assertEqual(self.bcc.flatten(light_art).getpixel((0, 0)), self.bcc.DARK_BACKDROP)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,65 @@
+name: Deploy Gallery Site
+
+# Publishes only the web gallery and catalogs to GitHub Pages, so the site stays
+# a few MB instead of carrying every image (Pages sites are limited to 1 GB).
+# Screensaver images are served from their catalog URLs (R2, or raw GitHub).
+#
+# Off until you switch it on, so nothing changes before you're ready:
+#   1. Settings > Pages > Build and deployment > Source: "GitHub Actions"
+#   2. Settings > Secrets and variables > Actions > Variables: PAGES_FROM_ACTIONS = true
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Process Wallpaper Submission", "Auto-Rebase Submission PRs", "Nightly Catalog Rebuild"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/images/*
+            /images/collections/
+          sparse-checkout-cone-mode: false
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/images
+          cp index.html app.js styles.css favicon.svg _site/
+          cp ./*.json _site/
+          cp ./*.md _site/ 2>/dev/null || true
+          cp -r images/collections _site/images/collections
+          touch _site/.nojekyll
+          du -sh _site
+          ls _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

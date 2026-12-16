@@ -1,0 +1,236 @@
+// The review page served at /admin (behind Cloudflare Access).
+// Plain HTML + JS so it works on a phone with nothing to build.
+
+export const ADMIN_PAGE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront submissions</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --ink:#15181d; --muted:#5f6b7a; --line:#dde2e8; --ok:#1a7f37; --bad:#c62828; --warn:#9a6700; --accent:#0a58ca; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --card:#181c22; --ink:#e8ebef; --muted:#9aa6b5; --line:#2a313a; --accent:#6ea8fe; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:.7rem 1rem; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.05rem; margin:0 auto 0 0; }
+  .tabs button { border:1px solid var(--line); background:transparent; color:var(--ink); padding:.35rem .7rem; border-radius:999px; font:inherit; cursor:pointer; }
+  .tabs button.on { background:var(--ink); color:var(--bg); }
+  main { max-width:860px; margin:0 auto; padding:1rem; display:grid; gap:1rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem; display:grid; grid-template-columns:180px 1fr; gap:1rem; }
+  @media (max-width:560px) { .card { grid-template-columns:1fr; } .card img.main { max-width:240px; margin:0 auto; } }
+  img.main { width:100%; aspect-ratio:3/4; object-fit:contain; background:repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0/16px 16px; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; }
+  label { display:block; font-size:.78rem; color:var(--muted); margin:.45rem 0 .15rem; }
+  input { width:100%; padding:.5rem .6rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; }
+  .cats { display:flex; flex-wrap:wrap; gap:.3rem; }
+  /* Categories are toggle pills: the checkbox is hidden, the pill shows its state */
+  .cats label { position:relative; margin:0; display:inline-flex; align-items:center; white-space:nowrap; font-size:.85rem; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:.3rem .75rem; cursor:pointer; user-select:none; }
+  .cats input { position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none; }
+  .cats label:has(input:checked) { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .cats label:has(input:checked)::before { content:"✓ "; white-space:pre; }
+  .cats label:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+  .cats label:has(input:disabled) { cursor:default; opacity:.75; }
+  .meta { font-size:.8rem; color:var(--muted); margin-top:.5rem; }
+  .dup { margin-top:.5rem; padding:.5rem .6rem; border-radius:8px; background:rgba(154,103,0,.12); color:var(--warn); font-size:.85rem; }
+  .actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem; }
+  .actions button { flex:1 1 auto; padding:.6rem .9rem; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-weight:600; cursor:pointer; min-height:44px; }
+  .actions .approve { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .actions .reject { color:var(--bad); border-color:var(--bad); }
+  .actions button:disabled { opacity:.5; cursor:progress; }
+  .reject-box { margin-top:.8rem; padding:.7rem; border:1px solid var(--bad); border-radius:8px; }
+  .reject-box[hidden] { display:none; }
+  .actions .reject-confirm { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .empty { text-align:center; color:var(--muted); padding:3rem 1rem; }
+  .status { font-size:.85rem; font-weight:600; }
+  .toast { position:fixed; left:50%; bottom:1rem; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  dialog { border:none; padding:0; background:transparent; max-width:95vw; max-height:95vh; }
+  dialog img { max-width:95vw; max-height:95vh; display:block; }
+  dialog::backdrop { background:rgba(0,0,0,.8); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Storefront submissions</h1>
+  <div class="tabs" id="tabs">
+    <button data-s="pending" class="on">Pending</button>
+    <button data-s="approved">Approved</button>
+    <button data-s="rejected">Rejected</button>
+    <button data-s="unverified">Unconfirmed</button>
+  </div>
+</header>
+<main id="list"><div class="empty">Loading…</div></main>
+<dialog id="zoom"><img alt=""></dialog>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  let status = 'pending';
+  let categories = [];
+  let hashes = null;
+  const list = document.getElementById('list');
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3500); };
+  const when = (ms) => ms ? new Date(ms).toLocaleString() : '';
+
+  async function api(path, opts) {
+    const res = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}));
+    const data = await res.json().catch(() => ({ ok: false, error: 'HTTP ' + res.status }));
+    if (!res.ok || data.ok === false) throw new Error(data.error || ('HTTP ' + res.status));
+    return data;
+  }
+
+  // 64-bit difference hash, same as tools/generate_catalogs.py image_dhash
+  // Area average down to 9x8 so it matches PIL's BOX resize.
+  function dhash(img) {
+    const W = 9 * 32, H = 8 * 32;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(img, 0, 0, W, H);
+    const big = x.getImageData(0, 0, W, H).data;
+    const d = new Float64Array(9 * 8 * 4);
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+      const s = (y * W + xx) * 4, t = ((y >> 5) * 9 + (xx >> 5)) * 4;
+      d[t] += big[s]; d[t + 1] += big[s + 1]; d[t + 2] += big[s + 2];
+    }
+    const L = (i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    let bits = 0n;
+    for (let r = 0; r < 8; r++) for (let col = 0; col < 8; col++) {
+      const i = (r * 9 + col) * 4;
+      bits = (bits << 1n) | (L(i) > L(i + 4) ? 1n : 0n);
+    }
+    return bits;
+  }
+  function closest(bits) {
+    if (!hashes) return null;
+    let best = null;
+    for (const [id, hex] of Object.entries(hashes)) {
+      let v = bits ^ BigInt('0x' + hex), n = 0;
+      while (v) { n += Number(v & 1n); v >>= 1n; }
+      if (!best || n < best.n) best = { id, n };
+    }
+    return best && best.n <= 10 ? best : null;
+  }
+
+  function card(it) {
+    const editable = status === 'pending' || status === 'unverified';
+    const cats = (it.category || '').split(',').map((s) => s.trim());
+    const catBoxes = categories.map((c) => '<label><input type="checkbox" value="' + esc(c) + '"' + (cats.includes(c) ? ' checked' : '') + (editable ? '' : ' disabled') + '>' + esc(c) + '</label>').join('');
+    const ro = editable ? '' : ' readonly';
+    let tail = '';
+    if (status === 'approved') tail = '<div class="status" style="color:var(--ok)">Approved ' + esc(when(it.decidedAt)) + (it.issueUrl ? ' · <a href="' + esc(it.issueUrl) + '" target="_blank" rel="noopener">GitHub issue</a>' : '') + '</div>';
+    if (status === 'rejected') tail = '<div class="status" style="color:var(--bad)">Rejected ' + esc(when(it.decidedAt)) + (it.reason ? ': ' + esc(it.reason) : '') + '</div>';
+    if (status === 'unverified') tail = '<div class="status" style="color:var(--warn)">Email not confirmed yet. You can still approve or reject it, but the submitter will not be emailed. Removed automatically after 7 days.</div>';
+    const reasonHint = status === 'unverified' ? 'Reason, for your records (unconfirmed submitters are not emailed)' : 'Reason, emailed to the submitter (optional)';
+    const actions = editable
+      ? '<div class="actions"><button class="approve">Approve</button><button class="save">Save edits</button><button class="reject">Reject…</button></div>' +
+        '<div class="reject-box" hidden><label>' + reasonHint + '</label><input name="reason" maxlength="300" placeholder="e.g. Not safe for all ages, or already in the catalog">' +
+        '<div class="actions"><button class="reject-confirm">Reject and delete</button><button class="reject-cancel">Cancel</button></div></div>'
+      : '';
+    const imgSrc = (status === 'approved' && it.fileDeleted) || status === 'rejected' ? '' : '/admin/api/image/' + it.id;
+    return '<article class="card" data-id="' + it.id + '">' +
+      '<div>' + (imgSrc ? '<img class="main" loading="lazy" alt="" src="' + imgSrc + '">' : '<div class="empty">Image removed</div>') + '<div class="dup" hidden></div></div>' +
+      '<div>' +
+        '<label>Title</label><input name="title" value="' + esc(it.title) + '"' + ro + '>' +
+        '<label>Artist / credit</label><input name="author" value="' + esc(it.author) + '"' + ro + '>' +
+        '<label>Artist link</label><input name="authorUrl" value="' + esc(it.authorUrl) + '"' + ro + ' placeholder="https://…">' +
+        '<label>Categories</label><div class="cats">' + catBoxes + '</div>' +
+        '<label>Tags</label><input name="tags" value="' + esc(it.tags) + '"' + ro + ' placeholder="comma, separated">' +
+        '<div class="meta">' + esc(it.width) + ' × ' + esc(it.height) + ' px · ' + Math.round((it.size || 0) / 1024) + ' KB · ' + esc((it.ext || '').toUpperCase()) +
+          ' · submitted ' + esc(when(it.createdAt)) + ' by ' + esc(it.emailHint) + '</div>' +
+        tail + actions +
+      '</div></article>';
+  }
+
+  function fields(el) {
+    const v = (n) => el.querySelector('[name="' + n + '"]').value;
+    const category = [...el.querySelectorAll('.cats input:checked')].map((c) => c.value).join(', ');
+    return { title: v('title'), author: v('author'), authorUrl: v('authorUrl'), tags: v('tags'), category };
+  }
+
+  async function load() {
+    list.innerHTML = '<div class="empty">Loading…</div>';
+    try {
+      const data = await api('/admin/api/queue?status=' + status);
+      categories = data.categories || [];
+      if (!data.items.length) { list.innerHTML = '<div class="empty">Nothing here.</div>'; return; }
+      const items = (status === 'pending' || status === 'unverified') ? data.items : data.items.slice().reverse();
+      list.innerHTML = items.map(card).join('');
+      if (status === 'pending' || status === 'unverified') checkDuplicates();
+    } catch (e) {
+      list.innerHTML = '<div class="empty">Could not load: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  async function checkDuplicates() {
+    if (!hashes) { try { hashes = await (await fetch('/admin/api/hashes')).json(); } catch { hashes = {}; } }
+    list.querySelectorAll('.card').forEach((el) => {
+      const img = el.querySelector('img.main');
+      if (!img) return;
+      const run = () => {
+        const hit = closest(dhash(img));
+        if (!hit) return;
+        const box = el.querySelector('.dup');
+        box.hidden = false;
+        box.textContent = 'Possible duplicate: looks like "' + hit.id + '", which is already in the catalog.';
+      };
+      if (img.complete && img.naturalWidth) run(); else img.addEventListener('load', run, { once: true });
+    });
+  }
+
+  list.addEventListener('click', async (e) => {
+    const el = e.target.closest('.card');
+    if (!el) return;
+    const id = el.dataset.id;
+    if (e.target.matches('img.main')) {
+      const d = document.getElementById('zoom'); d.querySelector('img').src = e.target.src; d.showModal(); return;
+    }
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const rejectBox = el.querySelector('.reject-box');
+    if (btn.classList.contains('reject')) {
+      rejectBox.hidden = false;
+      rejectBox.querySelector('input').focus();
+      return;
+    }
+    if (btn.classList.contains('reject-cancel')) {
+      rejectBox.hidden = true;
+      return;
+    }
+    const buttons = el.querySelectorAll('.actions button');
+    buttons.forEach((b) => b.disabled = true);
+    try {
+      if (btn.classList.contains('save') || btn.classList.contains('approve')) {
+        await api('/admin/api/sub/' + id, { method: 'PATCH', body: JSON.stringify(fields(el)) });
+      }
+      if (btn.classList.contains('save')) { toast('Saved'); }
+      if (btn.classList.contains('approve')) {
+        await api('/admin/api/sub/' + id + '/approve', { method: 'POST' });
+        el.remove(); toast('Approved. It will go live after the next catalog build.');
+      }
+      if (btn.classList.contains('reject-confirm')) {
+        const reason = rejectBox.querySelector('input').value;
+        await api('/admin/api/sub/' + id + '/reject', { method: 'POST', body: JSON.stringify({ reason }) });
+        el.remove(); toast('Rejected and deleted.');
+      }
+      if (!list.querySelector('.card')) list.innerHTML = '<div class="empty">Nothing here.</div>';
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      buttons.forEach((b) => b.disabled = false);
+    }
+  });
+
+  document.getElementById('zoom').addEventListener('click', (e) => e.currentTarget.close());
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    status = b.dataset.s; load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>`;

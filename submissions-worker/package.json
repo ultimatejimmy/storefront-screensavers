@@ -1,0 +1,13 @@
+{
+  "name": "storefront-submissions-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev -c wrangler.dev.toml --local --port 8787 --ip 127.0.0.1",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

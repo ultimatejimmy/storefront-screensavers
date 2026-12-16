@@ -34,6 +34,10 @@
           <span>Collections</span>
           <span class="nav-badge" id="nav-collections-count">0</span>
         </button>
+        <button type="button" class="nav-segment-btn" data-view="pending" title="Submissions waiting for review">
+          <span>Pending</span>
+          <span class="nav-badge" id="nav-pending-count">–</span>
+        </button>
       </div>
     </div>
 
@@ -342,6 +346,27 @@
         <p>Try adjusting your search query or category filters.</p>
         <button class="btn btn-secondary" id="empty-reset-btn">Reset Filters</button>
       </div>
+    </div>
+
+    <!-- Pending submissions (review queue from the submissions service) -->
+    <div class="pending-container hidden" id="pending-container">
+      <div class="collections-toolbar">
+        <div class="collections-stats">
+          <span>Submissions review queue</span>
+          <span style="opacity: 0.4;">•</span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Approving opens a GitHub issue; the workflow adds it to the catalog and merges it.</span>
+        </div>
+        <div class="collections-filter-group">
+          <select id="pending-status-filter" class="select-input select-compact" title="Which submissions to show">
+            <option value="pending">Pending review</option>
+            <option value="approved">Approved (last 30 days)</option>
+            <option value="rejected">Rejected (last 30 days)</option>
+            <option value="unverified">Unconfirmed email (can still review)</option>
+          </select>
+          <button class="btn btn-secondary btn-small" id="pending-refresh-btn" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="pending-list" id="pending-list"></div>
     </div>
 
     <!-- Collections Content (Visible when in Collections view) -->
@@ -1060,7 +1085,7 @@
         <div style="background: rgba(56, 189, 248, 0.04); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: var(--radius-md); padding: 14px 16px;">
           <div style="font-weight: 600; font-size: 0.85rem; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
             <span>🎨 Cover Art Design</span>
-            <span id="col-cover-status-badge" class="reorder-duration-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Auto (Fan)</span>
+            <span id="col-cover-status-badge" class="reorder-duration-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Auto (Grid)</span>
           </div>
           <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
             <!-- Cover Preview Box -->
@@ -1077,29 +1102,26 @@
                     <option value="auto">Auto Composite (Recommended)</option>
                     <option value="item">Use Chosen Wallpaper</option>
                     <option value="upload">Upload Custom Image</option>
-                    <option value="ai">AI Generated Artwork</option>
                   </select>
                 </div>
                 <div class="form-group" id="col-cover-layout-group" style="flex: 1; min-width: 140px;">
                   <label for="col-cover-layout-select" style="font-size: 0.8rem; margin-bottom: 2px;">Auto Layout:</label>
                   <select id="col-cover-layout-select" class="select-input" style="height: 32px; font-size: 0.82rem;">
-                    <option value="fan">Fan (3 Tilted Cards)</option>
-                    <option value="grid">Grid (2x2 Mosaic)</option>
-                    <option value="hero">Hero (Large Lead + Strip)</option>
+                    <option value="grid">Grid (2x2, title across the middle)</option>
+                    <option value="feature">Feature (1 large + 2 small)</option>
                   </select>
                 </div>
               </div>
 
               <!-- Upload / AI / Item Pick Row -->
               <div id="col-cover-custom-controls" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="btn btn-secondary btn-small" id="col-btn-regen-cover" title="Rebuild cover now using current member wallpapers">🔄 Rebuild Cover</button>
+                <button type="button" class="btn btn-secondary btn-small" id="col-btn-regen-cover" title="Pick the most-downloaded wallpapers again and rebuild the cover">🔄 Rebuild Cover</button>
                 <button type="button" class="btn btn-secondary btn-small" id="col-btn-upload-cover-trigger">📁 Upload Image...</button>
                 <input type="file" id="col-cover-file-input" accept="image/jpeg,image/png,image/webp" style="display: none;">
-                <button type="button" class="btn btn-secondary btn-small" id="col-btn-ai-generate-cover" title="Generate text-free poster art with Gemini and composite title banner" style="color: #a855f7; border-color: rgba(168, 85, 247, 0.4);">✨ Generate AI Cover</button>
-                <button type="button" class="btn btn-secondary btn-small" id="col-btn-copy-ai-prompt" title="Copy prompt optimized for generating cover in other AI tools">📋 Copy AI Prompt</button>
+                <button type="button" class="btn btn-secondary btn-small" id="col-btn-copy-ai-prompt" title="Copy a prompt to paste into a free image tool (such as Gemini on the web), then upload the result">📋 Copy AI Prompt</button>
               </div>
               <span id="col-cover-hint" style="font-size: 0.75rem; color: var(--text-secondary);">
-                Auto layout composites the first 3-4 wallpapers with a crisp solid title banner designed for e-ink legibility.
+                Auto uses the most-downloaded wallpapers and keeps them when you re-sort the list. Click ☆ on a member below to pin it to the cover instead (up to 4, in order). Rebuild Cover picks again from current downloads. "Use Chosen Wallpaper" uses the first pick.
               </span>
             </div>
           </div>

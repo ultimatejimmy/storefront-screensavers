@@ -72,7 +72,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add readerbackdrop.json readerbackdrop.lite.json readerbackdrop.state.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json collections.json collections.lite.json
+          git add readerbackdrop.json readerbackdrop.lite.json readerbackdrop.state.json screensavers.lite.json screensavers.unified.lite.json screensavers.min.json screensavers.json collections.json collections.lite.json image-hashes.json
           if git diff --staged --quiet; then
             echo "No catalog changes."
           else

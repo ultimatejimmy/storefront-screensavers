@@ -1,0 +1,14 @@
+# Copy to .dev.vars for `npm run dev` (local only; .dev.vars is git-ignored).
+DEV_MODE=true
+# Cloudflare's published Turnstile test keys: always pass.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+FILE_SIGNING_SECRET=dev-only-signing-secret
+EMAIL_HASH_SALT=dev-only-salt
+PUBLIC_BASE=http://localhost:8787
+GITHUB_REPO=example/does-not-exist
+# Empty Access settings mark this as a local run (the admin pages skip sign-in only then).
+ACCESS_AUD=
+ACCESS_TEAM_DOMAIN=
+# Where the confirmation page sends people back to (local gallery for testing).
+GALLERY_URL=http://localhost:8090/?submitApi=http://localhost:8787

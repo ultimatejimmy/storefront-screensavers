@@ -18,6 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Coming back from the submission confirmation page: remember this browser so
+  // the same email can submit again without another confirmation.
+  const trustMatch = /^#submit-trust=([0-9a-f]{64}\.\d+\.[0-9a-f]{64})$/.exec(window.location.hash);
+  if (trustMatch) {
+    try { localStorage.setItem('sfSubmitTrust', trustMatch[1]); } catch (_) {}
+    history.replaceState(null, '', window.location.pathname + window.location.search + '#submit');
+  }
+
+  // Deep link: #submit opens the Submit tab (used by the plugin's QR code)
+  if (window.location.hash === '#submit') {
+    const submitLink = document.querySelector('.nav-link[data-target="submit-section"]');
+    if (submitLink) submitLink.click();
+  }
+
   // Theme Switching & Browser Preference Follower
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   const themeToggleIcon = document.getElementById('theme-toggle-icon');
@@ -144,7 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch(`screensavers.json?t=${Date.now()}`)
     .then(res => res.json())
     .then(data => {
-      catalogData = data.map((item, idx) => {
+      // Items on the kill-switch list (blocked.json) stay in the source file but are never shown
+      catalogData = data.filter(item => !item.blocked).map((item, idx) => {
         const ext = item.ext || (item.fullUrl && item.fullUrl.endsWith('.png') ? 'png' : 'jpg');
         return {
           ...item,
@@ -1571,6 +1586,216 @@ document.addEventListener('DOMContentLoaded', () => {
       .then(blob => blob || selectedFile);
   }
 
+  // --- Storefront submissions service (no GitHub account needed) ---
+  // When the service is reachable the form sends straight to it: the submitter
+  // confirms by email and a maintainer reviews before anything is public.
+  // If it can't be reached, the form keeps using the GitHub issue route.
+  const DEFAULT_SUBMIT_API = 'https://storefront-submit.jimmypautz.com';
+  const submitApiOverride = new URLSearchParams(window.location.search).get('submitApi') || '';
+  // Only a local test server may override the address (prevents look-alike links).
+  const SUBMIT_API = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(submitApiOverride) ? submitApiOverride : DEFAULT_SUBMIT_API;
+  const submitService = { ready: false, widgetId: null, useGitHub: false };
+  const identityBox = document.getElementById('sf-submit-identity');
+  const doneBox = document.getElementById('sf-submit-done');
+  const subEmail = document.getElementById('sub-email');
+  const modeBar = document.querySelector('#submit-section .form-card > .toggle-mode-bar');
+  const bulkBox = document.getElementById('bulk-submit-container');
+
+  function serviceActive() {
+    return submitService.ready && !submitService.useGitHub;
+  }
+
+  function setSubmitButtonsLabel() {
+    if (btnSubmitIssue && !btnSubmitIssue.disabled) {
+      btnSubmitIssue.textContent = serviceActive() ? 'Submit for Review →' : 'Continue to GitHub Submission →';
+    }
+  }
+
+  function loadTurnstile(siteKey) {
+    const render = () => {
+      if (window.turnstile && submitService.widgetId === null) {
+        submitService.widgetId = window.turnstile.render('#sf-turnstile', { sitekey: siteKey, theme: 'auto' });
+      }
+    };
+    if (window.turnstile) { render(); return; }
+    window.sfTurnstileReady = render;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sfTurnstileReady';
+    script.async = true;
+    document.head.appendChild(script);
+  }
+
+  async function initSubmitService() {
+    try {
+      const res = await fetchWithTimeout(`${SUBMIT_API}/api/config`, {}, 6000);
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (!cfg.ok || !cfg.turnstileSiteKey) return;
+      submitService.ready = true;
+      if (identityBox) identityBox.hidden = false;
+      try {
+        const savedEmail = localStorage.getItem('sfSubmitEmail');
+        if (savedEmail && subEmail && !subEmail.value) subEmail.value = savedEmail;
+      } catch (_) {}
+      loadTurnstile(cfg.turnstileSiteKey);
+      setSubmitButtonsLabel();
+    } catch (e) {
+      console.log('Submissions service unavailable; using GitHub issues.', e);
+    }
+  }
+  initSubmitService();
+
+  const useGitHubLink = document.getElementById('sf-use-github');
+  if (useGitHubLink) {
+    useGitHubLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      submitService.useGitHub = true;
+      if (identityBox) identityBox.hidden = true;
+      setSubmitButtonsLabel();
+      showToast('Submitting as a GitHub issue instead.');
+    });
+  }
+
+  function showSubmitDone(count, trusted) {
+    const text = document.getElementById('sf-submit-done-text');
+    const heading = doneBox ? doneBox.querySelector('h2') : null;
+    const oldDev = document.getElementById('sf-dev-link');
+    if (oldDev) oldDev.remove();
+    if (heading) heading.textContent = trusted ? 'Thanks for submitting!' : 'Check your email';
+    if (text) {
+      const who = subEmail ? subEmail.value.trim() : 'your email';
+      text.textContent = trusted
+        ? `Your ${count === 1 ? 'wallpaper is' : count + ' wallpapers are'} in the review queue. You confirmed ${who} before in this browser, so there's nothing else to do. We'll email you once it's reviewed.`
+        : `We sent a confirmation link to ${who}. Open it within 24 hours and your ${count === 1 ? 'wallpaper goes' : count + ' wallpapers go'} to the review queue. We'll email you again once it's reviewed.`;
+    }
+    if (identityBox) identityBox.hidden = true;
+    if (modeBar) modeBar.style.display = 'none';
+    if (submitForm) submitForm.style.display = 'none';
+    if (bulkBox) bulkBox.style.display = 'none';
+    if (doneBox) {
+      doneBox.hidden = false;
+      doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  const submitAnotherBtn = document.getElementById('sf-submit-another');
+  if (submitAnotherBtn) {
+    submitAnotherBtn.addEventListener('click', () => {
+      if (doneBox) doneBox.hidden = true;
+      if (modeBar) modeBar.style.display = '';
+      if (identityBox) identityBox.hidden = !serviceActive();
+      const singleBtn = document.getElementById('btn-submit-single');
+      const singleMode = !singleBtn || singleBtn.classList.contains('active');
+      if (submitForm) submitForm.style.display = singleMode ? 'block' : 'none';
+      if (bulkBox) bulkBox.style.display = singleMode ? 'none' : 'block';
+    });
+  }
+
+  // entries: [{ title, author, authorUrl, category, tags, blob?, fileName?, imageUrl? }]
+  async function sendToSubmitService(entries, agreed) {
+    const email = subEmail ? subEmail.value.trim() : '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      alert('Please enter your email address so we can confirm your submission.');
+      if (subEmail) subEmail.focus();
+      return false;
+    }
+    const token = window.turnstile && submitService.widgetId !== null ? window.turnstile.getResponse(submitService.widgetId) : '';
+    if (!token) {
+      alert('Please wait for the anti-spam check above to finish (or tick it), then submit again.');
+      return false;
+    }
+    const form = new FormData();
+    form.append('email', email);
+    form.append('agree', agreed ? 'yes' : 'no');
+    form.append('turnstileToken', token);
+    try {
+      const trust = localStorage.getItem('sfSubmitTrust');
+      if (trust) form.append('trustToken', trust);
+    } catch (_) {}
+    const metas = entries.map((en, i) => {
+      if (en.blob) form.append(`image${i}`, en.blob, en.fileName || `wallpaper-${i + 1}.jpg`);
+      return {
+        title: en.title, author: en.author, authorUrl: en.authorUrl || '',
+        category: en.category, tags: en.tags || '',
+        imageUrl: en.blob ? '' : (en.imageUrl || ''),
+      };
+    });
+    form.append('items', JSON.stringify(metas));
+    try {
+      const res = await fetchWithTimeout(`${SUBMIT_API}/api/submit`, { method: 'POST', body: form }, 90000);
+      const data = await res.json().catch(() => ({ ok: false, error: `Server error (${res.status})` }));
+      if (!res.ok || !data.ok) {
+        alert(data.error || 'Submission failed. Please try again.');
+        return false;
+      }
+      try { localStorage.setItem('sfSubmitEmail', email); } catch (_) {}
+      showSubmitDone(data.count || entries.length, Boolean(data.trusted));
+      // Only a local test server (DEV_MODE) returns this: show the link it would have emailed.
+      if (data.devVerifyUrl && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/verify\?t=[0-9a-f]+$/.test(data.devVerifyUrl)) {
+        const text = document.getElementById('sf-submit-done-text');
+        if (text) {
+          const old = document.getElementById('sf-dev-link');
+          if (old) old.remove();
+          const p = document.createElement('p');
+          p.id = 'sf-dev-link';
+          p.innerHTML = 'Local test: no email is sent. <a target="_blank" rel="noopener">Open the confirmation link</a>';
+          p.querySelector('a').href = data.devVerifyUrl;
+          text.after(p);
+        }
+      }
+      return true;
+    } catch (err) {
+      alert('Could not reach the submission service. Please check your connection and try again.');
+      return false;
+    } finally {
+      if (window.turnstile && submitService.widgetId !== null) window.turnstile.reset(submitService.widgetId);
+    }
+  }
+
+  async function submitSingleViaService(title, author, category) {
+    const subAuthorInput = document.getElementById('sub-author');
+    const authorVal = subAuthorInput ? subAuthorInput.value.trim() : author;
+    const parsedAuthor = extractAuthorFromUrl(authorVal);
+    const authorUrl = (subAuthorInput && subAuthorInput.dataset.authorUrl) || parsedAuthor.url || '';
+    const authorName = parsedAuthor.url ? parsedAuthor.name : (authorVal || 'Community');
+    const tagsEl = document.getElementById('sub-tags');
+    const agreeBox = document.getElementById('sub-agree');
+    const entry = { title, author: authorName, authorUrl, category, tags: tagsEl ? tagsEl.value.trim() : '' };
+
+    if (currentMode === 'file') {
+      if (!selectedFile) {
+        alert('Please select an image file to upload.');
+        return;
+      }
+      entry.blob = await getCroppedBlob();
+      entry.fileName = selectedFile.name || 'wallpaper.jpg';
+    } else {
+      const rawUrl = subUrl ? subUrl.value.trim() : '';
+      if (!rawUrl) {
+        alert('Please enter a valid image URL.');
+        return;
+      }
+      entry.imageUrl = rawUrl;
+      if (cropImageObj && singleUrlImgObj) {
+        try {
+          const isTrans = category.toLowerCase().includes('transparent');
+          const blob = await renderExportBlob(cropImageObj, cropState, 'image/jpeg', 'wallpaper.jpg', isTrans);
+          if (blob) { entry.blob = blob; entry.fileName = 'wallpaper.jpg'; }
+        } catch (cropErr) {
+          console.log('Using the original link; the browser blocked exporting the crop.', cropErr);
+        }
+      }
+    }
+
+    if (btnSubmitIssue) { btnSubmitIssue.disabled = true; btnSubmitIssue.textContent = 'Uploading… ⏳'; }
+    const ok = await sendToSubmitService([entry], agreeBox ? agreeBox.checked : false);
+    if (btnSubmitIssue) { btnSubmitIssue.disabled = false; setSubmitButtonsLabel(); }
+    if (ok && submitForm) {
+      submitForm.reset();
+      if (btnRemoveFile) btnRemoveFile.click();
+    }
+  }
+
   // Submission Form Submit Handler
   if (submitForm) {
     submitForm.addEventListener('submit', async (e) => {
@@ -1578,6 +1803,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const title = document.getElementById('sub-title').value;
       const author = document.getElementById('sub-author').value;
       const category = document.getElementById('sub-category').value;
+
+      if (serviceActive()) {
+        await submitSingleViaService(title, author, category);
+        return;
+      }
 
       let imageUrl = '';
       let fileNotice = '';
@@ -2072,15 +2302,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
 
       let cropStatusText = item.cropState && item.cropState.isCustom
-        ? `✓ Custom (${item.cropState.zoom.toFixed(1)}x)`
-        : `⚡ Auto-crop (3:4)`;
+        ? `Crop: adjusted (${item.cropState.zoom.toFixed(1)}× zoom)`
+        : `Crop: automatic`;
       let cropBadgeClass = item.cropState && item.cropState.isCustom ? 'bulk-crop-status-badge customized' : 'bulk-crop-status-badge';
 
       if (item.loadStatus === 'error') {
-        cropStatusText = '⚠️ Check Link';
+        cropStatusText = '⚠️ Image link not loading';
         cropBadgeClass = 'bulk-crop-status-badge error';
       } else if (item.loadStatus === 'loading') {
-        cropStatusText = '⏳ Loading...';
+        cropStatusText = 'Loading image…';
         cropBadgeClass = 'bulk-crop-status-badge loading';
       }
 
@@ -2459,6 +2689,46 @@ document.addEventListener('DOMContentLoaded', () => {
       if (subBulkAgree && !subBulkAgree.checked) {
         alert('Please check the Community Agreement box to proceed with batch submission.');
         subBulkAgree.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (serviceActive()) {
+        btnSubmitBulkAll.disabled = true;
+        btnSubmitBulkAll.textContent = `Preparing ${bulkQueue.length} wallpapers... ⏳`;
+        const entries = [];
+        for (let i = 0; i < bulkQueue.length; i++) {
+          const item = bulkQueue[i];
+          const fileName = item.fileName || (item.file && item.file.name) || `wallpaper_${i + 1}.jpg`;
+          const isTrans = item.category && item.category.toLowerCase().includes('transparent');
+          let authorName = item.author && item.author.trim() ? item.author.trim() : 'Community';
+          let authorUrl = item.authorUrl || '';
+          const parsedAuth = extractAuthorFromUrl(authorName);
+          if (parsedAuth.url) { authorName = parsedAuth.name; if (!authorUrl) authorUrl = parsedAuth.url; }
+          const entry = { title: item.title, author: authorName, authorUrl, category: item.category || 'Art', tags: item.tags || '', fileName };
+          try {
+            if (item.file) {
+              entry.blob = item.imgObj ? ((await renderExportBlob(item.imgObj, item.cropState, item.file.type, fileName, isTrans)) || item.file) : item.file;
+            } else if (item.url) {
+              entry.imageUrl = item.url;
+              if (item.imgObj && item.cropState && item.cropState.isCustom) {
+                const blob = await renderExportBlob(item.imgObj, item.cropState, 'image/jpeg', fileName, isTrans);
+                if (blob) entry.blob = blob;
+              }
+            }
+          } catch (prepErr) {
+            console.log('Could not export the crop; sending the original.', prepErr);
+          }
+          entries.push(entry);
+        }
+        btnSubmitBulkAll.textContent = `Uploading ${entries.length} wallpapers... ⏳`;
+        const ok = await sendToSubmitService(entries, subBulkAgree ? subBulkAgree.checked : true);
+        btnSubmitBulkAll.disabled = false;
+        if (ok) {
+          bulkQueue = [];
+          renderBulkQueue();
+        } else {
+          btnSubmitBulkAll.textContent = `Submit All (${bulkQueue.length}) Wallpapers →`;
+        }
         return;
       }
 

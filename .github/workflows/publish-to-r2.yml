@@ -1,0 +1,106 @@
+name: Publish to R2
+
+# Copies images and catalogs from main to the Cloudflare R2 bucket that serves
+# storefront-cdn.jimmypautz.com. Safe to re-run: only changed files upload.
+# Does nothing until the R2 secrets are set (see image-hosting-plan.md).
+#
+# Merges made by other workflows (approved submissions, the nightly rebuild)
+# use GITHUB_TOKEN, which does not fire "push" for other workflows, so those
+# workflows are listed under workflow_run as well.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/**'
+      - '*.json'
+  workflow_run:
+    workflows: ["Process Wallpaper Submission", "Auto-Rebase Submission PRs", "Nightly Catalog Rebuild", "Generate Screensaver Thumbnails"]
+    types: [completed]
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-to-r2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ vars.R2_BUCKET || 'storefront-screensavers' }}
+    steps:
+      - name: Skip when R2 is not configured yet
+        id: gate
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_SECRET_ACCESS_KEY" ]; then
+            echo "R2 secrets are not set; nothing to publish."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          ref: main
+
+      - name: Install rclone
+        if: steps.gate.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+
+      - name: Build exclude list from blocked.json
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          python3 - << 'PY'
+          import json, re
+          try:
+              ids = json.load(open('blocked.json', encoding='utf-8')).get('ids') or []
+          except (OSError, ValueError):
+              ids = []
+          safe = [i for i in ids if re.fullmatch(r'[A-Za-z0-9._-]+', str(i))]
+          with open('/tmp/r2-exclude.txt', 'w') as f:
+              for i in safe:
+                  f.write(f"/{i}.*\n/thumbnails/{i}.*\n/thumbnails/plugin/{i}.*\n")
+          print(f"Excluding {len(safe)} blocked id(s)")
+          PY
+
+      - name: Sync images
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+        run: |
+          # --checksum: a fresh checkout has new file times, so compare content instead.
+          # --delete-excluded: blocked ids are removed from R2 as well.
+          rclone sync images "r2:${R2_BUCKET}/images" \
+            --checksum --exclude-from /tmp/r2-exclude.txt --delete-excluded \
+            --header-upload "Cache-Control: public, max-age=86400" \
+            --transfers 16 --stats-one-line -v
+
+      - name: Upload catalogs
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+        run: |
+          mkdir -p /tmp/catalogs
+          cp ./*.json /tmp/catalogs/
+          rclone copy /tmp/catalogs "r2:${R2_BUCKET}" --checksum \
+            --header-upload "Cache-Control: public, max-age=300" \
+            --header-upload "Content-Type: application/json; charset=utf-8" -v

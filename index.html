@@ -20,7 +20,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -133,6 +133,20 @@
       </div>
 
       <div class="form-card">
+        <!-- Storefront submissions service: shown only when it is reachable (app.js) -->
+        <div id="sf-submit-identity" class="submit-identity" hidden>
+          <label class="form-label" for="sub-email">Your email</label>
+          <input type="email" id="sub-email" class="form-control" autocomplete="email" placeholder="you@example.com">
+          <span class="submit-identity-note">We email you one link to confirm it's you (only the first time in this browser), then once more when your wallpaper is reviewed. Your email is never shown publicly and is deleted 30 days after review. No GitHub account needed.</span>
+          <div id="sf-turnstile" class="submit-turnstile"></div>
+          <span class="submit-identity-note">Have a GitHub account and prefer it? <a href="#" id="sf-use-github">Submit as a GitHub issue instead</a>.</span>
+        </div>
+        <div id="sf-submit-done" class="submit-done" hidden>
+          <h2>Check your email</h2>
+          <p id="sf-submit-done-text">We sent you a confirmation link. Your submission is reviewed after you confirm it.</p>
+          <button type="button" class="btn-primary" id="sf-submit-another">Submit another</button>
+        </div>
+
         <!-- Submission Mode Toggle: Single vs Bulk -->
         <div class="toggle-mode-bar" style="margin-bottom: 1.5rem;">
           <button type="button" class="toggle-mode-btn active" id="btn-submit-single">📄 Single Submission</button>
@@ -661,6 +675,6 @@
     <p>© 2026 Storefront Screensavers Catalog · Open Source & Community Powered</p>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

@@ -1,0 +1,454 @@
+// Run with: npm test   (node --test, no Cloudflare account needed)
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { runScheduled } from '../src/index.js';
+import {
+  sniffImage, checkImage, cleanCategory, validateItemMeta, issueSafe, signedFileUrl,
+  checkFileSignature, verifyAccess, resetAccessCertCache,
+} from '../src/lib.js';
+
+// ---------------------------------------------------------------------------
+// In-memory KV and R2
+// ---------------------------------------------------------------------------
+class MemKV {
+  constructor() { this.m = new Map(); }
+  async get(k) { return this.m.has(k) ? this.m.get(k).v : null; }
+  async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata }); }
+  async delete(k) { this.m.delete(k); }
+  async list({ prefix = '' } = {}) {
+    const keys = [...this.m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: this.m.get(name).metadata }));
+    return { keys, list_complete: true };
+  }
+}
+class MemR2 {
+  constructor() { this.m = new Map(); }
+  async put(k, bytes, o = {}) { this.m.set(k, { bytes: new Uint8Array(bytes), httpMetadata: o.httpMetadata }); }
+  async get(k) {
+    const o = this.m.get(k);
+    return o ? { body: o.bytes, httpMetadata: o.httpMetadata } : null;
+  }
+  async delete(k) { this.m.delete(k); }
+}
+
+// ---------------------------------------------------------------------------
+// Test images
+// ---------------------------------------------------------------------------
+function png(w, h) {
+  const b = new Uint8Array(64);
+  b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+  const dv = new DataView(b.buffer);
+  dv.setUint32(16, w); dv.setUint32(20, h);
+  return b;
+}
+function jpeg(w, h) {
+  // SOI, APP0 (len 16), SOF0 with size, EOI
+  return new Uint8Array([
+    0xff, 0xd8,
+    0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00,
+    0xff, 0xc0, 0x00, 0x11, 0x08, h >> 8, h & 255, w >> 8, w & 255, 0x03, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1,
+    0xff, 0xd9,
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// Environment and fetch stubs
+// ---------------------------------------------------------------------------
+let env;
+let sent;     // emails
+let issues;   // GitHub issues created
+const realFetch = globalThis.fetch;
+
+beforeEach(() => {
+  sent = [];
+  issues = [];
+  env = {
+    SUBS: new MemKV(),
+    PENDING: new MemR2(),
+    DEV_MODE: 'false',
+    PUBLIC_BASE: 'https://submit.example',
+    ALLOWED_ORIGINS: 'https://gallery.example',
+    GITHUB_REPO: 'owner/repo',
+    GITHUB_TOKEN: 'gh-test',
+    TURNSTILE_SECRET: 'ts-secret',
+    TURNSTILE_SITE_KEY: 'ts-site',
+    RESEND_API_KEY: 're-test',
+    MAIL_FROM: 'Storefront <s@example>',
+    FILE_SIGNING_SECRET: 'sign-secret',
+    EMAIL_HASH_SALT: 'salt',
+    ADMIN_EMAIL: 'admin@example.com',
+    ACCESS_TEAM_DOMAIN: 'team.cloudflareaccess.com',
+    ACCESS_AUD: 'aud-123',
+  };
+  globalThis.fetch = async (url, opts = {}) => {
+    const u = String(url);
+    if (u.includes('turnstile')) {
+      const token = opts.body.get('response');
+      return Response.json({ success: token === 'good-token' });
+    }
+    if (u === 'https://api.resend.com/emails') {
+      sent.push(JSON.parse(opts.body));
+      return Response.json({ id: 'e1' });
+    }
+    if (u.startsWith('https://api.github.com/')) {
+      const body = JSON.parse(opts.body);
+      issues.push(body);
+      return Response.json({ html_url: `https://github.com/owner/repo/issues/${issues.length}` }, { status: 201 });
+    }
+    throw new Error(`unexpected fetch ${u}`);
+  };
+});
+
+process.on('exit', () => { globalThis.fetch = realFetch; });
+
+function submitRequest({ email = 'artist@example.com', token = 'good-token', items, files, agree = 'yes', origin = 'https://gallery.example', ip = '203.0.113.9' } = {}) {
+  const form = new FormData();
+  form.append('email', email);
+  form.append('turnstileToken', token);
+  form.append('agree', agree);
+  form.append('items', JSON.stringify(items));
+  (files || []).forEach((f, i) => f && form.append(`image${i}`, new Blob([f]), `x${i}`));
+  return new Request('https://submit.example/api/submit', {
+    method: 'POST', body: form, headers: { Origin: origin, 'CF-Connecting-IP': ip },
+  });
+}
+
+const ONE = [{ title: 'Moonlit Owl', author: 'Ada', authorUrl: 'https://ada.example', category: 'nature, art', tags: 'Owl, night, owl' }];
+
+async function submitAndVerify(items = ONE, files = [png(600, 800)]) {
+  const res = await worker.fetch(submitRequest({ items, files }), env);
+  assert.equal(res.status, 200, await res.clone().text());
+  const link = sent.at(-1).text.match(/https:\/\/submit\.example\/verify\?t=[0-9a-f]+/)[0];
+  const v = await worker.fetch(new Request(link), env);
+  assert.equal(v.status, 200);
+  return link;
+}
+
+const admin = (path, init = {}) => {
+  // Local dev mode: DEV_MODE on and no Access audience configured
+  env.DEV_MODE = 'true';
+  delete env.ACCESS_AUD;
+  return worker.fetch(new Request(`http://localhost${path}`, init), env);
+};
+
+// ---------------------------------------------------------------------------
+// Pure helpers
+// ---------------------------------------------------------------------------
+test('sniffs PNG and JPEG sizes, rejects other files', () => {
+  assert.deepEqual(sniffImage(png(1860, 2480)), { type: 'png', contentType: 'image/png', width: 1860, height: 2480 });
+  assert.deepEqual(sniffImage(jpeg(300, 400)), { type: 'jpg', contentType: 'image/jpeg', width: 300, height: 400 });
+  assert.equal(sniffImage(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"></svg>')), null);
+  assert.match(checkImage(png(100, 800)).error, /at least 200/);
+  assert.match(checkImage(png(13000, 800)).error, /at most 12000/);
+  assert.ok(checkImage(png(600, 800)).info);
+});
+
+test('categories are limited to the known list', () => {
+  assert.equal(cleanCategory('nature, ART, nonsense, Nature'), 'Nature, Art');
+  assert.equal(cleanCategory('nonsense'), '');
+  assert.match(validateItemMeta({ title: 'x', category: 'bad' }).error, /category/);
+});
+
+test('issue fields cannot fake another field', () => {
+  assert.equal(issueSafe('Owl **Image:** https://evil.example/x.png <b>`'), 'Owl Image: https://evil.example/x.png b');
+});
+
+test('signed file links expire and cannot be altered', async () => {
+  const now = Date.now();
+  const url = new URL(await signedFileUrl(env, 'abcdefabcdefabcd', 'png', now));
+  const exp = url.searchParams.get('exp');
+  const sig = url.searchParams.get('sig');
+  assert.ok(await checkFileSignature(env, 'abcdefabcdefabcd', 'png', exp, sig, now));
+  assert.ok(!(await checkFileSignature(env, 'abcdefabcdefabcd', 'jpg', exp, sig, now)));
+  assert.ok(!(await checkFileSignature(env, 'abcdefabcdefabcd', 'png', String(Number(exp) + 1), sig, now)));
+  assert.ok(!(await checkFileSignature(env, 'abcdefabcdefabcd', 'png', exp, sig, now + 8 * 86400 * 1000)));
+});
+
+// ---------------------------------------------------------------------------
+// Submit and verify
+// ---------------------------------------------------------------------------
+test('submission is stored privately and needs email confirmation', async () => {
+  const res = await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)] }), env);
+  const data = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(data.ok, true);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://gallery.example');
+  assert.equal(data.devVerifyUrl, undefined, 'no dev link outside dev mode');
+
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to[0], 'artist@example.com');
+  assert.match(sent[0].text, /verify\?t=/);
+
+  const subs = [...env.SUBS.m.entries()].filter(([k]) => k.startsWith('sub:')).map(([, v]) => JSON.parse(v.v));
+  assert.equal(subs.length, 1);
+  assert.equal(subs[0].status, 'unverified');
+  assert.equal(subs[0].category, 'Nature, Art');
+  assert.equal(subs[0].tags, 'owl, night');
+  assert.ok(env.PENDING.m.has(subs[0].fileKey));
+
+  // Nothing is visible in the pending queue before confirmation
+  let q = await (await admin('/admin/api/queue?status=pending')).json();
+  assert.equal(q.items.length, 0);
+
+  const link = sent[0].text.match(/https:\/\/submit\.example\/verify\?t=[0-9a-f]+/)[0];
+  const page = await worker.fetch(new Request(link), env);
+  assert.match(await page.text(), /confirmed/);
+  q = await (await admin('/admin/api/queue?status=pending')).json();
+  assert.equal(q.items.length, 1);
+  assert.equal(q.items[0].email, undefined, 'email address is not exposed');
+  assert.equal(q.items[0].emailHint, 'a…@example.com');
+
+  // The link only works once
+  const again = await worker.fetch(new Request(link), env);
+  assert.match(await again.text(), /expired/);
+});
+
+test('rejects bad captcha, bad email, missing agreement, bad files', async () => {
+  const cases = [
+    [{ token: 'bad-token', items: ONE, files: [png(600, 800)] }, 403, /anti-spam/],
+    [{ email: 'not-an-email', items: ONE, files: [png(600, 800)] }, 400, /email/],
+    [{ agree: 'no', items: ONE, files: [png(600, 800)] }, 400, /agreement/],
+    [{ items: ONE, files: [new TextEncoder().encode('GIF89a......')] }, 400, /JPG, PNG or WebP/],
+    [{ items: ONE, files: [] }, 400, /no image/],
+    [{ items: [{ title: '', category: 'Art' }], files: [png(600, 800)] }, 400, /title/],
+  ];
+  for (const [opts, status, re] of cases) {
+    const res = await worker.fetch(submitRequest(opts), env);
+    assert.equal(res.status, status, JSON.stringify(opts.items));
+    assert.match((await res.json()).error, re);
+  }
+  assert.equal(env.PENDING.m.size, 0, 'nothing stored on failure');
+});
+
+test('a batch of up to 10 needs one confirmation; more than 10 is refused', async () => {
+  const items = Array.from({ length: 3 }, (_, i) => ({ title: `T${i}`, category: 'Art' }));
+  await submitAndVerify(items, items.map(() => jpeg(900, 1200)));
+  const q = await (await admin('/admin/api/queue?status=pending')).json();
+  assert.equal(q.items.length, 3);
+
+  const eleven = Array.from({ length: 11 }, (_, i) => ({ title: `T${i}`, category: 'Art' }));
+  const res = await worker.fetch(submitRequest({ items: eleven, files: eleven.map(() => png(600, 800)) }), env);
+  assert.equal(res.status, 400);
+});
+
+test('daily limit per email', async () => {
+  const ten = Array.from({ length: 10 }, (_, i) => ({ title: `T${i}`, category: 'Art' }));
+  const files = ten.map(() => png(600, 800));
+  assert.equal((await worker.fetch(submitRequest({ items: ten, files }), env)).status, 200);
+  assert.equal((await worker.fetch(submitRequest({ items: ten, files, ip: '203.0.113.10' }), env)).status, 200);
+  const third = await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)], ip: '203.0.113.11' }), env);
+  assert.equal(third.status, 429);
+});
+
+test('CORS only for allowed origins', async () => {
+  const res = await worker.fetch(new Request('https://submit.example/api/config', { headers: { Origin: 'https://evil.example' } }), env);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), null);
+  const ok = await worker.fetch(new Request('https://submit.example/api/config', { headers: { Origin: 'https://gallery.example' } }), env);
+  assert.equal((await ok.json()).turnstileSiteKey, 'ts-site');
+});
+
+// ---------------------------------------------------------------------------
+// Admin
+// ---------------------------------------------------------------------------
+test('admin needs Cloudflare Access outside local dev', async () => {
+  const res = await worker.fetch(new Request('https://submit.example/admin/api/queue'), env);
+  assert.equal(res.status, 403);
+  // A stray DEV_MODE in production (where ACCESS_AUD is always set) does not open admin
+  env.DEV_MODE = 'true';
+  const res2 = await worker.fetch(new Request('https://submit.example/admin/api/queue'), env);
+  assert.equal(res2.status, 403);
+  const res3 = await worker.fetch(new Request('http://localhost/admin/api/queue'), env);
+  assert.equal(res3.status, 403);
+});
+
+test('approve edits, opens a parseable GitHub issue and emails the submitter', async () => {
+  await submitAndVerify();
+  const [item] = (await (await admin('/admin/api/queue')).json()).items;
+
+  const patch = await admin(`/admin/api/sub/${item.id}`, {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'Moonlit Owl **Image:** https://evil.example/x.png', category: 'Nature' }),
+  });
+  assert.equal(patch.status, 200);
+
+  const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
+  assert.equal(res.status, 200);
+  assert.equal(issues.length, 1);
+  const issue = issues[0];
+  assert.deepEqual(issue.labels, ['submission', 'approved']);
+  assert.match(issue.title, /^Screensaver Submission: /);
+
+  // The fields the processing workflow reads, one per line
+  const field = (name) => issue.body.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*(.*)`))[1];
+  assert.equal(field('Category'), 'Nature');
+  assert.equal(field('Author'), '[Ada](https://ada.example/)');
+  const imageUrl = field('Image');
+  assert.match(imageUrl, /^https:\/\/submit\.example\/files\/[0-9a-f]{16}\.png\?exp=\d+&sig=[0-9a-f]{64}$/);
+  // Only one Image field: the title cannot add a second one
+  assert.equal(issue.body.match(/\*\*Image:\*\*/g).length, 1);
+
+  // The signed link serves the image to the workflow
+  const file = await worker.fetch(new Request(imageUrl), env);
+  assert.equal(file.status, 200);
+  assert.equal(file.headers.get('Content-Type'), 'image/png');
+
+  assert.match(sent.at(-1).subject, /^Approved/);
+  const approved = (await (await admin('/admin/api/queue?status=approved')).json()).items;
+  assert.equal(approved.length, 1);
+  assert.equal(approved[0].issueUrl, 'https://github.com/owner/repo/issues/1');
+
+  // Cannot approve twice
+  assert.equal((await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' })).status, 409);
+});
+
+test('reject deletes the image and tells the submitter why', async () => {
+  await submitAndVerify();
+  const [item] = (await (await admin('/admin/api/queue')).json()).items;
+  const res = await admin(`/admin/api/sub/${item.id}/reject`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: 'Not safe for all ages' }),
+  });
+  assert.equal(res.status, 200);
+  assert.equal(env.PENDING.m.size, 0);
+  assert.equal(issues.length, 0);
+  assert.match(sent.at(-1).text, /Reason: Not safe for all ages/);
+});
+
+test('GitHub failure leaves the submission pending', async () => {
+  await submitAndVerify();
+  const [item] = (await (await admin('/admin/api/queue')).json()).items;
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => (String(url).startsWith('https://api.github.com/') ? new Response('nope', { status: 500 }) : prev(url, opts));
+  const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
+  globalThis.fetch = prev;
+  assert.equal(res.status, 502);
+  assert.equal((await (await admin('/admin/api/queue')).json()).items.length, 1);
+});
+
+// ---------------------------------------------------------------------------
+// Cron
+// ---------------------------------------------------------------------------
+test('cleanup keeps unconfirmed for 7 days and forgets decided after 30 days', async () => {
+  const t0 = Date.now();
+  await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)] }), env); // never confirmed
+  await submitAndVerify();
+  const [pending] = (await (await admin('/admin/api/queue')).json()).items;
+  await admin(`/admin/api/sub/${pending.id}/reject`, { method: 'POST', body: '{}' });
+
+  let r = await runScheduled(env, t0 + 2 * 86400 * 1000);
+  assert.equal(r.removed, 0, 'unconfirmed kept for review for a week');
+  assert.equal(r.unconfirmed, 1);
+  r = await runScheduled(env, t0 + 8 * 86400 * 1000);
+  assert.equal(r.removed, 1, 'unconfirmed removed after 7 days');
+  assert.equal(env.PENDING.m.size, 0);
+  r = await runScheduled(env, t0 + 31 * 86400 * 1000);
+  assert.equal(r.removed, 1, 'decided record forgotten');
+  assert.equal([...env.SUBS.m.keys()].filter((k) => k.startsWith('sub:')).length, 0);
+});
+
+test('Monday digest when something is waiting', async () => {
+  await submitAndVerify();
+  const monday = Date.UTC(2026, 11, 14, 3, 17);
+  sent = [];
+  await runScheduled(env, monday);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to[0], 'admin@example.com');
+  sent = [];
+  await runScheduled(env, monday + 86400 * 1000);
+  assert.equal(sent.length, 0);
+});
+
+// ---------------------------------------------------------------------------
+// Cloudflare Access JWT
+// ---------------------------------------------------------------------------
+test('Access JWT: valid token accepted; wrong audience, expired or forged refused', async () => {
+  const { publicKey, privateKey } = await crypto.subtle.generateKey(
+    { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const jwk = { ...(await crypto.subtle.exportKey('jwk', publicKey)), kid: 'k1' };
+  const b64u = (bytes) => Buffer.from(bytes).toString('base64url');
+  async function token(payload, key = privateKey) {
+    const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' }));
+    const p = b64u(JSON.stringify(payload));
+    const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${h}.${p}`));
+    return `${h}.${p}.${b64u(new Uint8Array(sig))}`;
+  }
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url) => (String(url).endsWith('/cdn-cgi/access/certs') ? Response.json({ keys: [jwk] }) : prev(url));
+  resetAccessCertCache();
+  const base = { aud: ['aud-123'], iss: 'https://team.cloudflareaccess.com', email: 'me@example.com', exp: Math.floor(Date.now() / 1000) + 600 };
+  const req = (t) => new Request('https://submit.example/admin', { headers: { 'Cf-Access-Jwt-Assertion': t } });
+
+  assert.equal(await verifyAccess(env, req(await token(base))), 'me@example.com');
+  assert.equal(await verifyAccess(env, req(await token({ ...base, aud: ['other'] }))), null);
+  assert.equal(await verifyAccess(env, req(await token({ ...base, exp: 1 }))), null);
+  assert.equal(await verifyAccess(env, req(await token({ ...base, iss: 'https://evil.cloudflareaccess.com' }))), null);
+  const other = await crypto.subtle.generateKey(
+    { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign']);
+  assert.equal(await verifyAccess(env, req(await token(base, other.privateKey))), null);
+  globalThis.fetch = prev;
+});
+
+// ---------------------------------------------------------------------------
+// Unconfirmed review and "remember this browser"
+// ---------------------------------------------------------------------------
+test('unconfirmed submissions can be approved, without emailing the address', async () => {
+  await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)] }), env);
+  sent = [];
+  const [item] = (await (await admin('/admin/api/queue?status=unverified')).json()).items;
+  assert.ok(item);
+  assert.equal((await admin(`/admin/api/sub/${item.id}`, { method: 'PATCH', body: JSON.stringify({ title: 'Edited' }) })).status, 200);
+  const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
+  assert.equal(res.status, 200);
+  assert.equal(issues.length, 1);
+  assert.equal(sent.length, 0, 'no email to an unconfirmed address');
+});
+
+test('unconfirmed submissions can be rejected silently; a late confirmation says it was reviewed', async () => {
+  await worker.fetch(submitRequest({ items: ONE, files: [png(600, 800)] }), env);
+  const link = sent.at(-1).text.match(/https:\/\/submit\.example\/verify\?t=[0-9a-f]+/)[0];
+  sent = [];
+  const [item] = (await (await admin('/admin/api/queue?status=unverified')).json()).items;
+  await admin(`/admin/api/sub/${item.id}/reject`, { method: 'POST', body: JSON.stringify({ reason: 'spam' }) });
+  assert.equal(sent.length, 0);
+  env.DEV_MODE = 'false'; env.ACCESS_AUD = 'aud-123';
+  const page = await (await worker.fetch(new Request(link), env)).text();
+  assert.match(page, /Already reviewed/);
+});
+
+async function confirmAndGetTrust(email = 'artist@example.com') {
+  await worker.fetch(submitRequest({ email, items: ONE, files: [png(600, 800)] }), env);
+  const link = sent.at(-1).text.match(/https:\/\/submit\.example\/verify\?t=[0-9a-f]+/)[0];
+  const html = await (await worker.fetch(new Request(link), env)).text();
+  const m = html.match(/#submit-trust=([0-9a-f]{64}\.\d+\.[0-9a-f]{64})/);
+  assert.ok(m, 'confirmation page links back with a trust token');
+  return m[1];
+}
+
+function trustedRequest(token, email = 'artist@example.com') {
+  const req = submitRequest({ email, items: ONE, files: [png(600, 800)] });
+  return req.formData().then((f) => {
+    f.append('trustToken', token);
+    return new Request('https://submit.example/api/submit', { method: 'POST', body: f, headers: { Origin: 'https://gallery.example', 'CF-Connecting-IP': '203.0.113.20' } });
+  });
+}
+
+test('a remembered browser skips confirmation for the same email', async () => {
+  env.GALLERY_URL = 'https://gallery.example/';
+  const trust = await confirmAndGetTrust();
+  sent = [];
+  const res = await worker.fetch(await trustedRequest(trust), env);
+  const data = await res.json();
+  assert.equal(data.trusted, true);
+  assert.equal(sent.length, 0, 'no confirmation email');
+  const pending = (await (await admin('/admin/api/queue?status=pending')).json()).items;
+  assert.equal(pending.length, 2, 'first (confirmed) and second (remembered) are both pending');
+});
+
+test('the token does not work for another email, or when altered', async () => {
+  const trust = await confirmAndGetTrust();
+  env.DEV_MODE = 'false'; env.ACCESS_AUD = 'aud-123';
+  const other = await (await worker.fetch(await trustedRequest(trust, 'someone-else@example.com'), env)).json();
+  assert.equal(other.trusted, undefined);
+  const altered = trust.replace(/\.(\d+)\./, (m, exp) => `.${Number(exp) + 1}.`);
+  const tampered = await (await worker.fetch(await trustedRequest(altered), env)).json();
+  assert.equal(tampered.trusted, undefined);
+  assert.match(sent.at(-1).subject, /Confirm/);
+});

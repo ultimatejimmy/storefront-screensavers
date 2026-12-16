@@ -18,6 +18,7 @@
     reorderViewLayout: 'list', // 'list' | 'grid'
     editingCollection: null,
     editingCollectionItems: [],
+    editingCoverItems: [],
     selectedIds: new Set(),
     activeCategory: 'all',
     searchQuery: '',
@@ -84,6 +85,11 @@
     btnReorderCollections: document.getElementById('btn-reorder-collections'),
     btnAddCollection: document.getElementById('btn-add-collection'),
     collectionsContainer: document.getElementById('collections-container'),
+    pendingContainer: document.getElementById('pending-container'),
+    pendingList: document.getElementById('pending-list'),
+    pendingStatusFilter: document.getElementById('pending-status-filter'),
+    pendingRefreshBtn: document.getElementById('pending-refresh-btn'),
+    navPendingCount: document.getElementById('nav-pending-count'),
     collectionsGrid: document.getElementById('collections-grid'),
     collectionsTotalCount: document.getElementById('collections-total-count'),
     collectionsSearch: document.getElementById('collections-search'),
@@ -120,7 +126,6 @@
     colBtnRegenCover: document.getElementById('col-btn-regen-cover'),
     colBtnUploadCoverTrigger: document.getElementById('col-btn-upload-cover-trigger'),
     colCoverFileInput: document.getElementById('col-cover-file-input'),
-    colBtnAiGenerateCover: document.getElementById('col-btn-ai-generate-cover'),
     colBtnCopyAiPrompt: document.getElementById('col-btn-copy-ai-prompt'),
     colCoverStatusBadge: document.getElementById('col-cover-status-badge'),
     colCoverHint: document.getElementById('col-cover-hint'),
@@ -606,6 +611,16 @@
       toolbar.style.display = isCollections ? 'none' : 'flex';
     }
 
+    const isPending = view === 'pending';
+    if (el.pendingContainer) el.pendingContainer.classList.toggle('hidden', !isPending);
+    if (isPending) {
+      [el.catalogContainer, el.collectionsContainer, el.catalogGrid, el.catalogTableWrapper, el.emptyState, el.addDropdownWrap]
+        .forEach(node => { if (node) node.classList.add('hidden'); });
+      if (toolbar) toolbar.style.display = 'none';
+      loadPendingSubmissions();
+      return;
+    }
+
     if (isCollections) {
       renderCollectionsGrid();
     } else {
@@ -613,6 +628,151 @@
       requestAnimationFrame(updateCategoryScrollArrows);
     }
   }
+
+  // ==========================================================================
+  // Pending submissions (review queue from the submissions service)
+  // ==========================================================================
+
+  const pendingState = { items: [], categories: [], configured: null };
+
+  async function pendingApi(path, opts = {}) {
+    const res = await fetch(path, {
+      ...opts,
+      headers: { 'Content-Type': 'application/json', 'X-Studio-Request': '1', ...(opts.headers || {}) },
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  async function refreshPendingBadge() {
+    try {
+      const st = await pendingApi('/api/pending/status');
+      pendingState.configured = st.configured;
+      if (!st.configured) { if (el.navPendingCount) el.navPendingCount.textContent = '–'; return; }
+      const data = await pendingApi('/api/pending?status=pending');
+      if (el.navPendingCount) el.navPendingCount.textContent = String(data.items.length);
+    } catch (_) {
+      if (el.navPendingCount) el.navPendingCount.textContent = '–';
+    }
+  }
+
+  async function loadPendingSubmissions() {
+    if (!el.pendingList) return;
+    el.pendingList.innerHTML = '<div class="pending-note">Loading…</div>';
+    if (pendingState.configured === null) await refreshPendingBadge();
+    if (!pendingState.configured) {
+      el.pendingList.innerHTML = `<div class="pending-note">The submissions service isn't connected to Studio yet.<br>
+        Set <code>CF_ACCESS_CLIENT_ID</code> and <code>CF_ACCESS_CLIENT_SECRET</code> (a Cloudflare Access service token) before starting Studio,
+        or <code>STOREFRONT_SUBMIT_URL=http://localhost:8787</code> for a local test Worker. See <code>submissions-worker/README.md</code>.</div>`;
+      return;
+    }
+    const status = el.pendingStatusFilter ? el.pendingStatusFilter.value : 'pending';
+    try {
+      const data = await pendingApi(`/api/pending?status=${encodeURIComponent(status)}`);
+      pendingState.items = data.items || [];
+      pendingState.categories = data.categories || [];
+      if (status === 'pending' && el.navPendingCount) el.navPendingCount.textContent = String(pendingState.items.length);
+      renderPendingSubmissions(status);
+    } catch (err) {
+      el.pendingList.innerHTML = `<div class="pending-note">Could not load the queue: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderPendingSubmissions(status) {
+    if (!pendingState.items.length) {
+      el.pendingList.innerHTML = '<div class="pending-note">Nothing here.</div>';
+      return;
+    }
+    const editable = status === 'pending' || status === 'unverified';
+    const ro = editable ? '' : ' readonly';
+    const items = editable ? pendingState.items : pendingState.items.slice().reverse();
+    el.pendingList.innerHTML = items.map(it => {
+      const when = new Date(it.createdAt).toLocaleString();
+      const showImg = status === 'pending' || status === 'unverified' || (status === 'approved' && !it.fileDeleted);
+      let outcome = '';
+      if (status === 'approved') outcome = `Approved ${new Date(it.decidedAt).toLocaleString()}${it.issueUrl ? ` · <a href="${escapeHtml(it.issueUrl)}" target="_blank" rel="noopener">GitHub issue</a>` : ''}`;
+      if (status === 'rejected') outcome = `Rejected ${new Date(it.decidedAt).toLocaleString()}${it.reason ? `: ${escapeHtml(it.reason)}` : ''}`;
+      if (status === 'unverified') outcome = 'Email not confirmed yet: you can still approve or reject it, but the submitter won\'t be emailed. Removed after 7 days.';
+      return `
+        <div class="pending-card" data-id="${escapeHtml(it.id)}">
+          <div>${showImg ? `<img src="/api/pending/image/${encodeURIComponent(it.id)}" alt="" loading="lazy">` : '<div class="pending-note">Image removed</div>'}</div>
+          <div class="pending-fields">
+            <label class="wide">Title<input class="text-input" data-f="title" value="${escapeHtml(it.title)}"${ro}></label>
+            <label>Artist / credit<input class="text-input" data-f="author" value="${escapeHtml(it.author)}"${ro}></label>
+            <label>Artist link<input class="text-input" data-f="authorUrl" value="${escapeHtml(it.authorUrl || '')}"${ro}></label>
+            <label class="wide">Categories (comma-separated: ${escapeHtml(pendingState.categories.join(', '))})<input class="text-input" data-f="category" value="${escapeHtml(it.category)}"${ro}></label>
+            <label class="wide">Tags<input class="text-input" data-f="tags" value="${escapeHtml(it.tags || '')}"${ro}></label>
+            <div class="pending-meta">${Number(it.width) || '?'} × ${Number(it.height) || '?'} px · ${Math.round((it.size || 0) / 1024)} KB · ${escapeHtml((it.ext || '').toUpperCase())} · submitted ${escapeHtml(when)} by ${escapeHtml(it.emailHint || '')}${outcome ? `<br>${outcome}` : ''}</div>
+            ${editable ? `<div class="pending-actions">
+              <button type="button" class="btn btn-primary btn-small" data-act="approve">✓ Approve</button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="save">Save edits</button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="reject" style="color: var(--danger);">✕ Reject…</button>
+            </div>
+            <div class="pending-reject-box wide hidden">
+              <label>${status === 'unverified' ? 'Reason, for your records (unconfirmed submitters are not emailed)' : 'Reason, emailed to the submitter (optional)'}
+                <input class="text-input" data-reason maxlength="300" placeholder="e.g. Not safe for all ages, or already in the catalog"></label>
+              <div class="pending-actions">
+                <button type="button" class="btn btn-small" data-act="reject-confirm" style="background: var(--danger); color: #fff;">Reject and delete</button>
+                <button type="button" class="btn btn-secondary btn-small" data-act="reject-cancel">Cancel</button>
+              </div>
+            </div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  if (el.pendingList) {
+    el.pendingList.addEventListener('click', async (e) => {
+      const card = e.target.closest('.pending-card');
+      if (!card) return;
+      if (e.target.tagName === 'IMG') { window.open(e.target.src, '_blank'); return; }
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const id = card.getAttribute('data-id');
+      const act = btn.getAttribute('data-act');
+      const rejectBox = card.querySelector('.pending-reject-box');
+      if (act === 'reject') {
+        rejectBox.classList.remove('hidden');
+        rejectBox.querySelector('[data-reason]').focus();
+        return;
+      }
+      if (act === 'reject-cancel') {
+        rejectBox.classList.add('hidden');
+        return;
+      }
+      const fields = {};
+      card.querySelectorAll('[data-f]').forEach(inp => { fields[inp.getAttribute('data-f')] = inp.value; });
+      const buttons = card.querySelectorAll('button');
+      buttons.forEach(b => { b.disabled = true; });
+      try {
+        if (act === 'save' || act === 'approve') {
+          await pendingApi(`/api/pending/${id}/update`, { method: 'POST', body: JSON.stringify(fields) });
+        }
+        if (act === 'save') showToast('Saved', 'success');
+        if (act === 'approve') {
+          await pendingApi(`/api/pending/${id}/approve`, { method: 'POST', body: '{}' });
+          showToast(`Approved "${fields.title}". It goes live after the workflow merges it.`, 'success');
+          card.remove();
+        }
+        if (act === 'reject-confirm') {
+          const reason = rejectBox.querySelector('[data-reason]').value;
+          await pendingApi(`/api/pending/${id}/reject`, { method: 'POST', body: JSON.stringify({ reason }) });
+          showToast('Rejected and deleted', 'info');
+          card.remove();
+        }
+        if (!el.pendingList.querySelector('.pending-card')) el.pendingList.innerHTML = '<div class="pending-note">Nothing here.</div>';
+        if (act !== 'save') refreshPendingBadge();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        buttons.forEach(b => { b.disabled = false; });
+      }
+    });
+  }
+  if (el.pendingStatusFilter) el.pendingStatusFilter.addEventListener('change', loadPendingSubmissions);
+  if (el.pendingRefreshBtn) el.pendingRefreshBtn.addEventListener('click', loadPendingSubmissions);
+  refreshPendingBadge();
 
   function getCollectionStatus(col) {
     const today = new Date().toISOString().slice(0, 10);
@@ -665,7 +825,7 @@
       const status = getCollectionStatus(col);
       const coverUrl = `/images/collections/${encodeURIComponent(col.id)}.jpg?t=${encodeURIComponent(col.coverHash || col.updatedAt || '1')}`;
       const thumbFallback = `/images/collections/thumbnails/${encodeURIComponent(col.id)}.jpg`;
-      const layoutLabel = (col.coverLayout || 'fan').charAt(0).toUpperCase() + (col.coverLayout || 'fan').slice(1);
+      const layoutLabel = (col.coverLayout || 'grid').charAt(0).toUpperCase() + (col.coverLayout || 'grid').slice(1);
       const isPinned = Boolean(col.pinned);
       const dateWindow = (col.from || col.until) ? `📅 ${col.from || 'Start'} → ${col.until || 'End'}` : '';
 
@@ -2438,6 +2598,7 @@
   function openCollectionEditModal(colId = null, initialItems = []) {
     state.editingCollection = colId ? state.collections.find(c => c.id === colId) : null;
     state.editingCollectionItems = state.editingCollection ? [...(state.editingCollection.items || [])] : [...(initialItems || [])];
+    state.editingCoverItems = state.editingCollection ? [...(state.editingCollection.coverItems || [])] : [];
 
     if (el.colModalTitle) {
       el.colModalTitle.innerHTML = state.editingCollection
@@ -2462,7 +2623,7 @@
     if (el.colInputFeaturedPriority) el.colInputFeaturedPriority.value = state.editingCollection ? (state.editingCollection.featuredPriority || 0) : 0;
 
     if (el.colCoverModeSelect) el.colCoverModeSelect.value = state.editingCollection ? (state.editingCollection.coverMode || 'auto') : 'auto';
-    if (el.colCoverLayoutSelect) el.colCoverLayoutSelect.value = state.editingCollection ? (state.editingCollection.coverLayout || 'fan') : 'fan';
+    if (el.colCoverLayoutSelect) el.colCoverLayoutSelect.value = state.editingCollection ? (['grid', 'feature'].includes(state.editingCollection.coverLayout) ? state.editingCollection.coverLayout : 'grid') : 'grid';
 
     if (el.colSearchAddInput) el.colSearchAddInput.value = '';
     if (el.colSearchAddResults) el.colSearchAddResults.classList.add('hidden');
@@ -2477,6 +2638,7 @@
     if (el.colModal) el.colModal.classList.add('hidden');
     state.editingCollection = null;
     state.editingCollectionItems = [];
+    state.editingCoverItems = [];
     if (el.colSearchAddResults) el.colSearchAddResults.classList.add('hidden');
   }
 
@@ -2488,12 +2650,12 @@
       el.colCoverPreviewImg.style.display = 'block';
       if (el.colCoverPreviewPlaceholder) el.colCoverPreviewPlaceholder.style.display = 'none';
       if (el.colCoverStatusBadge) {
-        el.colCoverStatusBadge.textContent = `${state.editingCollection.coverMode || 'auto'} (${state.editingCollection.coverLayout || 'fan'})`;
+        el.colCoverStatusBadge.textContent = `${state.editingCollection.coverMode || 'auto'} (${state.editingCollection.coverLayout || 'grid'})`;
       }
     } else {
       el.colCoverPreviewImg.style.display = 'none';
       if (el.colCoverPreviewPlaceholder) el.colCoverPreviewPlaceholder.style.display = 'block';
-      if (el.colCoverStatusBadge) el.colCoverStatusBadge.textContent = 'Auto (Fan)';
+      if (el.colCoverStatusBadge) el.colCoverStatusBadge.textContent = 'Auto (Grid)';
     }
   }
 
@@ -2516,11 +2678,13 @@
       const item = itemMap.get(id);
       const title = item ? item.title : id;
       const thumbUrl = item ? getLocalImageUrl(item.thumbnailUrl || item.fullUrl) : '';
+      const coverPos = state.editingCoverItems.indexOf(id) + 1;
       return `
         <span class="member-pill" data-id="${escapeHtml(id)}">
           <span style="font-size: 0.72rem; color: var(--text-tertiary); font-family: var(--font-mono);">#${idx + 1}</span>
           ${thumbUrl ? `<img class="member-pill-thumb" src="${escapeHtml(thumbUrl)}" alt="" onerror="this.style.display='none'">` : ''}
           <span style="font-weight: 500; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(title)}">${escapeHtml(title)}</span>
+          <button type="button" class="member-pill-cover${coverPos ? ' is-pinned' : ''}" data-id="${escapeHtml(id)}" title="${coverPos ? `Pinned to cover (#${coverPos}); click to unpin` : 'Pin to cover'}">${coverPos ? `★${coverPos}` : '☆'}</button>
           <button type="button" class="member-pill-remove" data-id="${escapeHtml(id)}" title="Remove from collection">✕</button>
         </span>
       `;
@@ -2554,7 +2718,8 @@
       featuredUntil: (el.colInputFeaturedUntil && el.colInputFeaturedUntil.value) ? el.colInputFeaturedUntil.value : null,
       featuredPriority: el.colInputFeaturedPriority ? Number(el.colInputFeaturedPriority.value) || 0 : 0,
       coverMode: el.colCoverModeSelect ? el.colCoverModeSelect.value : 'auto',
-      coverLayout: el.colCoverLayoutSelect ? el.colCoverLayoutSelect.value : 'fan',
+      coverLayout: el.colCoverLayoutSelect ? el.colCoverLayoutSelect.value : 'grid',
+      coverItems: state.editingCoverItems.filter(id => state.editingCollectionItems.includes(id)),
       items: state.editingCollectionItems
     };
 
@@ -2747,7 +2912,7 @@
     }
     const colId = state.editingCollection.id;
     const mode = el.colCoverModeSelect ? el.colCoverModeSelect.value : 'auto';
-    const layout = el.colCoverLayoutSelect ? el.colCoverLayoutSelect.value : 'fan';
+    const layout = el.colCoverLayoutSelect ? el.colCoverLayoutSelect.value : 'grid';
 
     try {
       if (el.colBtnRegenCover) {
@@ -2805,53 +2970,6 @@
       }
     };
     reader.readAsDataURL(file);
-  }
-
-  async function generateCollectionAiCover() {
-    if (!state.editingCollection || !state.editingCollection.id) {
-      showToast('Please save the collection first before generating an AI cover', 'info');
-      return;
-    }
-    const colId = state.editingCollection.id;
-    try {
-      if (el.colBtnAiGenerateCover) {
-        el.colBtnAiGenerateCover.disabled = true;
-        el.colBtnAiGenerateCover.innerHTML = '<span class="spin">⏳</span> Generating AI Cover...';
-      }
-      showToast('✨ Generating AI cover via Gemini (this may take 5-10s)...', 'info');
-
-      const res = await fetch(`/api/collections/${encodeURIComponent(colId)}/cover`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'ai' })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        if (data.prompt) {
-          try {
-            await navigator.clipboard.writeText(data.prompt);
-            showToast(`${data.error} (Prompt copied to clipboard!)`, 'warning');
-          } catch (_) {
-            showToast(data.error, 'warning');
-          }
-        } else {
-          showToast(data.error || 'Failed to generate AI cover', 'warning');
-        }
-        return;
-      }
-      showToast('✨ AI Cover generated and applied!', 'success');
-      await loadCollectionsData();
-      state.editingCollection = state.collections.find(c => c.id === colId) || state.editingCollection;
-      if (el.colCoverModeSelect) el.colCoverModeSelect.value = 'ai';
-      updateCoverPreviewInModal();
-    } catch (err) {
-      showToast('AI Generation: ' + err.message, 'warning');
-    } finally {
-      if (el.colBtnAiGenerateCover) {
-        el.colBtnAiGenerateCover.disabled = false;
-        el.colBtnAiGenerateCover.innerHTML = '✨ Generate AI Cover';
-      }
-    }
   }
 
   async function copyCollectionAiPrompt() {
@@ -3873,7 +3991,6 @@
       });
     }
 
-    if (el.colBtnAiGenerateCover) el.colBtnAiGenerateCover.addEventListener('click', generateCollectionAiCover);
     if (el.colBtnCopyAiPrompt) el.colBtnCopyAiPrompt.addEventListener('click', copyCollectionAiPrompt);
 
     // Member search and add in collection edit modal
@@ -3934,10 +4051,25 @@
 
     if (el.colMembersList) {
       el.colMembersList.addEventListener('click', (e) => {
+        const coverBtn = e.target.closest('.member-pill-cover');
+        if (coverBtn) {
+          const id = coverBtn.getAttribute('data-id');
+          if (state.editingCoverItems.includes(id)) {
+            state.editingCoverItems = state.editingCoverItems.filter(x => x !== id);
+          } else if (state.editingCoverItems.length >= 4) {
+            showToast('A cover shows at most 4 wallpapers; unpin one first', 'info');
+            return;
+          } else {
+            state.editingCoverItems.push(id);
+          }
+          renderCollectionMembers();
+          return;
+        }
         const removeBtn = e.target.closest('.member-pill-remove');
         if (!removeBtn) return;
         const id = removeBtn.getAttribute('data-id');
         state.editingCollectionItems = state.editingCollectionItems.filter(x => x !== id);
+        state.editingCoverItems = state.editingCoverItems.filter(x => x !== id);
         renderCollectionMembers();
       });
     }
