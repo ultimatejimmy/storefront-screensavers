@@ -19210,5 +19210,25 @@
     "authorUrl": "https://openclipart.org/artist/shuvashish76",
     "wilson": 0,
     "downloads": 5
+  },
+  {
+    "id": "eden-phillpotts-quote",
+    "title": "Eden Phillpotts quote",
+    "author": "standardebooks",
+    "category": "Quotes",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/thumbnails/eden-phillpotts-quote.jpg",
+    "fullUrl": "https://raw.githubusercontent.com/ultimatejimmy/storefront-screensavers/main/images/eden-phillpotts-quote.jpg",
+    "tags": [
+      "quote",
+      "universe",
+      "magic",
+      "growth"
+    ],
+    "dateAdded": "2026-12-16"
   }
 ]
