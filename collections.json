@@ -193,15 +193,16 @@
     "priority": 50,
     "pinned": true,
     "from": null,
-    "until": "2027-01-02",
-    "featured": true,
-    "featuredUntil": "2027-01-02",
+    "until": null,
     "coverPicks": [
       "whisperingsea4-dark-celestial-constellations",
       "screensaver-96",
       "whisperingsea4-atmospheric-mist-valley",
       "outchy-the-grinch-grumpy-scowl"
-    ]
+    ],
+    "coverItems": [],
+    "featured": true,
+    "featuredUntil": "2027-01-02"
   },
   {
     "id": "classic-cartoons",
