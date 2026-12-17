@@ -43,7 +43,7 @@
     "coverHash": "2fcb52aeb982",
     "dateAdded": "2026-10-20",
     "updatedAt": "2026-12-16",
-    "priority": 0,
+    "priority": 10,
     "pinned": false,
     "from": null,
     "until": null,
@@ -52,7 +52,8 @@
       "whisperingsea4-forest-river-reflections",
       "whisperingsea4-geometric-lunar-cycles",
       "outchy-gothic-skull-ornamental-border"
-    ]
+    ],
+    "coverItems": []
   },
   {
     "id": "cats",
@@ -102,7 +103,7 @@
     "coverHash": "08b5f1192831",
     "dateAdded": "2026-10-28",
     "updatedAt": "2026-12-16",
-    "priority": 0,
+    "priority": 30,
     "pinned": false,
     "from": null,
     "until": null,
@@ -148,7 +149,7 @@
     "coverHash": "78b872d43d6a",
     "dateAdded": "2026-11-03",
     "updatedAt": "2026-12-16",
-    "priority": 0,
+    "priority": 20,
     "pinned": false,
     "from": null,
     "until": null,
@@ -188,8 +189,8 @@
     "coverLayout": "grid",
     "coverHash": "4e7844b0c8db",
     "dateAdded": "2026-12-08",
-    "updatedAt": "2026-12-14",
-    "priority": 0,
+    "updatedAt": "2026-12-16",
+    "priority": 50,
     "pinned": true,
     "from": null,
     "until": "2027-01-02",
@@ -266,7 +267,7 @@
     "coverHash": "51f5b4d4b90c",
     "dateAdded": "2026-12-16",
     "updatedAt": "2026-12-16",
-    "priority": 0,
+    "priority": 40,
     "pinned": false,
     "from": null,
     "until": null,
@@ -275,6 +276,7 @@
       "charlie-brown-snoopy",
       "outchy-reading-time-typography",
       "squiddy-reading-to-bob"
-    ]
+    ],
+    "coverItems": []
   }
 ]
