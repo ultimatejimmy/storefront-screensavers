@@ -590,3 +590,7 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Kaiman Dorohedoro motorcycle | Community | Anime, Art | Community Share | Community |
 | Ebisu dorohedoro shark mascot costume | Community | Anime, Art | Community Share | Community |
 | Nikaido dorohedoro | Community | Anime, Art | Community Share | Community |
+| Nikaido kaiman dorohedoro | Community | Anime, Art | Community Share | Community |
+| Ebisu dorohedoro door | Community | Anime, Art | Community Share | Community |
+| Dorohedoro sorcerer's world 2 | Community | Anime, Art | Community Share | Community |
+| Kaiman nikaido dorohedoro the hungry bug | Community | Anime, Art | Community Share | Community |
