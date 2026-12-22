@@ -74,26 +74,40 @@ def load_blocked_ids():
     return {str(i).strip() for i in (ids or []) if str(i).strip()}
 
 
-def image_dhash(path):
-    """64-bit difference hash of an image, as 16 hex digits (for duplicate checks).
+DHASH_GRID = 16  # 16x16 horizontal + 16x16 vertical gradients = 512 bits
+DHASH_MARGIN = 8  # a cell must be this much brighter (0-255) than its neighbour to count
+DHASH_HEX_LEN = DHASH_GRID * DHASH_GRID * 2 // 4
 
-    Area-averaged (BOX) down to 9x8 grayscale over white, so it matches the
+
+def image_dhash(path):
+    """512-bit difference hash of an image, as 128 hex digits (for duplicate checks).
+
+    Horizontal gradients on a 17x16 grid, then vertical gradients on a 16x17
+    grid, each area-averaged (BOX) from grayscale over white, so it matches the
     review page's browser version (submissions-worker/src/admin_page.js).
+    A bit is set only where the step in brightness is over DHASH_MARGIN: in flat
+    or dark areas, tiny decoder differences would otherwise flip bits at random.
+    The older 64-bit (9x8) hash called unrelated pictures twins whenever both
+    were a small shape on a plain background.
     """
     from PIL import Image
+    n = DHASH_GRID
     with Image.open(path) as im:
-        im.draft("RGB", (288, 256))  # fast JPEG decode at reduced size; no-op for PNG
         if im.mode in ("RGBA", "LA", "P"):
             rgba = im.convert("RGBA")
             bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
             im = Image.alpha_composite(bg, rgba)
-        gray = im.convert("L").resize((9, 8), Image.Resampling.BOX)
-    px = list(gray.getdata())
+        gray = im.convert("L")
+        h = gray.resize((n + 1, n), Image.Resampling.BOX).tobytes()
+        v = gray.resize((n, n + 1), Image.Resampling.BOX).tobytes()
     bits = 0
-    for row in range(8):
-        for col in range(8):
-            bits = (bits << 1) | (1 if px[row * 9 + col] > px[row * 9 + col + 1] else 0)
-    return f"{bits:016x}"
+    for row in range(n):
+        for col in range(n):
+            bits = (bits << 1) | (1 if h[row * (n + 1) + col] > h[row * (n + 1) + col + 1] + DHASH_MARGIN else 0)
+    for row in range(n):
+        for col in range(n):
+            bits = (bits << 1) | (1 if v[row * n + col] > v[(row + 1) * n + col] + DHASH_MARGIN else 0)
+    return f"{bits:0{DHASH_HEX_LEN}x}"
 
 
 def write_image_hashes(items):
@@ -113,7 +127,7 @@ def write_image_hashes(items):
         iid = item.get("id")
         if not iid:
             continue
-        if iid in known:
+        if len(known.get(iid) or "") == DHASH_HEX_LEN:  # older, shorter hashes are redone
             hashes[iid] = known[iid]
             continue
         for ext in ("jpg", "png", "jpeg", "webp"):

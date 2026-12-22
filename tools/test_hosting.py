@@ -164,10 +164,27 @@ class TestImageHashes(unittest.TestCase):
             a.resize((360, 480), Image.Resampling.LANCZOS).save(pa2, quality=80)
             b.save(pb)
             ha, ha2, hb = gc.image_dhash(pa), gc.image_dhash(pa2), gc.image_dhash(pb)
-            self.assertEqual(len(ha), 16)
+            self.assertEqual(len(ha), 128)
             distance = lambda x, y: bin(int(x, 16) ^ int(y, 16)).count("1")
-            self.assertLessEqual(distance(ha, ha2), 4)
-            self.assertGreater(distance(ha, hb), 10)
+            self.assertLessEqual(distance(ha, ha2), 20)
+            self.assertGreater(distance(ha, hb), 20)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_small_shapes_on_white_are_not_twins(self):
+        # Clipart on a plain background: the old 64-bit hash put these within its threshold
+        from PIL import Image, ImageDraw
+        tmp = tempfile.mkdtemp()
+        try:
+            a = Image.new("RGB", (600, 800), "white")
+            ImageDraw.Draw(a).ellipse([220, 450, 380, 650], fill="orange")
+            b = Image.new("RGB", (600, 800), "white")
+            ImageDraw.Draw(b).ellipse([230, 330, 370, 470], outline=(220, 170, 220), width=8)
+            pa, pb = os.path.join(tmp, "a.png"), os.path.join(tmp, "b.png")
+            a.save(pa)
+            b.save(pb)
+            distance = bin(int(gc.image_dhash(pa), 16) ^ int(gc.image_dhash(pb), 16)).count("1")
+            self.assertGreater(distance, 20)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
