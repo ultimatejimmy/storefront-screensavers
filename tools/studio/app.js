@@ -679,6 +679,15 @@
     }
   }
 
+  // Where an approved submission is on its way to the catalog
+  function publishStatus(it) {
+    const p = it.publish;
+    if (!p) return '';
+    if (p.state === 'published') return ` · live as ${escapeHtml(p.itemId || '')}`;
+    if (p.state === 'failed') return `<br><span style="color: var(--danger);">Not published: ${escapeHtml(p.error || '')}</span>${it.fileDeleted ? '' : ' <button type="button" class="btn btn-secondary btn-small" data-act="retry">Try again</button>'}`;
+    return `<br>${p.state === 'sent' ? 'Publishing now' : 'Goes out with the next batch (every 15 minutes)'}${p.error ? `. Last try: ${escapeHtml(p.error)}` : ''}`;
+  }
+
   function renderPendingSubmissions(status) {
     if (!pendingState.items.length) {
       el.pendingList.innerHTML = '<div class="pending-note">Nothing here.</div>';
@@ -691,7 +700,7 @@
       const when = new Date(it.createdAt).toLocaleString();
       const showImg = status === 'pending' || status === 'unverified' || (status === 'approved' && !it.fileDeleted);
       let outcome = '';
-      if (status === 'approved') outcome = `Approved ${new Date(it.decidedAt).toLocaleString()}${it.issueUrl ? ` · <a href="${escapeHtml(it.issueUrl)}" target="_blank" rel="noopener">GitHub issue</a>` : ''}`;
+      if (status === 'approved') outcome = `Approved ${new Date(it.decidedAt).toLocaleString()}${it.issueUrl ? ` · <a href="${escapeHtml(it.issueUrl)}" target="_blank" rel="noopener">GitHub issue</a>` : ''}${publishStatus(it)}`;
       if (status === 'rejected') outcome = `Rejected ${new Date(it.decidedAt).toLocaleString()}${it.reason ? `: ${escapeHtml(it.reason)}` : ''}`;
       if (status === 'unverified') outcome = 'Email not confirmed yet: you can still approve or reject it, but the submitter won\'t be emailed. Removed after 7 days.';
       return `
@@ -749,10 +758,16 @@
         if (act === 'save' || act === 'approve') {
           await pendingApi(`/api/pending/${id}/update`, { method: 'POST', body: JSON.stringify(fields) });
         }
+        if (act === 'retry') {
+          await pendingApi(`/api/pending/${id}/retry`, { method: 'POST', body: '{}' });
+          showToast('It goes out with the next batch.', 'success');
+          loadPendingSubmissions();
+          return;
+        }
         if (act === 'save') showToast('Saved', 'success');
         if (act === 'approve') {
           await pendingApi(`/api/pending/${id}/approve`, { method: 'POST', body: '{}' });
-          showToast(`Approved "${fields.title}". It goes live after the workflow merges it.`, 'success');
+          showToast(`Approved "${fields.title}". It goes live with the next batch, usually within half an hour.`, 'success');
           card.remove();
         }
         if (act === 'reject-confirm') {

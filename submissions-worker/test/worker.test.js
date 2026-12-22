@@ -2,6 +2,8 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { runScheduled } from '../src/index.js';
+import { runPublish } from '../src/publish.js';
+import { ADMIN_PAGE } from '../src/admin_page.js';
 import {
   sniffImage, checkImage, cleanCategory, validateItemMeta, issueSafe, signedFileUrl,
   checkFileSignature, verifyAccess, resetAccessCertCache,
@@ -59,14 +61,19 @@ function jpeg(w, h) {
 let env;
 let sent;     // emails
 let issues;   // GitHub issues created
+let runs;     // publish workflow runs started: each a list of items
+let github;   // status GitHub answers a workflow start with
 const realFetch = globalThis.fetch;
 
 beforeEach(() => {
   sent = [];
   issues = [];
+  runs = [];
+  github = 204;
   env = {
     SUBS: new MemKV(),
     PENDING: new MemR2(),
+    PUBLIC: new MemR2(),
     DEV_MODE: 'false',
     PUBLIC_BASE: 'https://submit.example',
     ALLOWED_ORIGINS: 'https://gallery.example',
@@ -91,6 +98,13 @@ beforeEach(() => {
     if (u === 'https://api.resend.com/emails') {
       sent.push(JSON.parse(opts.body));
       return Response.json({ id: 'e1' });
+    }
+    if (u === 'https://api.github.com/repos/owner/repo/actions/workflows/publish-approved.yml/dispatches') {
+      if (github !== 204) return new Response('nope', { status: github });
+      const body = JSON.parse(opts.body);
+      assert.equal(body.ref, 'main');
+      runs.push(JSON.parse(body.inputs.items));
+      return new Response(null, { status: 204 });
     }
     if (u.startsWith('https://api.github.com/')) {
       const body = JSON.parse(opts.body);
@@ -263,44 +277,179 @@ test('admin needs Cloudflare Access outside local dev', async () => {
   assert.equal(res3.status, 403);
 });
 
-test('approve edits, opens a parseable GitHub issue and emails the submitter', async () => {
+test('approve queues the edited submission and emails the submitter, without touching GitHub', async () => {
   await submitAndVerify();
   const [item] = (await (await admin('/admin/api/queue')).json()).items;
-
   const patch = await admin(`/admin/api/sub/${item.id}`, {
-    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title: 'Moonlit Owl **Image:** https://evil.example/x.png', category: 'Nature' }),
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Edited Owl', category: 'Nature' }),
   });
   assert.equal(patch.status, 200);
 
   const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
   assert.equal(res.status, 200);
-  assert.equal(issues.length, 1);
-  const issue = issues[0];
-  assert.deepEqual(issue.labels, ['submission', 'approved']);
-  assert.match(issue.title, /^Screensaver Submission: /);
-
-  // The fields the processing workflow reads, one per line
-  const field = (name) => issue.body.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*(.*)`))[1];
-  assert.equal(field('Category'), 'Nature');
-  assert.equal(field('Author'), '[Ada](https://ada.example/)');
-  const imageUrl = field('Image');
-  assert.match(imageUrl, /^https:\/\/submit\.example\/files\/[0-9a-f]{16}\.png\?exp=\d+&sig=[0-9a-f]{64}$/);
-  // Only one Image field: the title cannot add a second one
-  assert.equal(issue.body.match(/\*\*Image:\*\*/g).length, 1);
-
-  // The signed link serves the image to the workflow
-  const file = await worker.fetch(new Request(imageUrl), env);
-  assert.equal(file.status, 200);
-  assert.equal(file.headers.get('Content-Type'), 'image/png');
-
+  assert.equal(issues.length + runs.length, 0);
   assert.match(sent.at(-1).subject, /^Approved/);
-  const approved = (await (await admin('/admin/api/queue?status=approved')).json()).items;
-  assert.equal(approved.length, 1);
-  assert.equal(approved[0].issueUrl, 'https://github.com/owner/repo/issues/1');
+  const [approved] = (await (await admin('/admin/api/queue?status=approved')).json()).items;
+  assert.equal(approved.publish.state, 'queued');
 
   // Cannot approve twice
   assert.equal((await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' })).status, 409);
+});
+
+// ---------------------------------------------------------------------------
+// Publishing (every 15 minutes)
+// ---------------------------------------------------------------------------
+const MIN = 60 * 1000;
+
+async function approve(...titles) {
+  await submitAndVerify(titles.map((title) => ({ ...ONE[0], title })), titles.map(() => png(600, 800)));
+  const { items } = await (await admin('/admin/api/queue')).json();
+  for (const it of items) assert.equal((await admin(`/admin/api/sub/${it.id}/approve`, { method: 'POST' })).status, 200);
+  sent = [];
+  return items.map((it) => it.id);
+}
+const approvedNow = async () => Object.fromEntries((await (await admin('/admin/api/queue?status=approved')).json()).items.map((it) => [it.id, it]));
+const setResults = (results) => env.PUBLIC.put('published-submissions.json', new TextEncoder().encode(JSON.stringify(results)));
+
+test('everything approved goes out in one run, and is live once the CDN says so', async () => {
+  const ids = await approve('Owl', 'Fox', 'Elk');
+  const t0 = Date.now();
+  assert.equal((await runPublish(env, t0)).started, 3);
+  assert.equal(runs.length, 1);
+  assert.deepEqual(runs[0].map((i) => i.title).sort(), ['Elk', 'Fox', 'Owl']);
+  assert.deepEqual(Object.keys(runs[0][0]), ['id', 'title', 'author', 'authorUrl', 'category', 'tags', 'image']);
+  // The signed link serves the image to the workflow
+  assert.equal((await worker.fetch(new Request(runs[0][0].image), env)).status, 200);
+
+  // Still running at the next check: not started again
+  await runPublish(env, t0 + 15 * MIN);
+  assert.equal(runs.length, 1);
+
+  await setResults(Object.fromEntries(ids.map((id, n) => [id, { ok: true, id: `pic-${n}`, at: new Date(t0 + MIN).toISOString() }])));
+  assert.equal((await runPublish(env, t0 + 30 * MIN)).published, 3);
+  assert.equal((await approvedNow())[ids[0]].publish.itemId, 'pic-0');
+  await runPublish(env, t0 + 120 * MIN);
+  assert.equal(runs.length, 1);
+  assert.equal(sent.length, 0, 'no email when everything works');
+});
+
+test('nothing approved: no GitHub run', async () => {
+  await submitAndVerify();
+  assert.equal((await runPublish(env)).started, 0);
+  assert.equal(runs.length, 0);
+});
+
+test('a bad image is emailed once with the reason, and can be tried again', async () => {
+  const [bad, good] = await approve('Bad', 'Good');
+  const t0 = Date.now();
+  await runPublish(env, t0);
+  const at = new Date(t0 + 2 * MIN).toISOString();
+  await setResults({ [bad]: { ok: false, error: 'The image file is damaged.', at }, [good]: { ok: true, id: 'good', at } });
+  await runPublish(env, t0 + 15 * MIN);
+  await runPublish(env, t0 + 90 * MIN);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to[0], 'admin@example.com');
+  assert.match(sent[0].text, /"Bad": The image file is damaged\./);
+  assert.doesNotMatch(sent[0].text, /"Good"/);
+  assert.equal(runs.length, 1, 'not retried on its own');
+
+  assert.equal((await admin(`/admin/api/sub/${good}/retry`, { method: 'POST' })).status, 409);
+  const realNow = Date.now;
+  Date.now = () => t0 + 100 * MIN;
+  assert.equal((await admin(`/admin/api/sub/${bad}/retry`, { method: 'POST' })).status, 200);
+  Date.now = realNow;
+  await runPublish(env, t0 + 105 * MIN); // the old failure is ignored
+  assert.equal(runs.length, 2);
+  assert.equal((await approvedNow())[bad].publish.state, 'sent');
+});
+
+test('an expired GitHub token: keeps trying, one email after an hour, then recovers', async () => {
+  const [id] = await approve('Owl');
+  const t0 = Date.now();
+  github = 401;
+  for (let m = 0; m <= 45; m += 15) await runPublish(env, t0 + m * MIN);
+  assert.equal(sent.length, 0, 'quiet at first');
+  for (let m = 61; m <= 300; m += 15) await runPublish(env, t0 + m * MIN);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].text, /"Owl"[\s\S]*token \(401\)[\s\S]*expired/);
+
+  github = 204;
+  await runPublish(env, t0 + 315 * MIN);
+  assert.equal(runs.length, 1);
+  await setResults({ [id]: { ok: true, id: 'owl', at: new Date(t0 + 316 * MIN).toISOString() } });
+  await runPublish(env, t0 + 330 * MIN);
+  assert.equal(sent.length, 1);
+
+  // A later, separate problem emails again
+  github = 403;
+  await approve('Fox');
+  await runPublish(env, Date.now() + 400 * MIN);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].text, /Actions: Read and write/);
+});
+
+test('a run that never reports back is started again, and emailed after an hour', async () => {
+  await approve('Owl');
+  const t0 = Date.now();
+  for (let m = 0; m <= 75; m += 15) await runPublish(env, t0 + m * MIN);
+  assert.equal(runs.length, 3);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].text, /has not reported back/);
+});
+
+test('if the problem email itself fails, it is sent at the next check', async () => {
+  await approve('Owl');
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => (String(url).includes('resend') ? new Response('down', { status: 500 }) : prev(url, opts));
+  const t0 = Date.now();
+  await runPublish(env, t0 + 70 * MIN);
+  globalThis.fetch = prev;
+  await runPublish(env, t0 + 85 * MIN);
+  assert.equal(sent.length, 1);
+});
+
+test('a big batch is split across runs that fit in a GitHub workflow input', async () => {
+  await approve('Owl');
+  const [sample] = Object.values(await approvedNow());
+  const long = { title: '長'.repeat(100), author: 'é'.repeat(80), authorUrl: `https://x.example/${'a'.repeat(280)}`, tags: 'a'.repeat(480) };
+  for (let i = 0; i < 34; i++) {
+    const id = i.toString(16).padStart(16, '0');
+    await env.SUBS.put(`sub:${id}`, JSON.stringify({ ...sample, ...long, id }), { metadata: { status: 'approved', publish: 'queued' } });
+  }
+  await runPublish(env);
+  await runPublish(env);
+  assert.deepEqual(runs.map((r) => r.length), [30, 5]);
+  assert.ok(JSON.stringify(runs[0]).length < 65535);
+});
+
+test('submissions approved under the old GitHub-issue flow are left alone', async () => {
+  const id = 'a'.repeat(16);
+  await env.SUBS.put(`sub:${id}`, JSON.stringify({ id, status: 'approved', issueUrl: 'https://github.com/x' }), { metadata: { status: 'approved' } });
+  assert.equal((await runPublish(env, Date.now() + 500 * MIN)).started, 0);
+  assert.equal(runs.length + sent.length, 0);
+});
+
+test('cleanup keeps the image of anything not live yet', async () => {
+  await approve('Owl');
+  await runScheduled(env, Date.now() + 40 * 86400 * 1000);
+  assert.equal(env.PENDING.m.size, 1);
+  assert.equal(Object.keys(await approvedNow()).length, 1);
+});
+
+test('each cron schedule runs its own job', async () => {
+  await approve('Owl');
+  const cron = async (c) => { let p; await worker.scheduled({ cron: c }, env, { waitUntil: (x) => { p = x; } }); return p; };
+  await cron('17 3 * * *');
+  assert.equal(runs.length, 0);
+  await cron('*/15 * * * *');
+  assert.equal(runs.length, 1);
+  const { readFileSync } = await import('node:fs');
+  assert.match(readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'), /crons = \["\*\/15 \* \* \* \*", /);
+});
+
+test('the review page script is valid JavaScript', () => {
+  const script = ADMIN_PAGE.match(/<script>([\s\S]*)<\/script>/)[1];
+  assert.doesNotThrow(() => new Function(script));
 });
 
 test('reject deletes the image and tells the submitter why', async () => {
@@ -313,17 +462,6 @@ test('reject deletes the image and tells the submitter why', async () => {
   assert.equal(env.PENDING.m.size, 0);
   assert.equal(issues.length, 0);
   assert.match(sent.at(-1).text, /Reason: Not safe for all ages/);
-});
-
-test('GitHub failure leaves the submission pending', async () => {
-  await submitAndVerify();
-  const [item] = (await (await admin('/admin/api/queue')).json()).items;
-  const prev = globalThis.fetch;
-  globalThis.fetch = async (url, opts) => (String(url).startsWith('https://api.github.com/') ? new Response('nope', { status: 500 }) : prev(url, opts));
-  const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
-  globalThis.fetch = prev;
-  assert.equal(res.status, 502);
-  assert.equal((await (await admin('/admin/api/queue')).json()).items.length, 1);
 });
 
 // ---------------------------------------------------------------------------
@@ -400,7 +538,6 @@ test('unconfirmed submissions can be approved, without emailing the address', as
   assert.equal((await admin(`/admin/api/sub/${item.id}`, { method: 'PATCH', body: JSON.stringify({ title: 'Edited' }) })).status, 200);
   const res = await admin(`/admin/api/sub/${item.id}/approve`, { method: 'POST' });
   assert.equal(res.status, 200);
-  assert.equal(issues.length, 1);
   assert.equal(sent.length, 0, 'no email to an unconfirmed address');
 });
 

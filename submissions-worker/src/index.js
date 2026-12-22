@@ -1,23 +1,24 @@
 // Storefront submissions Worker
 //
 // Public:   POST /api/submit, GET /verify, GET /api/config, GET /api/health
-// GitHub:   GET  /files/<id>.<ext>?exp&sig   (signed, for the processing workflow)
+// GitHub:   GET  /files/<id>.<ext>?exp&sig   (signed, for the publish workflow)
 // Admin:    /admin and /admin/api/*          (behind Cloudflare Access)
-// Cron:     cleanup and the weekly digest
+// Cron:     every 15 minutes: publish what was approved (publish.js)
+//           daily: cleanup and the weekly digest
 //
-// Nothing is public until a maintainer approves it. Approving opens a GitHub
-// issue in the format the existing "Process Wallpaper Submission" workflow
-// reads, labelled "approved" so the resulting PR merges on its own.
+// Nothing is public until a maintainer approves it. Approving queues it; the
+// next 15-minute check publishes everything approved since the last one together.
 
 import {
   MAX_FILES, MAX_BYTES, LIMIT_PER_EMAIL_PER_DAY, LIMIT_PER_IP_PER_DAY, VERIFY_TTL_SECONDS,
   FILE_LINK_TTL_SECONDS, KEEP_DECIDED_DAYS, KEEP_UNCONFIRMED_DAYS, CATEGORIES,
-  json, html, escapeHtml, isDevMode, randomId, sha256Hex, cleanText, issueSafe, issueSafeUrl, validEmail,
-  validateItemMeta, checkImage, verifyTurnstile, takeQuota, signedFileUrl, checkFileSignature,
+  json, html, escapeHtml, isDevMode, randomId, sha256Hex, cleanText, issueSafe, validEmail,
+  validateItemMeta, checkImage, verifyTurnstile, takeQuota, checkFileSignature,
   verifyAccess, sendEmail, getSub, putSub, listSubs, publicView, cleanUrl, cleanCategory, cleanTags,
   makeTrustToken, checkTrustToken, missingSettings,
 } from './lib.js';
 import { ADMIN_PAGE } from './admin_page.js';
+import { PUBLISH_CRON, isWaiting, queueForPublishing, runPublish } from './publish.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -258,47 +259,6 @@ async function handleFile(request, env, name) {
 // Admin
 // ---------------------------------------------------------------------------
 
-function issueBody(sub, imageUrl) {
-  const author = sub.authorUrl
-    ? `[${issueSafe(sub.author).replace(/[[\]]/g, '')}](${issueSafeUrl(sub.authorUrl)})`
-    : issueSafe(sub.author);
-  const lines = [
-    '### Screensaver Submission',
-    '',
-    `**Title:** ${issueSafe(sub.title)}`,
-    `**Author:** ${author}`,
-    `**Category:** ${sub.category}`,
-    `**Filename:** ${sub.id}.${sub.ext}`,
-  ];
-  if (sub.tags) lines.push(`**Tags:** ${issueSafe(sub.tags)}`);
-  lines.push(`**Image:** ${imageUrl}`, '', '### Image Preview', `![${issueSafe(sub.title).replace(/[[\]]/g, '')}](${imageUrl})`, '');
-  lines.push(`**Specs:** ${sub.width} × ${sub.height} px · ${Math.round(sub.size / 1024)} KB`);
-  lines.push('', '---', `*Approved by a maintainer in the Storefront submissions queue (submission ${sub.id}).*`);
-  return lines.join('\n');
-}
-
-async function createIssue(env, sub) {
-  if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set for this Worker');
-  const imageUrl = await signedFileUrl(env, sub.id, sub.ext);
-  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'Storefront-Submissions-Worker',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      title: `Screensaver Submission: ${sub.title}`,
-      body: issueBody(sub, imageUrl),
-      labels: ['submission', 'approved'],
-    }),
-  });
-  if (!res.ok) throw new Error(`GitHub returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
-  return data.html_url;
-}
-
 // ---------------------------------------------------------------------------
 // Takedowns: delete a published screensaver's files from the CDN right away,
 // then open a "takedown" issue; the Process Takedown workflow adds the ID to
@@ -455,7 +415,7 @@ async function handleAdminApi(request, env, path, who) {
     return new Response(obj.body, { headers: { 'Content-Type': sub.contentType, 'Cache-Control': 'private, max-age=300' } });
   }
 
-  m = /^\/admin\/api\/sub\/([0-9a-f]{16})(?:\/(approve|reject))?$/.exec(path);
+  m = /^\/admin\/api\/sub\/([0-9a-f]{16})(?:\/(approve|reject|retry))?$/.exec(path);
   if (!m) return json({ ok: false, error: 'not found' }, 404);
   const [, id, action] = m;
   const sub = await getSub(env, id);
@@ -489,16 +449,10 @@ async function handleAdminApi(request, env, path, who) {
 
   if (action === 'approve' && method === 'POST') {
     if (!reviewable) return json({ ok: false, error: `Already ${sub.status}` }, 409);
-    let issueUrl;
-    try {
-      issueUrl = await createIssue(env, sub);
-    } catch (e) {
-      return json({ ok: false, error: `Could not open the GitHub issue: ${e.message}` }, 502);
-    }
     sub.status = 'approved';
     sub.decidedAt = Date.now();
     sub.decidedBy = who;
-    sub.issueUrl = issueUrl;
+    queueForPublishing(sub);
     await putSub(env, sub);
     if (canEmail) await sendEmail(env, {
       to: sub.email,
@@ -512,6 +466,15 @@ async function handleAdminApi(request, env, path, who) {
         'Thank you for sharing it!',
       ].join('\n'),
     });
+    return json({ ok: true, item: publicView(sub) });
+  }
+
+  // An approved image that could not be published: put it back in the queue.
+  if (action === 'retry' && method === 'POST') {
+    if (sub.publish?.state !== 'failed') return json({ ok: false, error: 'Only a screensaver that failed to publish can be tried again' }, 409);
+    if (sub.fileDeleted) return json({ ok: false, error: 'The image file was already deleted. It has to be submitted again.' }, 409);
+    queueForPublishing(sub);
+    await putSub(env, sub);
     return json({ ok: true, item: publicView(sub) });
   }
 
@@ -564,7 +527,8 @@ export async function runScheduled(env, now = Date.now()) {
     }
     if (sub.status === 'pending') pending++;
     if (sub.status === 'unverified') unconfirmed++;
-    // The workflow's signed link expires after FILE_LINK_TTL_SECONDS; the file is not needed after that.
+    if (isWaiting(sub)) continue; // approved but not live yet: keep the image until it is
+    // Kept for a while after the decision, in case a failed image is tried again.
     if (sub.status === 'approved' && decidedAge > FILE_LINK_TTL_SECONDS * 1000 && !sub.fileDeleted) {
       await env.PENDING.delete(sub.fileKey);
       sub.fileDeleted = true;
@@ -631,6 +595,6 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runScheduled(env));
+    ctx.waitUntil(event.cron === PUBLISH_CRON ? runPublish(env) : runScheduled(env));
   },
 };

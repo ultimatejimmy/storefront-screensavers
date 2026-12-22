@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Process Wallpaper Submission", "Auto-Rebase Submission PRs", "Nightly Catalog Rebuild", "Process Takedown"]
+    workflows: ["Publish Approved Screensavers", "Nightly Catalog Rebuild", "Process Takedown"]
     types: [completed]
   workflow_dispatch:
 

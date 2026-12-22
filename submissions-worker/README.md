@@ -6,11 +6,24 @@ A Cloudflare Worker that takes screensaver submissions without a GitHub account:
 2. The submitter gets a confirmation link by email. Unconfirmed submissions are deleted after 24 hours.
 3. Confirmed submissions wait in a **private** R2 bucket. Nothing is public yet.
 4. You review them at `https://storefront-submit.jimmypautz.com/admin` (phone-friendly, behind Cloudflare Access) or in Catalog Studio's **Pending** tab.
-5. **Approve** opens a GitHub issue in the format the existing *Process Wallpaper Submission* workflow reads, labelled `approved`. The workflow builds the PR, and *Auto-Rebase Submission PRs* merges it. The submitter gets an "approved" email.
+5. **Approve** puts it in the publishing queue and emails the submitter. Every 15 minutes, everything approved is published together (see [Publishing](#publishing)).
    **Reject** deletes the image and emails the reason.
 6. Records, including email addresses, are deleted 30 days after a decision. On Mondays a digest email lists anything waiting.
 
 If the Worker can't be reached, the gallery form falls back to the old GitHub-issue route on its own.
+
+## Publishing
+
+Every 15 minutes the Worker (`src/publish.js`) checks for approved submissions. If there are any:
+1. It starts one run of the *Publish Approved Screensavers* workflow, which adds them all, rebuilds the catalog once and makes one commit (`tools/publish_approved.py`). No issues or pull requests are involved.
+2. *Publish to R2* and *Deploy Gallery Site* run once after it.
+3. The workflow records each result in `published-submissions.json`. The Worker reads that file from the CDN bucket, so a screensaver only counts as published once it is live.
+
+The review page's **Approved** tab shows where each one is. `ADMIN_EMAIL` gets an email when:
+- **An image can't be published** (damaged, for example): one email with the reason. The rest of the batch still goes out. **Try again** in the Approved tab puts it back in the queue.
+- **Something is still not live an hour after approval** (expired GitHub token, an outage): one email with the reason. It keeps trying on its own: every 15 minutes if the workflow couldn't be started, every 30 if it started but didn't report back.
+
+`ADMIN_NOTIFY = "off"` turns these emails off too.
 
 ## Local testing (no Cloudflare account needed)
 
@@ -76,11 +89,11 @@ Run these in `submissions-worker/` after `npm install`:
    1. In Brevo, allow the sender in `MAIL_FROM` (`storefront@jimmypautz.com`): **Senders, Domains & Dedicated IPs → Domains** → authenticate `jimmypautz.com` (add its DNS records in Cloudflare, proxy off), or change `MAIL_FROM` to a sender already verified there.
    2. **SMTP & API → API Keys → Generate a new API key**, then run `npx wrangler secret put BREVO_API_KEY`.
    3. If Brevo's **Authorised IPs** protection is on (Security settings), API calls from Cloudflare's changing addresses get blocked; deactivate IP blocking for this to work.
-5. **GitHub token**: github.com → Settings → Developer settings → Fine-grained tokens. Create one limited to `ultimatejimmy/storefront-screensavers` with **Issues: Read and write** and nothing else. Run `npx wrangler secret put GITHUB_TOKEN`. Note the expiry date in your calendar: when it expires, Approve shows a clear error.
+5. **GitHub token**: github.com → Settings → Developer settings → Fine-grained tokens. Create one limited to `ultimatejimmy/storefront-screensavers` with **Actions: Read and write** (starts the publish workflow) and **Issues: Read and write** (takedowns), and nothing else. Run `npx wrangler secret put GITHUB_TOKEN`. Note the expiry date in your calendar: when it expires, nothing is lost: approved screensavers wait, and you get an email after an hour.
 6. Two random secrets. Run `openssl rand -hex 32` twice and paste each:
    - `npx wrangler secret put FILE_SIGNING_SECRET`
    - `npx wrangler secret put EMAIL_HASH_SALT`
-7. `npx wrangler secret put ADMIN_EMAIL`: where the Monday digest goes.
+7. `npx wrangler secret put ADMIN_EMAIL`: where the Monday digest and publishing problems go.
 8. **Access** (Zero Trust → Access → Applications → Self-hosted):
    1. Domain `storefront-submit.jimmypautz.com`, path `admin*`.
    2. Policy: *Allow*, Include → Emails → your address.
@@ -97,14 +110,13 @@ Run these in `submissions-worker/` after `npm install`:
       setx CF_ACCESS_CLIENT_SECRET "<client secret>"
       ```
    4. Restart Studio.
-10. In GitHub → storefront-screensavers → Issues → Labels, make sure the labels `submission` and `approved` exist.
-11. `npx wrangler deploy`
-12. Check:
+10. `npx wrangler deploy`
+11. Check:
     - `https://storefront-submit.jimmypautz.com/api/health` returns `{"ok":true}`.
     - The gallery's Submit tab shows the email field.
     - A test submission emails you a link.
     - It appears at `/admin` and in Studio's Pending tab.
-    - Approving it opens an issue, the PR merges, and the screensaver appears in the catalog.
+    - After approving it, the Approved tab says "Live as ..." within about half an hour, and the screensaver appears in the catalog.
 
 ### 7. Plugin release (storefront.koplugin, branch `storefront-cdn-mirrors`)
 Release this only after step 4, so devices find the CDN serving.
@@ -135,6 +147,7 @@ If the GitHub step fails (for example, an expired token), the review page says s
 | File | What it is |
 |---|---|
 | `src/index.js` | Routes: submit, verify, signed file links, admin API, cron |
+| `src/publish.js` | The 15-minute check: starts the publish workflow, reads results, emails problems |
 | `src/lib.js` | Validation, image sniffing, Turnstile, Access token checks, email, storage |
 | `src/admin_page.js` | The `/admin` review page |
 | `wrangler.toml` | Production config (no secrets) |

@@ -1145,8 +1145,8 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
         return False
 
     def handle_pending_post(self, path, payload):
-        """Pending tab: edit, approve or reject. Returns True if handled."""
-        m = re.match(r'^/api/pending/([0-9a-f]{16})/(update|approve|reject)$', path)
+        """Pending tab: edit, approve, reject or try publishing again. Returns True if handled."""
+        m = re.match(r'^/api/pending/([0-9a-f]{16})/(update|approve|reject|retry)$', path)
         if not m:
             return False
         # A custom header that browsers only send from this page (blocks cross-site form posts).
@@ -1157,8 +1157,8 @@ class CatalogStudioHandler(SimpleHTTPRequestHandler):
         if action == 'update':
             fields = {k: payload[k] for k in ('title', 'author', 'authorUrl', 'category', 'tags') if k in payload}
             self.proxy_submit_json('PATCH', f'/admin/api/sub/{sub_id}', fields)
-        elif action == 'approve':
-            self.proxy_submit_json('POST', f'/admin/api/sub/{sub_id}/approve', {})
+        elif action in ('approve', 'retry'):
+            self.proxy_submit_json('POST', f'/admin/api/sub/{sub_id}/{action}', {})
         else:
             self.proxy_submit_json('POST', f'/admin/api/sub/{sub_id}/reject', {"reason": str(payload.get('reason') or '')[:300]})
         return True

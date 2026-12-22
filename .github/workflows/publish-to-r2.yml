@@ -15,7 +15,7 @@ on:
       - 'images/**'
       - '*.json'
   workflow_run:
-    workflows: ["Process Wallpaper Submission", "Auto-Rebase Submission PRs", "Nightly Catalog Rebuild", "Generate Screensaver Thumbnails", "Process Takedown"]
+    workflows: ["Publish Approved Screensavers", "Nightly Catalog Rebuild", "Generate Screensaver Thumbnails", "Process Takedown"]
     types: [completed]
   schedule:
     - cron: '30 5 * * *'

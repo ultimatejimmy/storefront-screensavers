@@ -1,5 +1,9 @@
 name: Auto-Rebase Submission PRs
 
+# Keeps PRs from screensavers submitted directly as GitHub issues mergeable; you
+# merge those yourself. Screensavers approved on the review page don't use PRs:
+# see publish-approved.yml.
+
 on:
   push:
     branches:
@@ -7,11 +11,9 @@ on:
   pull_request_target:
     types: [opened, reopened]
   workflow_run:
-    workflows: ["Process Wallpaper Submission", "Nightly Catalog Rebuild"]
+    workflows: ["Publish Approved Screensavers", "Nightly Catalog Rebuild"]
     types:
       - completed
-  schedule:
-    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -153,23 +155,4 @@ jobs:
 
           print("All open submission PRs evaluated.")
 
-          # Merge PRs for submissions approved in the Storefront review queue.
-          # Only bot-made submission branches carrying the "approved" label (set by
-          # the processing workflow for owner-opened, approved issues) qualify.
-          for pr in open_prs:
-              branch = pr.get('head', {}).get('ref', '')
-              labels = {l.get('name') for l in pr.get('labels', [])}
-              author = (pr.get('user') or {}).get('login', '')
-              if not branch.startswith('submission-') or 'approved' not in labels or author != 'github-actions[bot]':
-                  continue
-              pr_num = pr.get('number')
-              # Name the commit after the PR, not the branch's last commit (which can
-              # carry "[skip ci]" from the auto-rebase and would stop push workflows).
-              subject = (pr.get('title') or f'Screensaver submission #{pr_num}').replace('"', "'")
-              res = subprocess.run(['gh', 'pr', 'merge', str(pr_num), '--squash', '--delete-branch',
-                                    '--subject', f'{subject} (#{pr_num})'], text=True, capture_output=True)
-              if res.returncode == 0:
-                  print(f"Merged approved submission PR #{pr_num}")
-              else:
-                  print(f"Could not merge approved PR #{pr_num} yet (will retry next run): {res.stderr.strip()}")
           EOF

@@ -94,38 +94,72 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
     return data;
   }
 
-  // 64-bit difference hash, same as tools/generate_catalogs.py image_dhash
-  // Area average down to 9x8 so it matches PIL's BOX resize.
-  function dhash(img) {
-    const W = 9 * 32, H = 8 * 32;
+  // 512-bit difference hash, same as tools/generate_catalogs.py image_dhash:
+  // horizontal gradients on a 17x16 grid, then vertical on 16x17, each an area
+  // average (matches PIL's BOX resize). A bit is set only where a cell is over
+  // MARGIN brighter than its neighbour, so flat or dark areas don't flip bits
+  // on small decoder differences. Kept as 16 32-bit words.
+  // A match needs at most MAX_DIFF differing bits, and no more than MAX_RATIO of
+  // the set bits of the plainer image: near-blank images match each other easily.
+  const GRID = 16, HEX_LEN = GRID * GRID * 2 / 4, MARGIN = 8, MAX_DIFF = 20, MAX_RATIO = 0.4;
+  function lumaGrid(img, cols, rows) {
+    const S = 32, W = cols * S, H = rows * S;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d', { willReadFrequently: true });
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
     x.imageSmoothingQuality = 'high';
     x.drawImage(img, 0, 0, W, H);
     const big = x.getImageData(0, 0, W, H).data;
-    const d = new Float64Array(9 * 8 * 4);
+    const g = new Float64Array(cols * rows);
     for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
-      const s = (y * W + xx) * 4, t = ((y >> 5) * 9 + (xx >> 5)) * 4;
-      d[t] += big[s]; d[t + 1] += big[s + 1]; d[t + 2] += big[s + 2];
+      const s = (y * W + xx) * 4;
+      g[((y / S) | 0) * cols + ((xx / S) | 0)] += 0.299 * big[s] + 0.587 * big[s + 1] + 0.114 * big[s + 2];
     }
-    const L = (i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    let bits = 0n;
-    for (let r = 0; r < 8; r++) for (let col = 0; col < 8; col++) {
-      const i = (r * 9 + col) * 4;
-      bits = (bits << 1n) | (L(i) > L(i + 4) ? 1n : 0n);
-    }
-    return bits;
+    for (let i = 0; i < g.length; i++) g[i] = Math.round(g[i] / (S * S));
+    return g;
   }
+  function dhash(img) {
+    const out = new Uint32Array(HEX_LEN / 8);
+    let k = 0;
+    const push = (bit) => { if (bit) out[k >> 5] |= (1 << (31 - (k & 31))) >>> 0; k++; };
+    const h = lumaGrid(img, GRID + 1, GRID);
+    for (let r = 0; r < GRID; r++) for (let col = 0; col < GRID; col++) push(h[r * (GRID + 1) + col] > h[r * (GRID + 1) + col + 1] + MARGIN);
+    const v = lumaGrid(img, GRID, GRID + 1);
+    for (let r = 0; r < GRID; r++) for (let col = 0; col < GRID; col++) push(v[r * GRID + col] > v[(r + 1) * GRID + col] + MARGIN);
+    return out;
+  }
+  function words(hex) {
+    const out = new Uint32Array(HEX_LEN / 8);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 8, i * 8 + 8), 16);
+    return out;
+  }
+  function popcount(v) { v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; }
+  const ones = (w) => w.reduce((n, x) => n + popcount(x), 0);
+  let hashWords = null;
   function closest(bits) {
     if (!hashes) return null;
+    // Skip hashes in an older, shorter format until the catalog's hashes are regenerated
+    if (!hashWords) hashWords = Object.entries(hashes).filter(([, hex]) => typeof hex === 'string' && hex.length === HEX_LEN).map(([id, hex]) => { const w = words(hex); return [id, w, ones(w)]; });
+    const mine = ones(bits);
     let best = null;
-    for (const [id, hex] of Object.entries(hashes)) {
-      let v = bits ^ BigInt('0x' + hex), n = 0;
-      while (v) { n += Number(v & 1n); v >>= 1n; }
-      if (!best || n < best.n) best = { id, n };
+    for (const [id, w, theirs] of hashWords) {
+      const limit = Math.min(MAX_DIFF, MAX_RATIO * Math.min(mine, theirs));
+      let n = 0;
+      for (let i = 0; i < w.length && n <= limit; i++) n += popcount(bits[i] ^ w[i]);
+      if (n <= limit && (!best || n < best.n)) best = { id, n };
     }
-    return best && best.n <= 10 ? best : null;
+    return best;
+  }
+
+  // Where an approved submission is on its way to the catalog
+  function publishStatus(it) {
+    const p = it.publish;
+    if (!p) return '';
+    if (p.state === 'published') return ' · <span>Live as ' + esc(p.itemId) + '</span>';
+    if (p.state === 'failed') return '<div style="color:var(--bad)">Not published: ' + esc(p.error) + '</div>' +
+      (it.fileDeleted ? '' : '<div class="actions"><button class="retry">Try again</button></div>');
+    const text = p.state === 'sent' ? 'Publishing now' : 'Goes out with the next batch (every 15 minutes)';
+    return '<div style="color:var(--warn)">' + text + (p.error ? '. Last try: ' + esc(p.error) : '') + '</div>';
   }
 
   function card(it) {
@@ -134,7 +168,7 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
     const catBoxes = categories.map((c) => '<label><input type="checkbox" value="' + esc(c) + '"' + (cats.includes(c) ? ' checked' : '') + (editable ? '' : ' disabled') + '>' + esc(c) + '</label>').join('');
     const ro = editable ? '' : ' readonly';
     let tail = '';
-    if (status === 'approved') tail = '<div class="status" style="color:var(--ok)">Approved ' + esc(when(it.decidedAt)) + (it.issueUrl ? ' · <a href="' + esc(it.issueUrl) + '" target="_blank" rel="noopener">GitHub issue</a>' : '') + '</div>';
+    if (status === 'approved') tail = '<div class="status" style="color:var(--ok)">Approved ' + esc(when(it.decidedAt)) + (it.issueUrl ? ' · <a href="' + esc(it.issueUrl) + '" target="_blank" rel="noopener">GitHub issue</a>' : '') + publishStatus(it) + '</div>';
     if (status === 'rejected') tail = '<div class="status" style="color:var(--bad)">Rejected ' + esc(when(it.decidedAt)) + (it.reason ? ': ' + esc(it.reason) : '') + '</div>';
     if (status === 'unverified') tail = '<div class="status" style="color:var(--warn)">Email not confirmed yet. You can still approve or reject it, but the submitter will not be emailed. Removed automatically after 7 days.</div>';
     const reasonHint = status === 'unverified' ? 'Reason, for your records (unconfirmed submitters are not emailed)' : 'Reason, emailed to the submitter (optional)';
@@ -283,10 +317,14 @@ export const ADMIN_PAGE = `<!DOCTYPE html>
       if (btn.classList.contains('save') || btn.classList.contains('approve')) {
         await api('/admin/api/sub/' + id, { method: 'PATCH', body: JSON.stringify(fields(el)) });
       }
+      if (btn.classList.contains('retry')) {
+        await api('/admin/api/sub/' + id + '/retry', { method: 'POST' });
+        toast('It goes out with the next batch.'); load(); return;
+      }
       if (btn.classList.contains('save')) { toast('Saved'); }
       if (btn.classList.contains('approve')) {
         await api('/admin/api/sub/' + id + '/approve', { method: 'POST' });
-        el.remove(); toast('Approved. It will go live after the next catalog build.');
+        el.remove(); toast('Approved. It goes live with the next batch, usually within half an hour.');
       }
       if (btn.classList.contains('reject-confirm')) {
         const reason = rejectBox.querySelector('input').value;

@@ -21,7 +21,9 @@ binding = "PUBLIC"
 bucket_name = "storefront-screensavers"  # the CDN bucket: takedowns delete files here
 
 [triggers]
-crons = ["17 3 * * *"]   # daily cleanup; weekly digest on Mondays
+# Every 15 minutes: publish approved submissions (must match PUBLISH_CRON in src/publish.js).
+# Daily: cleanup; weekly digest on Mondays.
+crons = ["*/15 * * * *", "17 3 * * *"]
 
 [vars]
 PUBLIC_BASE = "https://storefront-submit.jimmypautz.com"
@@ -39,9 +41,9 @@ ADMIN_NOTIFY = "instant"   # instant (email per confirmed submission, plus the M
 # Secrets (wrangler secret put NAME), never in this file:
 #   TURNSTILE_SECRET     Turnstile widget secret key
 #   BREVO_API_KEY        Brevo API key (or SENDGRID_API_KEY / RESEND_API_KEY)
-#   GITHUB_TOKEN         fine-grained token: storefront-screensavers, Issues read/write
+#   GITHUB_TOKEN         fine-grained token: storefront-screensavers, Actions read/write (publishing) and Issues read/write (takedowns)
 #   FILE_SIGNING_SECRET  long random string for the workflow's image links
 #   EMAIL_HASH_SALT      long random string for rate-limit keys
-#   ADMIN_EMAIL          where the weekly digest goes
+#   ADMIN_EMAIL          where the weekly digest and publishing problems go
 #   CF_PURGE_TOKEN       optional: Cloudflare API token with Zone > Cache Purge, so takedowns
 #                        clear cached copies at once (also set CF_ZONE_ID below)

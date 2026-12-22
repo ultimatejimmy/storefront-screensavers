@@ -1,0 +1,65 @@
+name: Publish Approved Screensavers
+
+# Adds every screensaver approved on the review page in one commit and rebuilds
+# the catalog once. The submissions Worker checks every 15 minutes and starts
+# this only when something is waiting (submissions-worker/README.md, "Publishing").
+# "Publish to R2" and "Deploy Gallery Site" then run once each, after it.
+# The Worker starts it by file name, so keep the name publish-approved.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: 'JSON list of approved submissions (filled in by the submissions Worker)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-approved
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -q pillow requests
+
+      - name: Add the screensavers, rebuild the catalog and push
+        env:
+          ITEMS: ${{ inputs.items }}
+        run: |
+          printf '%s' "$ITEMS" > /tmp/items.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # If main moved in the meantime (nightly rebuild, takedown), start over from
+          # the new main: the catalogs are generated files and can't be merged.
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python tools/publish_approved.py --items-file /tmp/items.json --commit-message-file /tmp/message.txt
+            git add images published-submissions.json screensavers.json screensavers.lite.json screensavers.min.json screensavers.unified.lite.json collections.lite.json image-hashes.json CREDITS.md
+            if git diff --cached --quiet; then
+              echo "Nothing to publish."
+              exit 0
+            fi
+            git commit -q -F /tmp/message.txt
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push to main after 4 attempts."
+          exit 1

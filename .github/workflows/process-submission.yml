@@ -675,9 +675,6 @@ jobs:
           ISSUE_NUM: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-          REPO_OWNER: ${{ github.repository_owner }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -845,15 +842,6 @@ jobs:
               print(f"Created PR: {pr_url}")
           except subprocess.CalledProcessError as pr_err:
               print(f"PR creation returned non-zero (might already exist): {pr_err}")
-
-          # Submissions approved in the Storefront review queue arrive as issues the
-          # owner's token opened with the "approved" label. Mark their PR so the
-          # auto-rebase workflow merges it; everything else waits for a manual merge.
-          issue_labels = [l.strip() for l in os.environ.get('ISSUE_LABELS', '').split(',') if l.strip()]
-          if 'approved' in issue_labels and os.environ.get('ISSUE_AUTHOR') and os.environ.get('ISSUE_AUTHOR') == os.environ.get('REPO_OWNER'):
-              subprocess.run(['gh', 'label', 'create', 'approved', '--color', '1a7f37', '--description', 'Approved in the review queue; merges automatically'], check=False)
-              subprocess.run(['gh', 'pr', 'edit', branch, '--add-label', 'approved'], check=False)
-              print("Approved submission: PR labelled for automatic merge.")
 
           # Update issue description with persistent repository thumbnail URLs
           orig_body = os.environ.get('ISSUE_BODY', '')

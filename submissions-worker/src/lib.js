@@ -108,16 +108,11 @@ export function cleanText(value, max) {
     .slice(0, max);
 }
 
-// Values go into a GitHub issue that the processing workflow parses line by
-// line ("**Title:** ..."). They are single-line already; also drop the
+// Values go into a GitHub issue that the takedown workflow parses line by
+// line ("**ID:** ..."). They are single-line already; also drop the
 // characters that could fake another field, an HTML tag or code.
 export function issueSafe(value) {
   return String(value ?? '').replace(/[*<>`]/g, '').trim();
-}
-
-// For a Markdown link target: no spaces or parentheses.
-export function issueSafeUrl(url) {
-  return String(url ?? '').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s/g, '%20');
 }
 
 export function validEmail(email) {
@@ -431,7 +426,7 @@ export async function getSub(env, id) {
 
 export async function putSub(env, sub) {
   await env.SUBS.put(`sub:${sub.id}`, JSON.stringify(sub), {
-    metadata: { status: sub.status, createdAt: sub.createdAt },
+    metadata: { status: sub.status, createdAt: sub.createdAt, ...(sub.publish ? { publish: sub.publish.state } : {}) },
   });
 }
 
