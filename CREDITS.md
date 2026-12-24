@@ -596,3 +596,4 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Kaiman nikaido dorohedoro the hungry bug | Community | Anime, Art | Community Share | Community |
 | Persona treasures | ReijiKido | Anime | Community Share | ReijiKido |
 | Cartoon Horses | unknown | Minimalist, Nature | Community Share | unknown |
+| Winter landscape | Olli_Kutsas | Nature, Transparent | Community Share | Olli_Kutsas |
