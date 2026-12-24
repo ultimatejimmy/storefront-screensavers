@@ -18647,5 +18647,25 @@
     "fullUrl": "https://storefront-cdn.jimmypautz.com/images/persona-treasures.jpg",
     "tags": [],
     "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "cartoon-horses",
+    "title": "Cartoon Horses",
+    "author": "unknown",
+    "category": [
+      "Minimalist",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/cartoon-horses.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/cartoon-horses.jpg",
+    "tags": [
+      "horses"
+    ],
+    "dateAdded": "2026-12-24"
   }
 ]
