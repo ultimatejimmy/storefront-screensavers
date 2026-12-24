@@ -18667,5 +18667,36 @@
       "horses"
     ],
     "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "winter-landscape",
+    "title": "Winter landscape",
+    "author": "Olli_Kutsas",
+    "category": [
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/winter-landscape.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/winter-landscape.png",
+    "tags": [
+      "woman",
+      "female",
+      "landscape",
+      "winter",
+      "snow",
+      "weather",
+      "hat",
+      "forest",
+      "trees",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-24",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/winter-landscape.png",
+    "authorUrl": "https://openclipart.org/artist/Olli_Kutsas"
   }
 ]
