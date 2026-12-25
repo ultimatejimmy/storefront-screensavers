@@ -597,3 +597,4 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Persona treasures | ReijiKido | Anime | Community Share | ReijiKido |
 | Cartoon Horses | unknown | Minimalist, Nature | Community Share | unknown |
 | Winter landscape | Olli_Kutsas | Nature, Transparent | Community Share | Olli_Kutsas |
+| Missouri Quote | shuvashish76 | Minimalist, Quotes | Community Share | shuvashish76 |

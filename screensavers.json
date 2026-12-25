@@ -18700,5 +18700,29 @@
     "dateAdded": "2026-12-24",
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/winter-landscape.png",
     "authorUrl": "https://openclipart.org/artist/Olli_Kutsas"
+  },
+  {
+    "id": "missouri-quote",
+    "title": "Missouri Quote",
+    "author": "shuvashish76",
+    "category": [
+      "Minimalist",
+      "Quotes"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/missouri-quote.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/missouri-quote.jpg",
+    "tags": [
+      "quote",
+      "note",
+      "sunset",
+      "river"
+    ],
+    "dateAdded": "2026-12-24",
+    "authorUrl": "https://openclipart.org/artist/shuvashish76"
   }
 ]
