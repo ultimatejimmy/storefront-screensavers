@@ -18866,5 +18866,140 @@
     "fullUrl": "https://storefront-cdn.jimmypautz.com/images/books-and-candles.jpg",
     "tags": [],
     "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "gundam-rx-78",
+    "title": "Gundam RX-78",
+    "author": "Oscar10081",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gundam-rx-78.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gundam-rx-78.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "hiroki-lee",
+    "title": "Hiroki Lee",
+    "author": "Bishoujo",
+    "category": [
+      "Anime",
+      "Minimalist"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/hiroki-lee.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/hiroki-lee.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "gundam-rx-78-transparent",
+    "title": "Gundam RX-78 (Transparent)",
+    "author": "Oscar10081",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gundam-rx-78-transparent.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gundam-rx-78-transparent.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/gundam-rx-78-transparent.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "gundam-rx-78-full-bleed",
+    "title": "Gundam RX-78 (Full Bleed)",
+    "author": "Oscar10081",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gundam-rx-78-full-bleed.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gundam-rx-78-full-bleed.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "u-gundam-full-bleed",
+    "title": "U Gundam (Full Bleed)",
+    "author": "SRWGame",
+    "category": [
+      "Anime",
+      "Minimalist"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/u-gundam-full-bleed.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/u-gundam-full-bleed.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "gundam-head",
+    "title": "Gundam Head",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gundam-head.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gundam-head.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "silencer",
+    "title": "Silencer",
+    "author": "Bishoujo",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/silencer.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/silencer.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
   }
 ]

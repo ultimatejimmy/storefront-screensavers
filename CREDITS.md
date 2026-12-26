@@ -606,3 +606,10 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Holiday Wallpaper | Community | Minimalist, Pop Culture | Community Share | Community |
 | Autumn reading in park | Community | Nature | Community Share | Community |
 | Books and candles | Community | Minimalist | Community Share | Community |
+| Gundam RX-78 | Oscar10081 | Anime, Minimalist, Sci-Fi | Community Share | Oscar10081 |
+| Hiroki Lee | Bishoujo | Anime, Minimalist | Community Share | Bishoujo |
+| Gundam RX-78 (Transparent) | Oscar10081 | Anime, Minimalist, Sci-Fi, Transparent | Community Share | Oscar10081 |
+| Gundam RX-78 (Full Bleed) | Oscar10081 | Anime, Minimalist, Sci-Fi | Community Share | Oscar10081 |
+| U Gundam (Full Bleed) | SRWGame | Anime, Minimalist | Community Share | SRWGame |
+| Gundam Head | Community | Anime, Minimalist, Sci-Fi | Community Share | Community |
+| Silencer | Bishoujo | Anime, Minimalist, Sci-Fi | Community Share | Bishoujo |
