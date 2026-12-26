@@ -18726,5 +18726,72 @@
     "authorUrl": "https://openclipart.org/artist/shuvashish76",
     "downloads": 5,
     "wilson": 0
+  },
+  {
+    "id": "img-5792",
+    "title": "IMG 5792",
+    "author": "Community",
+    "category": "Minimalist",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/img-5792.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/img-5792.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "gilmore-girls",
+    "title": "Gilmore Girls",
+    "author": "Community",
+    "category": "Pop Culture",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gilmore-girls.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gilmore-girls.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "autumn-bookshelf",
+    "title": "Autumn Bookshelf",
+    "author": "Community",
+    "category": "Minimalist",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/autumn-bookshelf.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/autumn-bookshelf.jpg",
+    "tags": [
+      "fall"
+    ],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "autumn-coffee-shop",
+    "title": "Autumn Coffee Shop",
+    "author": "Community",
+    "category": [
+      "Architecture",
+      "Minimalist"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/autumn-coffee-shop.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/autumn-coffee-shop.jpg",
+    "tags": [
+      "fall"
+    ],
+    "dateAdded": "2026-12-26"
   }
 ]

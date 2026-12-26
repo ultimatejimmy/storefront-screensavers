@@ -598,3 +598,7 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Cartoon Horses | unknown | Minimalist, Nature | Community Share | unknown |
 | Winter landscape | Olli_Kutsas | Nature, Transparent | Community Share | Olli_Kutsas |
 | Missouri Quote | shuvashish76 | Minimalist, Quotes | Community Share | shuvashish76 |
+| IMG 5792 | Community | Minimalist | Community Share | Community |
+| Gilmore Girls | Community | Pop Culture | Community Share | Community |
+| Autumn Bookshelf | Community | Minimalist | Community Share | Community |
+| Autumn Coffee Shop | Community | Architecture, Minimalist | Community Share | Community |
