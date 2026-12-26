@@ -602,3 +602,7 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Gilmore Girls | Community | Pop Culture | Community Share | Community |
 | Autumn Bookshelf | Community | Minimalist | Community Share | Community |
 | Autumn Coffee Shop | Community | Architecture, Minimalist | Community Share | Community |
+| Winter Window | Community | Architecture, Minimalist | Community Share | Community |
+| Holiday Wallpaper | Community | Minimalist, Pop Culture | Community Share | Community |
+| Autumn reading in park | Community | Nature | Community Share | Community |
+| Books and candles | Community | Minimalist | Community Share | Community |

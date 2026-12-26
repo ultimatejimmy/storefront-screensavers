@@ -18793,5 +18793,78 @@
       "fall"
     ],
     "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "winter-window",
+    "title": "Winter Window",
+    "author": "Community",
+    "category": [
+      "Architecture",
+      "Minimalist"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/winter-window.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/winter-window.jpg",
+    "tags": [
+      "snow",
+      "book"
+    ],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "holiday-wallpaper",
+    "title": "Holiday Wallpaper",
+    "author": "Community",
+    "category": [
+      "Minimalist",
+      "Pop Culture"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/holiday-wallpaper.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/holiday-wallpaper.jpg",
+    "tags": [
+      "christmas"
+    ],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "autumn-reading-in-park",
+    "title": "Autumn reading in park",
+    "author": "Community",
+    "category": "Nature",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/autumn-reading-in-park.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/autumn-reading-in-park.jpg",
+    "tags": [
+      "fall"
+    ],
+    "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "books-and-candles",
+    "title": "Books and candles",
+    "author": "Community",
+    "category": "Minimalist",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/books-and-candles.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/books-and-candles.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-26"
   }
 ]
