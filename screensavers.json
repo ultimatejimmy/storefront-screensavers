@@ -19017,5 +19017,161 @@
     "fullUrl": "https://storefront-cdn.jimmypautz.com/images/silencer.jpg",
     "tags": [],
     "dateAdded": "2026-12-26"
+  },
+  {
+    "id": "secret-bookshop",
+    "title": "Secret Bookshop",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/secret-bookshop.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/secret-bookshop.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
+  },
+  {
+    "id": "gothic-study",
+    "title": "Gothic Study",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gothic-study.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gothic-study.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
+  },
+  {
+    "id": "midnight-bookshop",
+    "title": "Midnight Bookshop",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/midnight-bookshop.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/midnight-bookshop.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
+  },
+  {
+    "id": "winter-cafe",
+    "title": "Winter Cafe",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/winter-cafe.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/winter-cafe.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
+  },
+  {
+    "id": "rainy-coffeehouse",
+    "title": "Rainy Coffeehouse",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/rainy-coffeehouse.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/rainy-coffeehouse.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
+  },
+  {
+    "id": "gothic-library",
+    "title": "Gothic Library",
+    "author": "KoboNomicon",
+    "category": [
+      "Architecture",
+      "Art"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/gothic-library.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/gothic-library.jpg",
+    "tags": [
+      "lo-fi",
+      "cozy",
+      "rainy",
+      "gothic",
+      "bookstore",
+      "library",
+      "cats"
+    ],
+    "dateAdded": "2026-12-27"
   }
 ]

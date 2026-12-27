@@ -613,3 +613,9 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | U Gundam (Full Bleed) | SRWGame | Anime, Minimalist | Community Share | SRWGame |
 | Gundam Head | Community | Anime, Minimalist, Sci-Fi | Community Share | Community |
 | Silencer | Bishoujo | Anime, Minimalist, Sci-Fi | Community Share | Bishoujo |
+| Secret Bookshop | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Gothic Study | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Midnight Bookshop | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Winter Cafe | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Rainy Coffeehouse | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Gothic Library | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
