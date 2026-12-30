@@ -619,3 +619,16 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Winter Cafe | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
 | Rainy Coffeehouse | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
 | Gothic Library | KoboNomicon | Architecture, Art | Community Share | KoboNomicon |
+| Adachi (Transparent) | LXX | Anime, Minimalist, Sci-Fi, Transparent | Community Share | LXX |
+| Adachi (Full Bleed) | LXX | Anime, Minimalist, Sci-Fi | Community Share | LXX |
+| Raftclan Aurun (Transparent) | LXX | Anime, Sci-Fi, Transparent | Community Share | LXX |
+| RimWorld Classroom – HUAN (Full Bleed) | Zezhou | Sci-Fi | Community Share | Zezhou |
+| RimWorld Classroom – HUAN (Full Bleed)(Color) | Zezhou | Sci-Fi | Community Share | Zezhou |
+| Celestial | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Whimsy goth | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Flowers | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Floral snakes | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Moths | Lizzy208 | Nature | Community Share | Lizzy208 |
+| Night sky | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Floral Sword | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Floral moth with moon | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |

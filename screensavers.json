@@ -19201,5 +19201,299 @@
     "dateAdded": "2026-12-27",
     "downloads": 4,
     "wilson": 0
+  },
+  {
+    "id": "adachi-transparent",
+    "title": "Adachi (Transparent)",
+    "author": "LXX",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/adachi-transparent.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/adachi-transparent.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/adachi-transparent.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "adachi-full-bleed",
+    "title": "Adachi (Full Bleed)",
+    "author": "LXX",
+    "category": [
+      "Anime",
+      "Minimalist",
+      "Sci-Fi"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/adachi-full-bleed.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/adachi-full-bleed.jpg",
+    "tags": [],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "raftclan-aurun-transparent",
+    "title": "Raftclan Aurun (Transparent)",
+    "author": "LXX",
+    "category": [
+      "Anime",
+      "Sci-Fi",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/raftclan-aurun-transparent.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/raftclan-aurun-transparent.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/raftclan-aurun-transparent.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "rimworld-classroom-huan-full-bleed",
+    "title": "RimWorld Classroom – HUAN (Full Bleed)",
+    "author": "Zezhou",
+    "category": "Sci-Fi",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/rimworld-classroom-huan-full-bleed.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/rimworld-classroom-huan-full-bleed.jpg",
+    "tags": [
+      "rimworld",
+      "huan"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "rimworld-classroom-huan-full-bleed-color",
+    "title": "RimWorld Classroom – HUAN (Full Bleed)(Color)",
+    "author": "Zezhou",
+    "category": "Sci-Fi",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/rimworld-classroom-huan-full-bleed-color.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/rimworld-classroom-huan-full-bleed-color.jpg",
+    "tags": [
+      "rimworld",
+      "huan"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "celestial",
+    "title": "Celestial",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/celestial.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/celestial.jpg",
+    "tags": [
+      "whimsy",
+      "goth",
+      "celestial",
+      "stars",
+      "space"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "whimsy-goth",
+    "title": "Whimsy goth",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/whimsy-goth.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/whimsy-goth.jpg",
+    "tags": [
+      "whimsy",
+      "goth",
+      "witchy",
+      "flowers",
+      "sky",
+      "moon",
+      "stars",
+      "celestial",
+      "mushroom",
+      "butterfly"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "flowers",
+    "title": "Flowers",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/flowers.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/flowers.jpg",
+    "tags": [
+      "floral",
+      "flowers"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "floral-snakes",
+    "title": "Floral snakes",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/floral-snakes.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/floral-snakes.jpg",
+    "tags": [
+      "snake",
+      "flower",
+      "floral",
+      "gothic"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "moths",
+    "title": "Moths",
+    "author": "Lizzy208",
+    "category": "Nature",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/moths.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/moths.jpg",
+    "tags": [
+      "moth",
+      "butterfly"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "night-sky",
+    "title": "Night sky",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/night-sky.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/night-sky.jpg",
+    "tags": [
+      "night",
+      "moon",
+      "clouds",
+      "stars",
+      "sky",
+      "celestial"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "floral-sword",
+    "title": "Floral Sword",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/floral-sword.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/floral-sword.jpg",
+    "tags": [
+      "sword",
+      "floral",
+      "flowers",
+      "stars",
+      "dagger",
+      "celestial",
+      "medieval"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "floral-moth-with-moon",
+    "title": "Floral moth with moon",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/floral-moth-with-moon.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/floral-moth-with-moon.jpg",
+    "tags": [
+      "moth",
+      "flower",
+      "floral",
+      "bug",
+      "butterfly",
+      "moon",
+      "stars",
+      "space",
+      "celestial"
+    ],
+    "dateAdded": "2026-12-30"
   }
 ]
