@@ -632,3 +632,5 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Night sky | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
 | Floral Sword | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
 | Floral moth with moon | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |
+| Smoky flowers | Lizzy208 | Nature | Community Share | Lizzy208 |
+| Celestial moth | Lizzy208 | Fantasy, Nature | Community Share | Lizzy208 |

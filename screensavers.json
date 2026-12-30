@@ -19495,5 +19495,49 @@
       "celestial"
     ],
     "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "smoky-flowers",
+    "title": "Smoky flowers",
+    "author": "Lizzy208",
+    "category": "Nature",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/smoky-flowers.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/smoky-flowers.jpg",
+    "tags": [
+      "floral",
+      "flowers",
+      "gothic"
+    ],
+    "dateAdded": "2026-12-30"
+  },
+  {
+    "id": "celestial-moth",
+    "title": "Celestial moth",
+    "author": "Lizzy208",
+    "category": [
+      "Fantasy",
+      "Nature"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/celestial-moth.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/celestial-moth.jpg",
+    "tags": [
+      "moon",
+      "sky",
+      "stars",
+      "moth",
+      "butterfly",
+      "space"
+    ],
+    "dateAdded": "2026-12-30"
   }
 ]
