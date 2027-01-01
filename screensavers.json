@@ -9196,10 +9196,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/outchy-the-grinch-wicked-grin.png",
     "wilson": 0,
     "downloads": 49,
-    "dateAdded": "2026-08-16",
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 10
+    "dateAdded": "2026-08-16"
   },
   {
     "id": "outchy-the-grinch-grumpy-scowl",
@@ -9234,10 +9231,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/outchy-the-grinch-grumpy-scowl.png",
     "wilson": 0,
     "downloads": 139,
-    "dateAdded": "2026-08-16",
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 100
+    "dateAdded": "2026-08-16"
   },
   {
     "id": "outchy-carl-fredricksen-up",
@@ -13330,10 +13324,7 @@
     ],
     "wilson": 0,
     "downloads": 44,
-    "dateAdded": "2026-09-13",
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 20
+    "dateAdded": "2026-09-13"
   },
   {
     "id": "woman-face",
@@ -17813,10 +17804,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/starry-christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/GDJ",
     "downloads": 43,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 80
+    "wilson": 0
   },
   {
     "id": "black-cats-christmas-tree",
@@ -17848,10 +17836,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/black-cats-christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/MissKaLem",
     "downloads": 46,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 110
+    "wilson": 0
   },
   {
     "id": "bouquet-illustration",
@@ -17912,10 +17897,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/christmas-tree.png",
     "authorUrl": "https://openclipart.org/artist/pitr",
     "downloads": 63,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 90
+    "wilson": 0
   },
   {
     "id": "christmas-greeting-with-snowman",
@@ -17943,10 +17925,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/christmas-greeting-with-snowman.png",
     "authorUrl": "https://openclipart.org/artist/liftarn",
     "downloads": 28,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 70
+    "wilson": 0
   },
   {
     "id": "merry-christmas",
@@ -17979,10 +17958,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/merry-christmas.png",
     "authorUrl": "https://openclipart.org/artist/liftarn",
     "downloads": 31,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 40
+    "wilson": 0
   },
   {
     "id": "merry-christmas-2",
@@ -18008,10 +17984,7 @@
     "dateAdded": "2026-12-02",
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/merry-christmas-2.png",
     "downloads": 22,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 30
+    "wilson": 0
   },
   {
     "id": "christmas-tree-2",
@@ -18044,10 +18017,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/christmas-tree-2.png",
     "authorUrl": "https://openclipart.org/artist/jpenrici",
     "downloads": 30,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 50
+    "wilson": 0
   },
   {
     "id": "purple-floral-frame",
@@ -18112,10 +18082,7 @@
     "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/santa-in-the-sky.png",
     "authorUrl": "https://openclipart.org/artist/Chrisdesign",
     "downloads": 43,
-    "wilson": 0,
-    "featured": true,
-    "featuredUntil": "2026-12-31",
-    "featuredPriority": 60
+    "wilson": 0
   },
   {
     "id": "van-gogh-self-portrait",
@@ -19567,5 +19534,68 @@
     "dateAdded": "2026-12-30",
     "downloads": 4,
     "wilson": 0
+  },
+  {
+    "id": "reze-scenic",
+    "title": "Reze Scenic",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/reze-scenic.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/reze-scenic.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/reze-scenic.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "makima-void",
+    "title": "Makima Void",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/makima-void.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/makima-void.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/makima-void.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "refantazio",
+    "title": "Refantazio",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/refantazio.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/refantazio.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/refantazio.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
   }
 ]
