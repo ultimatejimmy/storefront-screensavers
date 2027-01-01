@@ -20059,5 +20059,27 @@
       "fae"
     ],
     "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "y2k",
+    "title": "y2k",
+    "author": "hudzzthat",
+    "category": [
+      "Abstract",
+      "Art",
+      "Minimalist"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/y2k.jpg",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/y2k.jpg",
+    "tags": [
+      "ascii",
+      "flower"
+    ],
+    "dateAdded": "2027-01-01"
   }
 ]
