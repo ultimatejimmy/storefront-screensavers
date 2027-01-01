@@ -20059,5 +20059,62 @@
       "fae"
     ],
     "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "plant-texture",
+    "title": "Plant texture",
+    "author": "Olli_Kutsas",
+    "category": [
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plant-texture.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/plant-texture.png",
+    "tags": [
+      "texture",
+      "background",
+      "plant",
+      "nature",
+      "scratch",
+      "sharp",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-31",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/plant-texture.png",
+    "authorUrl": "https://openclipart.org/artist/Olli_Kutsas"
+  },
+  {
+    "id": "waving-dolphin",
+    "title": "Waving Dolphin",
+    "author": "shuvashish76",
+    "category": [
+      "Art",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/waving-dolphin.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/waving-dolphin.png",
+    "tags": [
+      "dolphin",
+      "sea",
+      "waving",
+      "goodbye",
+      "art",
+      "fish",
+      "happy",
+      "transparent"
+    ],
+    "dateAdded": "2026-12-31",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/waving-dolphin.png",
+    "authorUrl": "https://openclipart.org/artist/shuvashish76"
   }
 ]
