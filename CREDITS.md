@@ -637,3 +637,17 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Reze Scenic | Community | Anime, Transparent | Community Share | Community |
 | Makima Void | Community | Anime, Transparent | Community Share | Community |
 | Refantazio | Community | Anime, Transparent | Community Share | Community |
+| Evangelion City | Community | Anime, Transparent | Community Share | Community |
+| FF7 Cloud x Tifa | Community | Transparent | Community Share | Community |
+| Evangelion 01 | Community | Anime, Transparent | Community Share | Community |
+| Dragon castle | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Kitty | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Dragon mountain | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Moody mountain | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| The knight and the light | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Sword landscape | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Kitty skeleton | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Knight in love | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Midnight assassin | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Full border trees | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
+| Shadow daddy | Tiffles | Fantasy, Minimalist, Transparent | Community Share | Tiffles |

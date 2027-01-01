@@ -19609,5 +19609,455 @@
       "transparent"
     ],
     "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "evangelion-city",
+    "title": "Evangelion City",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/evangelion-city.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/evangelion-city.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/evangelion-city.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "ff7-cloud-x-tifa",
+    "title": "FF7 Cloud x Tifa",
+    "author": "Community",
+    "category": "Transparent",
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/ff7-cloud-x-tifa.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/ff7-cloud-x-tifa.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/ff7-cloud-x-tifa.png",
+    "tags": [
+      "pixel",
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "evangelion-01",
+    "title": "Evangelion 01",
+    "author": "Community",
+    "category": [
+      "Anime",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/evangelion-01.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/evangelion-01.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/evangelion-01.png",
+    "tags": [
+      "transparent"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "dragon-castle",
+    "title": "Dragon castle",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/dragon-castle.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/dragon-castle.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/dragon-castle.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "castle",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "kitty",
+    "title": "Kitty",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/kitty.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/kitty.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/kitty.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "cat",
+      "pet",
+      "nature",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "dragon-mountain",
+    "title": "Dragon mountain",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/dragon-mountain.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/dragon-mountain.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/dragon-mountain.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "mountain",
+      "fog",
+      "creatures",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "moody-mountain",
+    "title": "Moody mountain",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/moody-mountain.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/moody-mountain.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/moody-mountain.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "romantasy",
+      "kingdom",
+      "mountain",
+      "corner",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "the-knight-and-the-light",
+    "title": "The knight and the light",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/the-knight-and-the-light.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/the-knight-and-the-light.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/the-knight-and-the-light.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "knight",
+      "love",
+      "armor",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "sword-landscape",
+    "title": "Sword landscape",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/sword-landscape.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/sword-landscape.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/sword-landscape.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "romantasy",
+      "dragons",
+      "sword",
+      "king",
+      "knight",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "kitty-skeleton",
+    "title": "Kitty skeleton",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/kitty-skeleton.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/kitty-skeleton.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/kitty-skeleton.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "skeleton",
+      "cat",
+      "pet",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "knight-in-love",
+    "title": "Knight in love",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/knight-in-love.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/knight-in-love.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/knight-in-love.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "knight",
+      "love",
+      "armor",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "midnight-assassin",
+    "title": "Midnight assassin",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/midnight-assassin.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/midnight-assassin.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/midnight-assassin.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "romantasy",
+      "assassin",
+      "sword",
+      "epic",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "full-border-trees",
+    "title": "Full border trees",
+    "author": "Tiffles",
+    "category": [
+      "Architecture",
+      "Art",
+      "Fantasy",
+      "Nature",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/full-border-trees.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/full-border-trees.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/full-border-trees.png",
+    "tags": [
+      "fantasy",
+      "dark",
+      "transparent",
+      "border",
+      "trees",
+      "nature",
+      "romantasy",
+      "dragons",
+      "landscape",
+      "mountains",
+      "love",
+      "romance",
+      "mythical"
+    ],
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "shadow-daddy",
+    "title": "Shadow daddy",
+    "author": "Tiffles",
+    "category": [
+      "Fantasy",
+      "Minimalist",
+      "Transparent"
+    ],
+    "compatibility": [
+      "Kindle",
+      "Kobo",
+      "Boox"
+    ],
+    "thumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/shadow-daddy.png",
+    "fullUrl": "https://storefront-cdn.jimmypautz.com/images/shadow-daddy.png",
+    "pluginThumbnailUrl": "https://storefront-cdn.jimmypautz.com/images/thumbnails/plugin/shadow-daddy.png",
+    "tags": [
+      "male",
+      "mmc",
+      "romantasy",
+      "fantasy",
+      "wings",
+      "shadow",
+      "dark",
+      "transparent",
+      "acotar",
+      "vampire",
+      "faerie",
+      "fae"
+    ],
+    "dateAdded": "2027-01-01"
   }
 ]
