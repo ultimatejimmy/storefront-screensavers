@@ -652,3 +652,5 @@ All open access, Public Domain, CC0, and community-shared screensavers in this c
 | Full border trees | Tiffles | Architecture, Art, Fantasy, Nature, Transparent | Community Share | Tiffles |
 | Shadow daddy | Tiffles | Fantasy, Minimalist, Transparent | Community Share | Tiffles |
 | y2k | hudzzthat | Abstract, Art, Minimalist | Community Share | hudzzthat |
+| Plant texture | Olli_Kutsas | Nature, Transparent | Community Share | Olli_Kutsas |
+| Waving Dolphin | shuvashish76 | Art, Transparent | Community Share | shuvashish76 |
